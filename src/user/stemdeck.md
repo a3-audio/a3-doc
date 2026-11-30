@@ -288,6 +288,13 @@ Touch a marker to select it (a tap close to a marker selects it instead of jumpi
 | **ACTIVE** | on: it fires. Off: it stays but is dimmed and stays silent |
 | **DELETE** | **press twice** to delete: the first press lights the key, press again **within two seconds**. A slower second press only arms it again; selecting something else disarms it |
 
+### 3D events: where a stem sits and how it travels
+
+Besides the movements above, an event can hold **where a stem starts**, **how
+wide it is** and a **drawn path**. You edit those on the deck in the 3D event
+sheet: tap a selected marker a second time. See
+[StemDeck: draw a stem's path in 3D](stemdeck-3d-events.md).
+
 ### Playing events
 
 - An event fires when the playing deck reaches it, at its own beat.
@@ -724,4 +731,7 @@ causes xruns: clicks on everything the Core plays.
 :titlesonly:
 
 stem-separator
+stemdeck-3d-events
+a3tunes-events
+events-where-they-live
 ```
