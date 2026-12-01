@@ -54,7 +54,7 @@ The host needs an NVIDIA GPU with a recent driver (R580 or newer, not yet verifi
 container toolkit, docker or podman, 16 GB RAM and about 20 GB of disk.
 
 ```
-VERSION=03.4
+VERSION=03.5
 TOKEN=$(openssl rand -hex 32); echo "$TOKEN"
 docker volume create a3sep-weights
 docker run -d --name a3sep --restart unless-stopped --gpus all \
@@ -96,7 +96,7 @@ want to). You need the file `service/modal_serve.py` from
 ```
 pip install modal && modal setup
 modal secret create a3-separator A3SEP_TOKEN=$(openssl rand -hex 32)
-A3SEP_IMAGE=ghcr.io/a3-audio/a3-stem-separator:03.4 modal deploy service/modal_serve.py
+A3SEP_IMAGE=ghcr.io/a3-audio/a3-stem-separator:03.5 modal deploy service/modal_serve.py
 modal run service/modal_serve.py::warm --model-set space4
 ```
 
@@ -154,7 +154,7 @@ run some jobs. Prices are not given here: take them from your provider.
 
 Tunes and the server image talk **API v1**. Tunes accepts a server with API major version 1 and a
 minor version at least as new as the one it was built for. Otherwise it refuses and tells you
-which image version to run, for example "run image 03.4 or newer".
+which image version to run, for example "run image 03.5 or newer".
 
 - **Update the server image** (a new `VERSION` in the lines above): safe within API v1. New model
   sets, fields and endpoints are minor additions; Tunes keeps working.
