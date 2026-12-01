@@ -34,9 +34,11 @@ and the deck screen gets a landscape layout with a 3D event editor on its own ke
 **Not verified yet.** These were not tried, and nothing in these notes should be read as working in these cases:
 
 - **Separation image:** the published image was pulled from outside, deployed on Modal and
-  warmed (the volume keeps the weights), and a GPU container was started. Not verified: a
-  separation started from the Tunes window with the published package, request limits and cold
-  start on Modal, TLS through a proxy. A volume that drops file ownership was not verified on that
+  warmed (the volume keeps the weights), and a track dragged into A³ Tunes was separated on a
+  Modal GPU (about 5½ minutes, plus about a minute of analysis) and played back cleanly. That was
+  one track of unrecorded length, from a build of the source tree. Not verified: request limits and
+  the cold start as measurements, a separation from the installed package, tracks of other
+  lengths, TLS through a proxy. A volume that drops file ownership was not verified on that
   machine.
 - **Tunes against a real server:** the client was tested against the API's fixtures and a
   simulated service, and the window against a simulated one; uploads over TLS (PUT over https) are

@@ -11,13 +11,17 @@ at it. The older command-line route is described in [A³ Stem Separator](stem-se
 ```{admonition} Status, 2026-12-01
 :class: warning
 Checked so far: the published image `ghcr.io/a3-audio/a3-stem-separator:03.5` can be pulled with
-`podman pull` from outside, it deploys on Modal, `warm` fetches the three `space4` models into the
-volume (a second run finds all three present), and the connection check from A³ Tunes
-(`a3tunes server check`) and the whole flow worked on the first run.
+`podman pull` from outside, it deploys on Modal, and `warm` fetches the three `space4` models into
+the volume (a second run finds all three present). A first real run from the Tunes window worked:
+a track was dragged in and separated on Modal, which took about five and a half minutes, the
+analysis took about one minute more, then the four stems played back cleanly and a speaker layout
+could be created. That is one run on one track; the length of the track was not recorded, so read
+the times as an order of magnitude, not as a rate.
 
-**Not checked yet:** a separation started from the Tunes window with the published package,
-request limits and cold start on Modal, and TLS through a proxy. Treat those parts of the recipes
-below as the intended way, not as a tested one.
+**Not checked yet:** request limits and the cold start on Modal as separate measurements, a
+separation from the installed package (the first run used a build from the source tree), tracks
+of other lengths, and TLS through a proxy. Treat those parts of the recipes below as the intended
+way, not as a tested one.
 ```
 
 ## What happens to your track
