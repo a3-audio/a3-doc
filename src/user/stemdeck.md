@@ -731,6 +731,7 @@ causes xruns: clicks on everything the Core plays.
 :titlesonly:
 
 stem-separator
+stem-separation
 stemdeck-3d-events
 stemdeck-deck-controls
 a3tunes-events
