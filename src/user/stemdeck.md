@@ -734,6 +734,7 @@ stem-separator
 stem-separation
 stemdeck-3d-events
 stemdeck-deck-controls
+a3tunes-install
 a3tunes-events
 events-where-they-live
 ```
