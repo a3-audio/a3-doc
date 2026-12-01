@@ -10,10 +10,14 @@ at it. The older command-line route is described in [A³ Stem Separator](stem-se
 
 ```{admonition} Status, 2026-12-01
 :class: warning
-The server image is built and tested **on a CPU only**. The GPU path, a real separation, a
-deployment on Modal (request limits, keeping the weights between runs, cold start) and TLS through
-a proxy have **not been run yet**. Treat the recipes below as the intended way, not as a tested
-one. This note goes away once the first real run has been checked.
+Checked so far: the published image `ghcr.io/a3-audio/a3-stem-separator:03.5` can be pulled with
+`podman pull` from outside, it deploys on Modal, `warm` fetches the three `space4` models into the
+volume (a second run finds all three present), and the connection check from A³ Tunes
+(`a3tunes server check`) and the whole flow worked on the first run.
+
+**Not checked yet:** a separation started from the Tunes window with the published package,
+request limits and cold start on Modal, and TLS through a proxy. Treat those parts of the recipes
+below as the intended way, not as a tested one.
 ```
 
 ## What happens to your track
@@ -97,14 +101,15 @@ want to). You need the file `service/modal_serve.py` from
 pip install modal && modal setup
 modal secret create a3-separator A3SEP_TOKEN=$(openssl rand -hex 32)
 A3SEP_IMAGE=ghcr.io/a3-audio/a3-stem-separator:03.5 modal deploy service/modal_serve.py
-modal run service/modal_serve.py::warm --model-set space4
+A3SEP_IMAGE=ghcr.io/a3-audio/a3-stem-separator:03.5 modal run service/modal_serve.py::warm --model-set space4
 ```
 
 - The secret holds the token. To see it, run the `openssl rand -hex 32` part on its own first,
   note the result and put that value into the command; you need it in Tunes.
 - `modal deploy` prints the server address, of the form
   `https://<workspace>--a3-stem-separator-serve.modal.run`.
-- `warm` fetches the model weights once into a Modal volume.
+- `warm` fetches the model weights once into a Modal volume; the volume keeps them. Both commands
+  need `A3SEP_IMAGE`, because the script reads it when the file is loaded, also for `modal run`.
 - The deployment is limited to **one container**, because the server keeps its jobs in memory and
   a second container would not know the first one's jobs.
 

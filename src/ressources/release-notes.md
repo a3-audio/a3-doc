@@ -33,9 +33,11 @@ and the deck screen gets a landscape layout with a 3D event editor on its own ke
 
 **Not verified yet.** These were not tried, and nothing in these notes should be read as working in these cases:
 
-- **Separation image:** it was built and smoke-tested **on a CPU only**. No separation on a GPU, no
-  deployment on Modal (request limits, keeping the weights between runs, cold start), no TLS
-  through a proxy, and no run of the publishing workflow. That the image appears as `ghcr.io/a3-audio/a3-stem-separator:03.5` follows from the workflow and the tag, not from a pull of it. A volume that drops file ownership was not verified on that machine.
+- **Separation image:** the published image was pulled from outside, deployed on Modal and
+  warmed (the volume keeps the weights), and a GPU container was started. Not verified: a
+  separation started from the Tunes window with the published package, request limits and cold
+  start on Modal, TLS through a proxy. A volume that drops file ownership was not verified on that
+  machine.
 - **Tunes against a real server:** the client was tested against the API's fixtures and a
   simulated service, and the window against a simulated one; uploads over TLS (PUT over https) are
   not tested.
@@ -193,7 +195,10 @@ and the deck screen gets a landscape layout with a 3D event editor on its own ke
   `/v1/info`. It is built and smoke-tested on a CPU by `smoke.sh`. The workflow builds, tests and
   publishes it on a `v*` tag: **the `v03.5` tag publishes it as
   `ghcr.io/a3-audio/a3-stem-separator:03.5`.**
-- **Modal:** `service/modal_serve.py` runs the published image on Modal.
+- **Modal:** `service/modal_serve.py` runs the published image on Modal. The container imports the
+  file again and needs the image name (`A3SEP_IMAGE`); that was fixed on `main` after the tag
+  (`9e5c7e9`) and is now set in the image environment, so deploy `modal_serve.py` **from `main`,
+  not from the `v03.5` tag**, and set `A3SEP_IMAGE` for `modal deploy` and `modal run`.
 - `LocalSeparator` runs the separation body on this machine's device (`auto` takes CUDA if
   present, otherwise the CPU); Modal's function now shares that body.
 
