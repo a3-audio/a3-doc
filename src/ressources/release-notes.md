@@ -35,8 +35,8 @@ and the deck screen gets a landscape layout with a 3D event editor on its own ke
 
 - **Separation image:** the published image was pulled from outside, deployed on Modal and
   warmed (the volume keeps the weights), and a track dragged into A³ Tunes was separated on a
-  Modal GPU (about 5½ minutes, plus about a minute of analysis) and played back cleanly. That was
-  one track of unrecorded length, from a build of the source tree. Not verified: request limits and
+  Modal GPU (a 6:56 track took about 5½ minutes, plus about a minute of analysis) and played back
+  cleanly. That was one track, from a build of the source tree. Not verified: request limits and
   the cold start as measurements, a separation from the installed package, tracks of other
   lengths, TLS through a proxy. A volume that drops file ownership was not verified on that
   machine.

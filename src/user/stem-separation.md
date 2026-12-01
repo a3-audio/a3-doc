@@ -13,10 +13,10 @@ at it. The older command-line route is described in [A³ Stem Separator](stem-se
 Checked so far: the published image `ghcr.io/a3-audio/a3-stem-separator:03.5` can be pulled with
 `podman pull` from outside, it deploys on Modal, and `warm` fetches the three `space4` models into
 the volume (a second run finds all three present). A first real run from the Tunes window worked:
-a track was dragged in and separated on Modal, which took about five and a half minutes, the
-analysis took about one minute more, then the four stems played back cleanly and a speaker layout
-could be created. That is one run on one track; the length of the track was not recorded, so read
-the times as an order of magnitude, not as a rate.
+a track of 6:56 minutes was dragged in and separated on Modal, which took about five and a half
+minutes, the analysis took about one minute more, then the four stems played back cleanly and a
+speaker layout could be created. That is one run on one track, so read the times as a first
+measurement, not as a promise: the separation ran a little faster than the track plays.
 
 **Not checked yet:** request limits and the cold start on Modal as separate measurements, a
 separation from the installed package (the first run used a build from the source tree), tracks
