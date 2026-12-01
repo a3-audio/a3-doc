@@ -10,7 +10,233 @@ For how the system got here, the reasoning and the wrong turns included, see
 
 ## Unreleased
 
-On `main` since `v03.3`, not tagged yet.
+On `main` since `v03.5`, not tagged yet.
+
+## v03.5 (2026-12-01)
+
+v03.5 is the version in which **A³ Tunes**, the program that prepares your tracks for StemDeck,
+stands on its own. It installs from the A³ apt archive (amd64, suite `forky`), needs **no Python**
+on its machine, and computes a track's **events in C++ inside Tunes**: `a3tunes events <library>`
+does a whole library in one command. Stems are separated on a **separation server** that you run
+or rent: the new image `ghcr.io/a3-audio/a3-stem-separator:03.5` speaks a plain HTTP API (v1) and
+runs on your own GPU PC, on a rented GPU host or on Modal; Tunes talks to it from the window
+(Settings, SEPARATION) or from the command line (`a3tunes server`, `a3tunes token`, `a3tunes
+prepare`). A plain WAV, AIFF or FLAC file opens as an *original only* track, also by dropping it on
+the window, and its **Separate stems** key starts a separation. Tunes can play its 3D preview to
+**speakers** with the same AllRAD decoder as the Core, on JACK ports of their own, and has a
+**speaker layout editor** (IEM's AllRADecoder) for designing a layout. Tunes and StemDeck now use
+**one shared JACK client**. On the rig, a deck sends its MAIN, AUX and CUE as three AES67 sessions,
+and the deck screen gets a landscape layout with a 3D event editor on its own keys. There was a
+`v03.4` tag on the way here; its changes are part of this section.
+
+**Not everything here has been tried on real hardware.** Where these notes say something works, it was tested as the part says; where a check was not run, it is listed below and not described as working.
+
+**Not verified yet.** These were not tried, and nothing in these notes should be read as working in these cases:
+
+- **Separation image:** it was built and smoke-tested **on a CPU only**. No separation on a GPU, no
+  deployment on Modal (request limits, keeping the weights between runs, cold start), no TLS
+  through a proxy, and no run of the publishing workflow. That the image appears as `ghcr.io/a3-audio/a3-stem-separator:03.5` follows from the workflow and the tag, not from a pull of it. A volume that drops file ownership was not verified on that machine.
+- **Tunes against a real server:** the client was tested against the API's fixtures and a
+  simulated service, and the window against a simulated one; uploads over TLS (PUT over https) are
+  not tested.
+- **Speaker output and JACK ports:** not tried on real multichannel hardware, real loudspeakers or
+  the rig. The client was tested against jack2 with a dummy backend, **not under pipewire-jack**:
+  whether a card's sinks count as physical, the port order and the restart behaviour are
+  unverified. After a PipeWire restart only the speakers come back, not the phones path. The layout
+  editor ran on a virtual X server with software OpenGL, not on a desktop with a window manager and
+  a GPU, and whether a layout you design sounds right is untried.
+- **Drag and drop from a desktop file manager** and **tooltips on a real desktop**: drops were
+  simulated in tests, JUCE's X11 drop path was not exercised, Wayland was not tried.
+- **StemDeck with the shared JACK client** on the rig: StemDeck's tests pass, but the app was not
+  started against a real JACK.
+- **a3-core's package changed** (the zone decoder, bit-exact against a recording and tested, and
+  the deck streams) but it was **not installed on the rig**; the deck AES67 sessions were not
+  checked there either.
+- **arm64** for the new Tunes pieces: the archive carries `a3tunes` for amd64 only, and the C++
+  event rules were run on x86-64 only (the bitwise golden tests would show a difference in
+  `pow` or `log10` elsewhere).
+- **Behaviour changes to know:** the old Python separator route is still reachable only behind
+  `a3tunes prepare --separator-tool` and `a3tunes token ... --modal`, and `a3tunes setup` still
+  exists; both are planned to go. A Tunes that predates `settings.json` version 2 refuses a newer file and runs on defaults.
+
+### The whole system
+
+- **A³ Tunes joins the system** as a submodule of the umbrella, with the shared libraries it
+  stands on: `a3-mkv-format` (the `.a3mkv` reader and writer, named `a3-library` for a short while),
+  `a3-analysis` (event rules, levels, 3D editing) and `a3-library` (spatial engine, IEM nodes, the
+  speaker decoder, the JACK client). StemDeck and a3-core take the code they used to carry
+  themselves from `a3-library` and `a3-analysis`.
+- **Stem separation is a service with an HTTP API.** The server (`a3sep-serve`, in the image) and
+  Tunes' client are written against one contract, `service/api-v1.md` in a3-stem-separator, with
+  38 JSON fixtures that both sides test against; a test in the umbrella compares the two copies of
+  the fixtures byte for byte.
+- **No Python on the Tunes machine.** Events are prepared inside Tunes (C++, see `a3-analysis`),
+  separation goes to the server. The old route through a local Python `stemseparator` and Modal
+  is still reachable, but only behind `a3tunes prepare --separator-tool` and
+  `a3tunes token ... --modal`, and `a3tunes setup` still exists for now. **These are planned to go**;
+  do not build on them.
+- **Decks send three AES67 sessions:** MAIN, AUX and CUE, and a stereo deck its own `STEREO`
+  session. AUX is **2nd-order B-format, 9 channels**. A deck host's sender runs for every deck
+  letter; the Core can host decks itself (the sender loops its multicast back). **a3-core and
+  StemDeck belong together**, as in v03.3: update both.
+- Every A³ package README now says how to install from the apt archive.
+
+### a3-tunes (`a3-tunes`)
+
+- **Install** from the A³ apt archive: `a3tunes` for suite `forky` (Debian testing, amd64). The
+  package depends on the X libraries JUCE loads at run time and on `pipewire-jack`; it works
+  without StemDeck. The page is [Install A³ Tunes](https://a3-audio.github.io/a3-doc/user/a3tunes-install.html).
+- **Plain audio opens** as an *original only* track: WAV, AIFF or FLAC, recognised by the file's
+  header. Such a track is read-only in the window (no events, no recording, no save).
+- **Dropped files open.** Files dropped on the window open as tracks. An original-only track shows
+  a bar with a **Separate stems** key; it runs the same separation job as `prepare`, off the message
+  thread, with a Cancel, and places the result.
+- **Settings window:** library folders (add or remove a root), the default model set with the cost
+  of a minute for each, where the preview is heard, and the SEPARATION section: server address,
+  token, **check connection**, a cost estimate from a price per GPU second, and a one-time notice.
+  `settings.json` is at version 4 and reads the older versions; an older Tunes refuses a newer
+  file and runs on defaults instead of overwriting it.
+- **Separation from the command line:** `a3tunes server set <url>` and `server check` (address,
+  image version, device, model sets and their licences); `a3tunes token set` and `token check`
+  (the token is read with echo off, kept in an owner-only file, or taken from `A3SEP_TOKEN`, and is
+  never printed); `a3tunes prepare` separates on the server and prints the licence of the model
+  set it used. The address must be `https://`; plain `http://` is accepted only for loopback and
+  private addresses, one rule for the command line and the window. Redirects are never followed and
+  certificates are always checked (a libcurl transport).
+- **Events in C++:** `a3tunes prepare` prepares a track's events in-process, **without Python or
+  ffmpeg**, and `a3tunes events <library>` does it for a whole library: loose stems, NI Stems and
+  `.a3mkv` sets, one line a set and a summary, exit code 2 if a set failed. Serial, no `--jobs`.
+- **Speaker output:** choose *phones* or *speakers* in Settings; the 3D preview is decoded to the
+  chosen speaker layout with the Core's decoder, played on JACK ports of their own named as the
+  Core names them, with a playback port to choose for each speaker output. The transport shows
+  where the preview goes.
+- **Speaker layout editor:** Settings, OUTPUT: new, edit and delete layouts of your own in IEM's
+  AllRADecoder editor; a layout is kept only once it reads back, and its name may hold inner dots
+  (`Club 5.1`).
+- Fixes: the main window owns a `TooltipWindow`; the Settings content keeps its designed width and
+  its fields the height of the buttons in a large window.
+
+### a3-analysis (`a3-analysis`)
+
+- **The event rules in C++:** passages (groove, break, build, solo, drum gap, hats alone), bars from
+  whole-dB windows, rules v1, v2 and v3, and seeded shots, as StemDeck's Python
+  (`prepare_events`, `passages`, `stem_analysis`) found them. Stem **levels** are measured from the
+  audio in C++ and the levels cache file is read and written as before. `prepareSet` prepares a
+  set's events and reads an events file as strictly as the Python.
+- **Held against the Python on three real sets** (the C++ and the Python decode the stems
+  themselves): the events files are identical, 18 of 18 comparisons for v1, v2 and v3, fresh and
+  with the DJ's hand events, 758 of 758 events equal in every field; 104,952 of 104,952 level and
+  bright windows are equal. Known difference: on **16-bit sources** 86.2 % of the windows are
+  equal (the events are identical there); the library of 204 `.a3mkv` sets holds none, but a 16-bit
+  source is kept at 16 bit by the writer, so one can appear.
+- The pins follow `a3-library` (zone decoder, variant walk and writing, JACK client).
+
+### a3-library (`a3-library`)
+
+- **The speaker zone reader and decoder** moved here from a3-core: it reads a Core's zone files and
+  decodes to them as the Core does. a3-core's recorded zone output is reproduced **bit for bit**
+  (4 files, 196,608 samples, worst difference 0), in a3-core after the move and in a3-library.
+- **Speaker variants:** walk and name a zone's variants as a3-core's ZONES page does; save,
+  replace and delete a variant of your own; IEM's AllRADecoder editor scaled into a host's room.
+  IEM nodes can be built, and their settings applied, with the refusal as an exception naming the
+  file.
+- **A JACK client with N named output ports**, moved from StemDeck, and zone port names as the Core
+  registers them. StemDeck and Tunes share it.
+
+### a3-core (`a3-core`)
+
+- **Decks on the Core:** a deck's AES67 streams are MAIN, AUX (2nd order) and CUE sessions, with
+  36 inputs a slot, a `deck-stereo` session for a stereo-output deck in the truth file
+  (`a3-osc.json`), and drop-ins so that on a Core the decks send over AES67.
+- **Shared code:** a3-core takes the code it shared with StemDeck and Tunes from
+  `third_party/a3-library` (IEM sits inside it) and reads and decodes the speaker zones with the
+  library's zone reader and decoder (tested bit-exact against a recording, see `a3-library`). IEM
+  comes from the a3-audio mirror.
+- Install from the apt archive; the script is for a blank Debian 13 only. `reuse lint` passes for
+  the files that carry SPDX text as data.
+- **Check before you update a rig:** this package changed in the decoder and in the deck
+  streams, and it was not installed on the rig (see *Not verified yet*).
+
+### a3-stemdeck (`a3-stemdeck`)
+
+- **`.a3mkv` tracks** are read by the deck through the a3t decoder: stems, grid, cue and events
+  come from the file, edits go to its sidecar; the library's BPM column reads the file's grid. The
+  deck refuses a stem past the cap before allocating, decodes by growth and caps the levels loop.
+  The library drops the artist and album columns. Position and width events of an `.a3mkv`
+  (`setpos`, `setwidth`, `resetwidth`) play; RISE narrows from the width in force.
+- **3D event editing on the deck:** a 3D event sheet edits a stem's positions, widths and paths;
+  one editor path for keyboard, touch and sheet keys; undo and redo; the value encoder turns the
+  selected event, EVENT walks every kind, the jog steps the playhead by beats while paused; **one
+  REC** for strip, sheet and key.
+- **Landscape deck screen:** a layout for a landscape display with label strips, a waveform stack
+  and the library; menu layers and cue keys; a SETUP layer that the joystick walks.
+- **AES67 per deck:** a deck's unit owns its sender on every letter and every host; MAIN, AUX
+  (2nd order, 9 channels) and CUE go out as separate sessions, each with its own SDP session id;
+  the Core machine's decks record from the engine; the postinst restarts the decks that run.
+- **ORBIT turns clockwise** by default and its glyphs point the way it turns; events end when the
+  deck stops.
+- **Tools:** `stemdeck-analyse` analyses a whole library the way loading a set does;
+  `convert_library` plans and builds a library's conversion to `.a3mkv` with a ledger, takes WAV
+  stems (written as FLAC) and FLAC originals, and `convert_place` puts converted sets in place,
+  moving the old files aside.
+- StemDeck plays through `a3-library`'s shared JACK client, and its spatial engine and sphere view
+  come from `a3-library`; the analysis code from `a3-analysis`.
+
+### a3-stem-separator (`a3-stem-separator`)
+
+- **HTTP API v1** (`service/api-v1.md`): nine endpoints, job states, upload in chunks with resume,
+  idempotency, error codes with a `transient` flag, downloads with ranges. `a3sep-serve` runs it
+  (one worker, a queue, timeouts, a private job folder per server process); `a3sep-warm` fetches
+  the weights ahead of time. The weights are never part of the image.
+- **The image** (`service/Containerfile`): two stages on a base image pinned by digest, hash-locked
+  Python requirements, MSST fetched by commit, a non-root user, a health check against
+  `/v1/info`. It is built and smoke-tested on a CPU by `smoke.sh`. The workflow builds, tests and
+  publishes it on a `v*` tag: **the `v03.5` tag publishes it as
+  `ghcr.io/a3-audio/a3-stem-separator:03.5`.**
+- **Modal:** `service/modal_serve.py` runs the published image on Modal.
+- `LocalSeparator` runs the separation body on this machine's device (`auto` takes CUDA if
+  present, otherwise the CPU); Modal's function now shares that body.
+
+### a3-mkv-format (`a3-mkv-format`)
+
+- Documentation only: the README is titled with the repository's name and says how to install from
+  the apt archive.
+
+### a3-mixer-ui (`a3-mixer-ui`)
+
+- Documentation only: the README says how to install from the apt archive.
+
+### a3-motion-ui (`a3-motion-ui`)
+
+- Documentation only: the README says how to install from the apt archive.
+
+### a3-beat-analyzer (`a3-beat-analyzer`)
+
+- Documentation only: the README says how to install from the apt archive.
+
+### a3-system (`a3-system`)
+
+- **Joined as submodules:** `a3-tunes`, `a3-mkv-format`, `a3-analysis` and `a3-library`, and the pins
+  of `a3-core`, `a3-stemdeck` and the rest follow them.
+- **CI:** a3-tunes is built on the `forky` line with its own build packages (including
+  `libcurl4-openssl-dev`); the Core's build installs `libfftw3-dev`; the StemDeck role installs
+  `libswresample-dev`.
+- **Installer:** one deck-host drop-in for every deck letter; the sender, the clock and the link
+  map come with `stemdeck@.service`, the role writes only the host's path latency and panel
+  workspace, and removes a per-letter drop-in of the old kind.
+- **Tests:** the separation API fixtures of the server and of Tunes are compared byte for byte (the
+  test skips while a pin predates the copy).
+- Documentation: install from the apt archive; the separator is the separation service, and
+  `a3-pro-dj` is named for what it is.
+
+### a3-doc (`a3-doc`)
+
+- **[Install A³ Tunes](https://a3-audio.github.io/a3-doc/user/a3tunes-install.html)** from the archive and
+  **[Stem separation](https://a3-audio.github.io/a3-doc/user/stem-separation.html)**: your own server, a rented GPU host or Modal,
+  with the image `03.5`, the models and their licences, and what happens to your track.
+- 3D event editing on the deck's own controls and in Tunes, and where events live.
+- AES67: a deck's three streams (MAIN, AUX, CUE), the stereo deck's own session, AUX at 2nd order
+  and 9 channels.
 
 ## v03.3 (2026-11-17)
 
