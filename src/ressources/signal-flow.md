@@ -90,7 +90,7 @@ phones) and two inputs (`rec_L/R`); it has no stereo buses.
 
 ```mermaid
 flowchart LR
-  FILE["Stem file (NI Stems)"] --> PLAY["Player: 4 stereo stems (8 ch)"]
+  FILE["Stem file (.a3mkv or loose stems)"] --> PLAY["Player: 4 stereo stems (8 ch)"]
   PLAY --> KNOB["Stem knob (gain) = pre-mute block"]
   KNOB -->|"moving share g·x"| SENC["Per stem: IEM StereoEncoder (az / el / width)"]
   KNOB -->|"steady share (1-g)·x"| SBED["SteadyBed (MultiEncoder, 4 bed sources)"]

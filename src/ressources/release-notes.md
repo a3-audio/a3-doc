@@ -25,6 +25,12 @@ On `main` since `v03.5`, not tagged yet.
   with one letter now mix in that deck's source; StemDeck's "letter taken"
   message is still to come. See {ref}`AES67 streams <aes67-deck-sources>`.
 
+### The whole system
+
+- **NI Stems are no longer supported.** A `.stem.mp4` file in the library is ignored: it is not
+  listed as a set and raises no error. Use `.a3mkv` tracks (made in A³ Tunes) or loose stem files.
+  Changes in `a3-analysis` and `a3-stemdeck`.
+
 ## v03.5 (2026-12-01)
 
 v03.5 is the version in which **A³ Tunes**, the program that prepares your tracks for StemDeck,
