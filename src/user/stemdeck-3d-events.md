@@ -8,7 +8,7 @@ right on the deck. This page shows how.
 
 ```{note}
 This is for **`.a3mkv` sets** (the files [A³ Tunes](a3tunes-events.md) makes).
-A set of loose stem files or an NI Stems file cannot keep positions, widths
+A set of loose stem files cannot keep positions, widths
 and paths; the sheet says so ([below](#stemdeck-3d-events-loose)).
 ```
 
@@ -102,7 +102,7 @@ time, not in space.
 
 | The sheet says | Why, and what to do |
 | :--- | :--- |
-| `POSITIONS AND WIDTHS NEED AN .A3MKV` ... | the set is loose stems or an NI Stems file. Its events file keeps shots only. REC, SNAP, DELETE PATH and the slider stay dark, and a touch edits nothing. Make an `.a3mkv` of it in A³ Tunes |
+| `POSITIONS AND WIDTHS NEED AN .A3MKV` ... | the set is loose stems. Its events file keeps shots only. REC, SNAP, DELETE PATH and the slider stay dark, and a touch edits nothing. Make an `.a3mkv` of it in A³ Tunes |
 | `NO GRID` | events sit on beats, so the set needs a beat grid first |
 | `NO TRACK` | load a set |
 

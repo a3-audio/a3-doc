@@ -15,8 +15,6 @@ Beside the set's **first stem file**, in the same folder:
 ```
 
 - `Song/drums.wav`, `Song/bass.wav`, ... gives `Song/drums.a3events.json`.
-- An NI Stems file drops the whole `.stem.mp4`: `Song.stem.mp4` gives
-  `Song.a3events.json`.
 - One file per set; all four stems are in it. It travels with the library, to
   any deck host. There is no file when a set has no events (StemDeck deletes it
   when the last event goes).
