@@ -42,15 +42,34 @@ Streams are announced with SAP/SDP on `239.255.255.255`, port 9875. PipeWire's
 `module-rtp-sap` both announces and discovers them. The clock is PTP on the
 audio network.
 
-Which announced streams a receiver turns into sources depends on its
+(aes67-deck-sources)=
+
+**The Core does not wait for an announcement of a deck stream.** It has a
+receive source for every deck stream from boot on, whether the deck is up or
+not: one per deck A-D and per deck row of the table above (`AES67 deck A MAIN`
+... `AES67 deck D STEREO`, sixteen in all). They are rendered from the truth
+into the Core's AES67 config, with the same names and ports
+(`receive_MAIN1` ...) a discovered stream had. A deck that is not playing is
+silence on its source, not a missing input. Before, a single announcement the
+Core did not hear left a deck without a source, although its packets arrived.
+
+A deck source accepts a new sender on its group at once (`sess.ignore-ssrc`):
+a deck host whose sender restarts is heard again without anyone touching the
+Core. The other side of it: **two hosts set to the same letter send into the
+same group, and both are mixed in that one source.** The Core refuses the
+second host's hello (see {ref}`one letter, one deck host <stemdeck-letter-claim>`),
+but it cannot stop that host's audio. Never set one letter on two deck hosts.
+A message on the second StemDeck that its letter is taken is not built yet.
+
+Which other announced streams a receiver turns into sources depends on its
 `module-rtp-sap` config:
 
 - **No explicit `stream.rules`**: PipeWire creates a source for every announced
   stream.
-- **Explicit rules**: only the sessions they match. The A3 rig's own configs
-  list rules (a deck host matches `~^AES67 Core `, the Core matches
-  `~^AES67 deck `), so each ignores the other's streams. A host that should
-  receive more needs one more rule in its `stream.rules`:
+- **Explicit rules**: only the sessions they match. A deck host matches
+  `~^AES67 Core `; the Core has no rule for `~^AES67 deck ` any more, since a
+  rule beside its own deck sources would create every deck stream twice. A
+  host that should receive more needs one more rule in its `stream.rules`:
 
 ```text
 { matches = [ { rtp.session = "~^AES67 Core " } ]

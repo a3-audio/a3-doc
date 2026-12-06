@@ -12,6 +12,19 @@ For how the system got here, the reasoning and the wrong turns included, see
 
 On `main` since `v03.5`, not tagged yet.
 
+### a3-core (`a3-core`)
+
+- **A deck letter belongs to the first deck host that reports it.** A second
+  host with the same letter is refused (said once in the journal, listed on the
+  rig page) and its tempo and bus switches change nothing; a host silent for
+  30 s is replaced by the next one with that letter. See
+  {ref}`one letter, one deck host <stemdeck-letter-claim>`.
+- **The Core receives every deck stream from boot**, without waiting for its
+  SAP announcement: a static receive source per deck and stream, rendered from
+  the truth. A deck sender that restarts is heard again by itself. Two hosts
+  with one letter now mix in that deck's source; StemDeck's "letter taken"
+  message is still to come. See {ref}`AES67 streams <aes67-deck-sources>`.
+
 ## v03.5 (2026-12-01)
 
 v03.5 is the version in which **A³ Tunes**, the program that prepares your tracks for StemDeck,
