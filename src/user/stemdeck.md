@@ -523,6 +523,30 @@ The settings are environment variables in the units' drop-ins, named here once:
 `STEMDECK_LINK_MAP`, `STEMDECK_PATH_LATENCY_MS`, `STEMDECK_PANEL_WORKSPACE`,
 `A3_MOTION_PANEL_WORKSPACE` and `STEMDECK_AUDIO_PORT`.
 
+(stemdeck-letter-claim)=
+
+### One letter, one deck host
+
+The letter is set at the deck, as on a CDJ: A, B, C or D. The **first** deck
+host that reports to the Core with a letter holds it. A second host with the
+same letter is not taken: the Core keeps following the first, says so once in
+its journal ("deck C held by …, hello from … ignored") and lists the second one
+under the deck on its rig page. Its tempo and its stems' bus switches change
+nothing.
+
+If the host holding a letter stops reporting for **30 seconds** (switched off,
+cable out, crashed), the next host with that letter takes the deck over, and
+the journal says from whom and after how long. The old host, when it comes
+back, is then the second one and is refused. After a restart of the Core, the
+first host to report wins again.
+
+```{warning}
+Never set one letter on two deck hosts. The Core can refuse the second host's
+messages, but not its audio: both send to the same multicast group, and the
+Core's source for that deck ({ref}`AES67 streams <aes67-deck-sources>`) mixes
+them. StemDeck does not yet tell you that a letter is taken.
+```
+
 (stemdeck-links)=
 
 ### Links on a deck host
