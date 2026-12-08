@@ -6,10 +6,11 @@
 
 You want to prepare tracks on your laptop for StemDeck, and you run Debian. This page
 installs **A³ Tunes** from the A³ package archive, the same archive and key as the other
-A³ packages. What you do with it afterwards is on [A³ Tunes: edit events](a3tunes-events.md)
+A³ packages. What it does is on [A³ Tunes: prepare and edit tracks](a3tunes.md); events are on
+[A³ Tunes: edit events](a3tunes-events.md)
 and [Stem separation](stem-separation.md).
 
-```{admonition} Status, 2026-12-01
+```{admonition} Status, 2026-12-08
 :class: warning
 - **amd64 only.** The archive carries `a3tunes` for suite `forky` (Debian testing, amd64). The
   `trixie` suite (Raspberry Pi OS, arm64) has no `a3tunes` yet: arm64 later.
@@ -17,8 +18,9 @@ and [Stem separation](stem-separation.md).
   display. The public CI builds the package and runs the command-line and unit tests; it does not
   start `a3tunes-gui`.
 - **Not yet tried by hand:** dropping a file from your desktop file manager onto the window, and
-  playing audio through JACK on a real machine. If either fails for you, the project wants to
-  know.
+  playing audio through JACK on a real machine. The two-deck window, the mixer, the Booth and the
+  block size are new and have not been tried on a real screen or an interface with four or more
+  outputs either. If any of it fails for you, the project wants to know.
 ```
 
 ## What you need
@@ -65,7 +67,7 @@ This installs three programs and a menu entry:
 
 | Name | What it is |
 | :--- | :--- |
-| `a3tunes-gui` | the window: library, waveform, event editor, 3D preview. Menu entry **A3 Tunes** |
+| `a3tunes-gui` | the window: library, two decks, event editor, 3D sphere, mixer. Menu entry **A3 Tunes** |
 | `a3tunes` | the command-line tool, for preparing tracks |
 | `a3t` | the tool for the `.a3mkv` file format itself |
 

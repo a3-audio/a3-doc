@@ -23,6 +23,23 @@ the 3D positions, widths and paths. For the same edits on the deck itself, see
 Standing, a touch sets the start; playing with REC on, a drag records a path.
 That is the same rule as on the deck.
 
+### Place a shot at the playhead
+
+On **EDIT**, with the deck standing:
+
+1. Click in a stem's lane. That chooses the stem and moves the playhead to where you clicked.
+2. Press **ORBIT**, **CROSS**, **RISE** or **SCAT** (or **O**, **C**, **R**, **S**).
+
+The shot is placed at the playhead, on the nearest beat when **QUANTIZE** is on, with the length set by the
+length keys (**-** and **+** change it before the press). Nothing plays, and the new block is selected so
+you can move or change it. You do not need REC for this.
+
+If a shot already starts on that beat of that stem, the shot row says **SLOT TAKEN** and nothing is added:
+move the playhead by a beat. While the deck **plays**, a press only plays the shot, or with REC armed
+records it at the next bar, as on StemDeck.
+
+On the blocks, **NOW** marks the event under the playhead on each stem.
+
 (a3tunes-events-sidecar)=
 
 ## When the rig has edited the track
