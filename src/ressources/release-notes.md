@@ -14,6 +14,19 @@ On `main` since `v03.5`, not tagged yet.
 
 ### a3-core (`a3-core`)
 
+- **The Core follows every StemDeck host that holds a deck letter**, not
+  just one. Before, a second host was treated as a rival ("a second StemDeck
+  ... only one may run") and got nothing; that journal line is gone. The host
+  followed longest (a remote one before the rig's own) is the *lead*: it gets
+  the pointer and `core.device-at`. A host that falls silent for a minute
+  empties only the buses it reported (`stemdeck: <host> silent for a minute,
+  its buses are empty`); a further host is noted as `stemdeck: also following
+  <host>`; a host refused for its letter is dropped. The rig view gains
+  `stemdeck.hosts` (`stemdeck.host` still names the lead). The OSC wire
+  protocol is unchanged. Not yet tried on the rig: the timing of a takeover,
+  how a pro-DJ app reacts when `core.device-at` moves between hosts, and that
+  a refused host may be followed briefly before its first deck hello. See
+  {ref}`one letter, one deck host <stemdeck-letter-claim>`.
 - **A deck letter belongs to the first deck host that reports it.** A second
   host with the same letter is refused (said once in the journal, listed on the
   rig page) and its tempo and bus switches change nothing; a host silent for
