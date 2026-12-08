@@ -532,7 +532,20 @@ host that reports to the Core with a letter holds it. A second host with the
 same letter is not taken: the Core keeps following the first, says so once in
 its journal ("deck C held by …, hello from … ignored") and lists the second one
 under the deck on its rig page. Its tempo and its stems' bus switches change
-nothing.
+nothing, and the Core stops following that host altogether.
+
+Different letters on different hosts is the normal case, and the Core follows
+**every** host that holds a letter, not just one. The one it has followed
+longest (a host on another machine before the rig's own) is the *lead*: it
+gets the Core's pointer and is the place a pro-DJ app is told. Each host is
+asked for its stems' buses when it first reports, and is handled on its own:
+if one host falls silent for a minute, the journal says
+`stemdeck: <host> silent for a minute, its buses are empty` and only the buses
+that host reported are emptied; the other decks keep theirs. A further host
+joining is noted once as `stemdeck: also following <host>`. The Core's rig
+view lists all followed hosts under `stemdeck.hosts`; `stemdeck.host` still
+names the lead. Not yet tried on the rig: the timing of a takeover and how a
+pro-DJ app reacts when the lead changes.
 
 If the host holding a letter stops reporting for **30 seconds** (switched off,
 cable out, crashed), the next host with that letter takes the deck over, and
