@@ -40,6 +40,25 @@ records it at the next bar, as on StemDeck.
 
 On the blocks, **NOW** marks the event under the playhead on each stem.
 
+### Height: HEIGHT, DEPTH, RATE, INVERT
+
+The shot settings have a fourth section, **HEIGHT**, with three pots and a key. They make a shot move up and down
+while it runs. A shot you have selected takes the change; with nothing selected they set the defaults for the
+next shot you place.
+
+- **HEIGHT** is the height the movement is centred on, in degrees from the horizon (0 to 90). **AUTO** leaves
+  the shape's own height.
+- **DEPTH** is how far it swings up and down around that height, in degrees. **AUTO** keeps the shape's own swing.
+- **RATE** is how fast the swing goes, in steps of 1/4, 1/2, 1, 2 and 4 cycles per shot. SCAT keeps its random height.
+- **INVERT** swings the other way round, so two stems on the same rate move against each other.
+
+**RISE** is the same thing with presets: it starts at the shot's home height and climbs to 60 degrees at rate 1.
+The readout under the pots names the one you touched last ("HEIGHT 35", "DEPTH AUTO", "RATE 2"). Turning a pot to 0
+sets 0; there is no way back to AUTO except placing a new shot.
+
+Files saved with height settings carry four extra fields per event. Older versions of Tunes and the decks do not
+know them and **drop them the next time they save the track**, so keep to one version while you edit heights.
+
 (a3tunes-events-sidecar)=
 
 ## When the rig has edited the track
