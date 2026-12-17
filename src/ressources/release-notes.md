@@ -38,6 +38,67 @@ On `main` since `v03.5`, not tagged yet.
   with one letter now mix in that deck's source; StemDeck's "letter taken"
   message is still to come. See {ref}`AES67 streams <aes67-deck-sources>`.
 
+### A3 Tunes (`a3-tunes`)
+
+- **EDIT > 3D has a workflow row.** Seven tiles take you through a shot from left to right: event, start
+  position, length, motion, speed, height, next. A hot cue tile sits beside them. **LISTEN EVENT** loops
+  the selected event on the deck and plays it. A double tap on a pot gives its default back. **DUPLICATE**
+  copies the shot. **NEXT** and **PREV** move the playhead to the next or previous event. See
+  {ref}`the 3D workflow row <a3tunes-events>`.
+- **A shot's height can move while it runs.** The settings box has HEIGHT, DEPTH and RATE pots and an INVERT
+  key. Files saved this way carry four extra fields per event; older versions of Tunes and the decks drop
+  them when they save the track. See {doc}`Tunes: edit events </user/a3tunes-events>`.
+- **A TAGS page, and a tag filter in the library.** Tap tags onto a track on EDIT > TAGS: your own groups,
+  plus Discogs-style suggestions from the track's genre field. The library's TAGS view filters by tag. A tag
+  is saved in the track's file and nothing else in the file changes. See
+  {doc}`Tunes: tag your tracks </user/a3tunes-tags>`.
+- **The Discogs token goes in Settings.** A masked field with Show, Save, Remove and **Test token**. The token
+  lives in a file only you can read, not in `settings.json`. See {doc}`A³ Tunes </user/a3tunes>`.
+- **LOOK UP on the STEM page** fills empty fields (genre, styles, label, album, year) from MusicBrainz and
+  Discogs. It never overwrites what you typed. A file opened with empty fields takes them from the original's
+  tags.
+- **Prepare a whole library from the command line.** `a3tunes add-waveform` stores the waveform,
+  `a3tunes add-sections` stores the section analysis, and `a3tunes enrich` fills empty genre, label and year
+  from Discogs (a dry run unless you give `--apply`). A file opened in the window without a waveform now gets
+  it stored in the file. `a3tunes events --rules v4` selects the newer rules; it starts as exactly v3, so it is
+  opt-in. See {doc}`Tunes: prepare a whole library </user/a3tunes-library>`.
+- **Saving is much faster.** A save writes the head of the file in place and no longer rewrites the whole
+  file. When it has to write a new file, a hard link you made stays a way back.
+- **A silent stem keeps a thin baseline** in its waveform lane in every view, and a silent stretch draws the
+  zero line instead of a gap.
+- **The CUE page**: cue flags and loop bands with handles, names, colours, loop keys and its own undo. Hot
+  cues have a name and a colour; a save writes the pads' loops and the cues' names and colours. Decks play
+  loops from the pads or with IN, OUT and LOOP, and the strips draw them as a band.
+- **STEM and GRID pages.** STEM shows the file's stems, its track fields and the original's tags. GRID shows the
+  whole track and a zoomed grid over the waveform. A save takes what is still typed in a field.
+- **One SHIFT and one QUANTIZE for the window**, in the header. Shots, hot cues and REC snap to the QUANTIZE
+  step. The decks' own SHIFT and QUANT keys are gone. On EDIT, SHIFT and a tap on an event block deletes it.
+- **The event lane looks like the PLAY viewer's**: the label stays left of the playhead and counts down the
+  bars to come (`2`, `1.4` ... `1.1`, `0.4` ... `0.1`). There is a width pot per stem.
+- **LOAD is on the deck.** The library has no LOAD A/B keys any more; use a deck's LOAD key, a double click
+  or dragging.
+- **Output:** MAIN, BOOTH and PHONES share one JACK client, with an On switch per output.
+
+### a3-analysis (`a3-analysis`)
+
+- **`a3-analysis-dump` shows what the event rules see of a set**, bar by bar, with the shots they would
+  place and the four stem slots with their drums and bass roles. Use it to see why a shot lands where it does.
+- **Rules v4** read the attacks per beat, tied to the bars of the section analysis. They are selectable and
+  start exactly as v3, so nothing changes until you ask for v4.
+- **A shot's height modulation** (base, depth, rate, invert) is part of the event model; RISE is the preset.
+  The event panel edits it, one undo step each.
+- **Event blocks look clearer.** Blocks are a fifth of the lane, with rows mirrored around the shot row. Where
+  blocks overlap, only the one on top keeps its chip, and NOW stays on the top block at the playhead.
+- **An `.a3mkv` original can be played as a stem set.** The event panel groups its controls in captioned
+  tiles when wide and names the stem.
+
+### a3-doc (`a3-doc`)
+
+- **New pages for A³ Tunes.** {doc}`Tunes: tag your tracks </user/a3tunes-tags>` and
+  {doc}`Tunes: prepare a whole library </user/a3tunes-library>` are new. {doc}`Tunes: edit events
+  </user/a3tunes-events>` gains the 3D workflow row and the height settings. {doc}`A³ Tunes </user/a3tunes>`
+  gains the overview of its pages, two decks, the mixer, Booth, block size and the Discogs token.
+
 ### The whole system
 
 - **NI Stems are no longer supported.** A `.stem.mp4` file in the library is ignored: it is not
