@@ -37,7 +37,7 @@ stops the sound.
 
 ```{figure} pics_user/a3-signal-flow.svg
 :alt: The A³ signal flow: players and StemDecks, the desk, the 3D placement, the room mix with the delay, the four outputs MASTER, BOOTH, REC, PHONES and where each is heard
-:width: 70%
+:width: 100%
 
 What a3-core does, from the inputs to the speakers.
 ```

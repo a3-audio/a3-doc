@@ -58,7 +58,7 @@ channels beside it — a turntable, a CDJ — and both run in time, because
 StemDeck can be the clock. See [StemDeck × A³ Motion](stemdeck-with-motion.md).
 ```
 
-![Connection Diagram](pics_user/a3-connecting-diagram.png)
+![The A³ system: A³ Mixer and A³ Motion talk OSC through a network switch to A³ Core; up to four StemDecks reach Core over AES67; Core and the audio hardware exchange digital audio; DJ-Decks 1 to 4 go in, headphones, booth and PA come out](pics_user/a3-connecting-diagram.png)
 
 ## One state, told to everyone
 

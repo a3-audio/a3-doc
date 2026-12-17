@@ -91,9 +91,9 @@ A³ Motion does not move a deck: on a deck channel its screen says **DECK A**
 ## From the deck to the speakers
 
 ```{figure} pics_user/a3-signal-flow.svg
-:alt: The A³ signal flow in six rows. 1, what plays: players into the audio interface, StemDeck deck A on the Core, decks B to D over the network. 2, the desk: four channels, INPUT picks ST or a deck. 3, into 3D: a stereo channel moves one band, a deck channel moves its stems with actions. 4, a3-core mixes: everything into one room mix; the AUX-Sends go to the delay, whose echoes come back through FX RETURN. 5, outputs: MASTER, BOOTH, REC and PHONES. 6, where it is heard: PA speakers, booth speakers, the recording, the headphones.
+:alt: The A³ signal flow, left to right. 1, what plays: players into the audio interface, StemDeck deck A on the Core, decks B to D over the network. 2, the desk: four channels, INPUT picks ST or a deck. 3, into 3D: a stereo channel moves one band, a deck channel moves its stems with actions. 4, a3-core mixes: everything into one room mix; the AUX-Sends go to the delay, whose echoes come back through FX RETURN. 5, outputs and where each is heard: MASTER on the PA speakers, BOOTH on the booth speakers, REC kept on USB stick or disk, PHONES on the headphones.
 
-The way of the sound, top to bottom.
+The way of the sound, left to right.
 ```
 
 1. **What plays.** Players go into the audio interface of A³ Core, in stereo.
