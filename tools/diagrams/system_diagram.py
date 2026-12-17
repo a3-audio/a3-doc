@@ -6,7 +6,7 @@ Left to right in the look of the 2022 draw.io signal flow (see diagram_style.py)
 control above (OSC, red), sound below (black).
 
 - now:  src/user/pics_user/a3-connecting-diagram.png, the facts of the Figma
-        picture it replaces (see connecting_diagram.py for that one's last edit).
+        picture it replaces.
 - 2022: src/drawio/a3_systen_symbol_signalflow.png, the facts of the draw.io file
         beside it (PoE switch, a subwoofer output, no StemDeck).
 
