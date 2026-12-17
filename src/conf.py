@@ -38,6 +38,43 @@ extensions = [
 # A plain ```mermaid fence is a diagram here and on GitHub alike.
 myst_fence_as_directive = ['mermaid']
 
+# One look for every Mermaid diagram, after the original A³ signal-flow drawing
+# (src/development/pics_development/audio_signalflow.drawio.png): flat boxes with a
+# 1 px black outline, black text, right-angled lines, left to right, roomy.
+# The colour families are classDef lines in each diagram; their hex values are
+# sampled from that drawing. The extension overrides `theme` with the light/dark
+# theme names, so both are 'base' to keep the colours on a dark-mode browser too.
+# The extension's default fixes every diagram at 500 px height, which shrinks the
+# tall ones and pads the flat ones; 'auto' keeps each at its own aspect ratio.
+mermaid_height = 'auto'
+mermaid_light_theme = 'base'
+mermaid_dark_theme = 'base'
+mermaid_init_config = {
+    'startOnLoad': False,
+    'theme': 'base',
+    'themeVariables': {
+        'fontFamily': 'Helvetica, Arial, sans-serif',
+        'fontSize': '16px',
+        'background': '#fffff3',
+        'primaryColor': '#ffffff',
+        'primaryTextColor': '#000000',
+        'primaryBorderColor': '#000000',
+        'lineColor': '#000000',
+        'clusterBkg': '#fffff3',
+        'clusterBorder': '#000000',
+        'titleColor': '#000000',
+        'edgeLabelBackground': '#fffff3',
+    },
+    'flowchart': {
+        'curve': 'step',
+        'nodeSpacing': 30,
+        'rankSpacing': 50,
+        'padding': 12,
+        'htmlLabels': True,
+        'useMaxWidth': True,
+    },
+}
+
 # The DJ-knowledge pages link to headings in other pages (page.md#heading).
 myst_heading_anchors = 3
 
