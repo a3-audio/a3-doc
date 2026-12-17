@@ -147,7 +147,7 @@ Listening uses the deck's loop. When you stop, a loop you had on a hot cue comes
 
 Eight pads, A to H, in two columns of four. A set pad shows its name or time. Press it to jump there and
 play. An empty pad sets a cue at the playhead. **SHIFT** and a pad deletes that cue. The pads are the same
-cues as on PLAY. Use them to jump back to a part you are working on and listen again. Cues are saved with
+cues as on LIVE. Use them to jump back to a part you are working on and listen again. Cues are saved with
 **Ctrl+S**, like events.
 
 (a3tunes-events-sidecar)=

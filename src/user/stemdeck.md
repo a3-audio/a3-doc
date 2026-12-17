@@ -773,6 +773,7 @@ stemdeck-3d-events
 stemdeck-deck-controls
 a3tunes
 a3tunes-install
+a3tunes-edit
 a3tunes-events
 a3tunes-library
 a3tunes-tags

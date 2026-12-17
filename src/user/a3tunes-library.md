@@ -5,8 +5,8 @@
 # A³ Tunes: prepare a whole library
 
 You have a folder of `.a3mkv` files and want them ready before the gig: waveforms stored, sections
-analysed, genre, label and year filled in. Three commands of `a3tunes` do that, for one file or a whole
-folder. Install the program first: [Install A³ Tunes](a3tunes-install.md). Making the `.a3mkv` from an
+analysed, genre, label and year filled in, 3D events placed. Four commands of `a3tunes` do that, for one
+file or a whole folder (`events` takes a library folder). Install the program first: [Install A³ Tunes](a3tunes-install.md). Making the `.a3mkv` from an
 audio file is [Stem separation](stem-separation.md).
 
 ## The order
@@ -16,6 +16,7 @@ Run them in this order. Each one skips what a file already has, so you can run i
 1. `a3tunes add-waveform`: the waveform, so the window draws a track at once.
 2. `a3tunes add-sections`: the section analysis of the track.
 3. `a3tunes enrich`: genre, label and year from Discogs.
+4. `a3tunes events`: the 3D events, from what the stems do ({ref}`below <a3tunes-library-events>`).
 
 Every command takes **a file or a folder**. A folder is searched with all its subfolders for `*.a3mkv`.
 Links are ignored. Files are handled one by one in path order, and each line says what happened to one
@@ -121,10 +122,10 @@ one of two ways:
 The token is never printed. Keep it out of anything you share: do not put it in a script, a library
 folder or a screenshot. If Discogs refuses the token, the run stops at once.
 
-```{admonition} `a3tunes token set` is not for this
+:::{admonition} `a3tunes token set` is not for this
 :class: note
 `a3tunes token set` stores the **separation server's** token. It does not store the Discogs token.
-```
+:::
 
 ### When it says "nothing found"
 
@@ -137,10 +138,83 @@ folder or a screenshot. If Discogs refuses the token, the run stops at once.
 Only fields that are **empty** are filled. If a track is wrong, fix it by hand: `enrich` will not
 overwrite it.
 
+(a3tunes-library-events)=
+
+## Prepare the 3D events
+
+```sh
+a3tunes events ~/Music/prepared --dry-run
+a3tunes events ~/Music/prepared
+a3tunes events ~/Music/prepared --only "Song" --rules v4
+```
+
+**What it does.** For every set in the library it measures the stems bar by bar and places 3D shots on
+them by rules, so a track arrives with events you can then correct by hand in the
+[editor](a3tunes-events.md). Sets are handled one at a time, and each line says what happened to one set.
+The last line counts them.
+
+**What changes in the file.** For an `.a3mkv` the events go into its **sidecar** beside it
+(`<name>.a3events.json`), **never into the file itself**, the same place the rig keeps its edits
+([where events live](events-where-they-live.md)). Open the track in Tunes and fold the sidecar if you want
+them in the file.
+
+**What it never touches.**
+
+- **Hand events.** Shots, positions and widths you or the rig placed are kept. Only the shots the rules
+  made earlier are redone.
+- A set that **already has events** is `kept` and skipped, unless you give `--replace`.
+- A damaged or newer file, a sidecar of another track or a set with **no beat grid** is left alone, and the
+  line says why.
+
+**Options.**
+
+| Option | What it does |
+| :--- | :--- |
+| `--dry-run` | does the work and says what it would write; writes nothing |
+| `--replace` | redo the prepared shots of sets that already have events |
+| `--only <set>` | only the set with exactly this name |
+| `--rules v1\|v2\|v3\|v4` | the rule set, below. Default **v3**. |
+| `--cache <analysis.xml>` | the analysis cache the grids are read from. By default `~/.config/StemDeck/analysis.xml`. |
+
+**The rule sets.** They are versions, not levels: a later one is not "better" for every track.
+
+| Rules | What they look at |
+| :--- | :--- |
+| **v1** | the track's length only. No measuring. |
+| **v2** | where each stem sounds, bar by bar. Shots are cut so a stem's shot does not outlast its sound. |
+| **v3** | **the default.** v2, plus roles (drums and bass) and the gaps in the drums. A short rest inside a stretch of sound does not end the sound. |
+| **v4** | reads the **attacks per beat**. For now it gives **exactly the same shots as v3**: it is opt-in and meant for trying out as it grows. |
+
+If you run it again with another `--rules`, give `--replace`, or the sets that have events are kept.
+
+The command ends with exit status 0 when no set failed, and 2 otherwise. **Ctrl+C** stops between sets; a
+set is written whole or not at all.
+
+Loose stem files, not in an `.a3mkv`, get the events file `<name>.a3events.json` beside their first stem.
+
+### See what the rules see: `a3-analysis-dump`
+
+When a track gets shots you did not expect, look at what the rules measured. `a3-analysis-dump` prints, for
+each set, a table with one line per bar (the section of the bar, the **attacks per beat** and the **level**
+of each of the four stems) and then the shots the rules would place. It is a dry run: **it writes
+nothing**.
+
+```sh
+a3-analysis-dump ~/Music/stems --cache ~/.config/StemDeck/analysis.xml --match "Song" --rules v4
+```
+
+`--match <text>` picks the sets whose first stem file's name contains the text, `--rules` is as above (default v3). It reads
+folders of loose stem files and needs the grid in the analysis cache; a set with no grid prints "no grid: nothing to
+dump". The section letters are G groove, U build, D drop, B breakdown.
+
+It is a development tool of the `a3-analysis` source, not part of the `a3tunes` package: you build it from a
+checkout with `cmake --build build --target a3-analysis-dump`. If you only want events, you do not need it.
+
 ## Safe by design
 
 - Dry run first, on the whole folder.
 - `enrich` writes only with `--apply`, and only into empty fields.
+- `events` writes only the sidecar, keeps your hand events, and skips sets that already have events.
 - Every written file is checked right after writing. If the check fails, the line says `failed`.
 - Run it again at any time: what is done is skipped.
 - Make a copy of the folder before the first big run, as with any batch edit of files you care about.

@@ -13,54 +13,146 @@ files StemDeck plays.
 :name: a3tunes-picture
 :alt: The A³ Tunes window with two decks side by side, the sphere and the desk between them
 
-PLAY page: deck A left, deck B right, the sphere and the desk in the middle. Each deck shows its four
-stems as lanes, with the events laid over the waveforms.
-```
-
-```{admonition} Status, 2026-12-08
-:class: warning
-This page describes version 03.5+48 of the archive. The window, the mixer and the Booth were built and
-tested by the project on a development machine. They have **not yet been tried by hand on a real
-screen with a real audio device**, and the Booth has not been heard on an interface with four or more
-outputs. If something here does not match what you see, the project wants to know.
+Deck A left, deck B right, the sphere and the desk in the middle. Each deck shows its four stems as
+lanes, with the events laid over the waveforms.
 ```
 
 Install it from the archive: [Install A³ Tunes](a3tunes-install.md).
 
 ## The pages
 
-The row of tabs at the top picks the page.
+The key row at the top of the window picks the page. At its right end sit the gear (Settings) and the
+output pots. The same row holds **SHIFT** and **QUANTIZE** ({ref}`below <a3tunes-shift-quantize>`).
 
-| Page | What it is for |
+| Key | What it is for | Where it is explained |
+| :--- | :--- | :--- |
+| **LIVE** | play: both decks, the sphere, the desk and the library | this page |
+| **EDIT**, then **STEM** | the track's fields and its four stems | [A³ Tunes: edit a track's pages](a3tunes-edit.md) |
+| **EDIT**, then **3D** | place events on the stems | [A³ Tunes: edit events](a3tunes-events.md) |
+| **EDIT**, then **GRID** | the beat grid | [A³ Tunes: edit a track's pages](a3tunes-edit.md) |
+| **EDIT**, then **CUE** | hot cues and loops | [A³ Tunes: edit a track's pages](a3tunes-edit.md) |
+| **EDIT**, then **TAGS** | tag the track | [A³ Tunes: tags](a3tunes-tags.md) |
+
+The five edit keys sit beside LIVE. A tap on any of them opens EDIT on that page; there is no separate
+EDIT key. The edit pages work on the **selected** deck's track. A tap on a key that is already lit does
+nothing.
+
+## Safe to look, careful to save
+
+Playing, loading, the desk and the sphere never write to your files. Hot cues, loops and the edit pages
+change a copy in memory. Ctrl+S (or the page's **SAVE**) is the one step that writes. It saves everything unsaved
+on the selected deck's track in one go: events, hot cues, loops and what you changed on STEM, GRID and
+CUE. The audio is copied unchanged and the result is read back and compared. If the write fails, the file is
+left as it was. TAGS is the exception: a tap there writes at once ({ref}`see tags <a3tunes-tags>`).
+If you open another track or close the window with unsaved edits, Tunes asks: save, discard or cancel.
+
+(a3tunes-shift-quantize)=
+
+## SHIFT and QUANTIZE
+
+A touch screen cannot hold a key and tap another, so **SHIFT** is a latch. Tap it once and it is lit for
+the **next** press on either deck or any page. That press uses it up. The keyboard's Shift counts as well.
+Examples: SHIFT then a hot cue pad deletes that cue; SHIFT then a tap on an event block deletes the event;
+SHIFT with a shot key plays the shot now instead of at the next bar.
+
+**QUANTIZE** is one switch for the whole window, with a step beside it (1/4, 1/8 or 1/16). On, hot cues,
+loop points, shots and added events land on the nearest beat of the grid, and recorded paths snap to the
+step. Off, they land exactly where the playhead is. A track without a grid has no beats to land on.
+
+## LIVE: two decks and the library
+
+Deck A sits left and deck B right, as mirror images, with the sphere and the desk between them. The
+library fills the lower part of the page.
+
+Three keys in the key row set how much room the library gets:
+
+| Key | Layout |
 | :--- | :--- |
-| **SOURCE**, **BROWSE**, **PLAYLIST**, ... | the library: your folders, the tracks in them, and the keys that load a track into deck A or B |
-| **PLAY** | both decks at once: strips, hot cues, the sphere with all eight stems, the desk |
-| **EDIT** | one deck's editor: sphere beside the strip, the event panel underneath |
+| **DECKS** | the decks, the sphere and the desk |
+| **SPLIT** | the decks' lanes shrink, the sphere and the desk stay, the library fills the page under them |
+| **BROWSE** | each deck keeps its header, its pads and its overview. The sphere and the desk step aside and the library takes the rest, with taller rows |
 
-## Two decks
+The choice is remembered. A divider between the decks and the library can be dragged.
 
-Deck A sits left and deck B right. Each has a header with the track, the time and the tempo, a row of
-eight **hot cue pads A to H**, its four stem lanes and, underneath, the whole track as a slim overview.
-The transport row and the shot keys across the top act on the **selected** deck; a click in a deck's
-header or strip selects it. The hot cue pads work on their own deck whether it is selected or not.
+### The library strip
 
-### Hot cues
+Across the top of the library sit **BROWSE**, **PLAYLIST** and **TAGS**, and a search field.
+
+- **BROWSE** lists every source: all tracks, your folders and your playlists.
+- **PLAYLIST** lists the playlists alone, with the chosen one's tracks beside them. **New playlist** makes
+  one, and you drag tracks from the table onto it.
+- **TAGS** filters the library by tag: [A³ Tunes: tags](a3tunes-tags.md).
+- **Search** narrows the table by title, artist and tags as you type.
+
+The table has the columns Title, Artist, Length and Status. A click on a column sorts by it. A track that is
+on a deck carries that deck's badge, **A** or **B** (**AB** on both), and is drawn dimmed. Library folders
+are set in **Settings**, then **LIBRARY** ({ref}`below <a3tunes-settings>`).
+
+### Put a track on a deck
+
+Three ways, all the same result:
+
+1. Double-click a row. It goes to the selected deck.
+2. Highlight a row and press **LOAD** under a deck. It goes to that deck.
+3. Drag a row onto a deck.
+
+A file dropped anywhere on the window opens as well: the first WAV, AIFF, FLAC or `.a3mkv` among them.
+Loading never changes the file, with one exception: a file with no stored waveform gets it written once, at
+the first load ([prepare a whole library](a3tunes-library.md) does that beforehand). A plain WAV, AIFF or
+FLAC opens as an **original-only** track: it plays, but 3D events, cues and edits are read-only and the
+window says so. A bar over the strip offers **Separate stems...**, which needs a separation server
+([Stem separation](stem-separation.md)).
+
+### What a deck shows
+
+Each deck has a header (letter, title, time, length and bar), its four stem lanes with the events laid over
+the waveforms, and the whole track in one slim strip underneath with a tick for each cue. A click in the
+strip seeks. The transport keys act on the **selected** deck; a click in a deck's header or strip selects
+it.
+
+Under the strip, in two tiles:
+
+- **PLAY** (reads PAUSE while it plays), **CUE**, **SYNC**, **MASTER** and **LOAD**. SYNC makes this deck
+  follow the other one's tempo and phase, and needs a grid on both decks. MASTER says which deck leads.
+  Pressing MASTER on the master turns it off.
+- **PITCH**: the tempo readout, a pot, **LOOP**, **IN**, **OUT**, the range key (±8, ±16, ±50 %) and
+  **KEY** (key lock). The pot is 0 % straight up, clockwise is faster; a double click puts it back to 0 %.
+  A new track starts at 0 %. While SYNC follows, the pot is greyed.
+
+On each deck's mixer tile, the **S|O** switch chooses **STEMS** or **ORIGINAL**. A file with no stems
+plays ORIGINAL only.
+
+### Hot cues and loops
 
 - An empty pad sets a cue at the playhead. With **QUANTIZE** on it lands on the nearest beat of the
   grid; without a grid, or with QUANTIZE off, exactly where the playhead is.
 - A set pad shows its time. Pressing it jumps there and plays at once, also when the deck is stopped.
-  Letting go does nothing.
-- **DELETE** is a toggle. While it is lit, the next press on a set pad removes that cue.
-- On the keyboard, **Alt+1** to **Alt+8** are the pads and **Alt+Delete** is DELETE.
-- Cues show as flags above the lanes with a thin line through them, and are saved with **Ctrl+S**.
+  Letting go does nothing. A pad that holds a loop starts the loop instead.
+- To remove a cue: tap **SHIFT**, then the pad. There is no DELETE key on LIVE.
+- **IN** marks a loop's start at the playhead. **OUT** ends the loop there, and it runs. **LOOP** ends a
+  running loop, and starts it again from its start when pressed again. A loop made this way is not saved.
+  A loop on a pad is made on the CUE page ([edit a track's pages](a3tunes-edit.md)).
+- On the keyboard, **Alt+1** to **Alt+8** are the pads A to H of the selected deck, and **Alt+Delete** arms
+  the delete for the next pad, like SHIFT. Cues show as flags above the lanes.
+
+Cues and loops live in the track only after a save (**Ctrl+S**). Until then they are kept in this
+session.
 
 ## The sphere
 
-On PLAY the sphere in the middle shows all eight stems, four per deck, each where its deck's events put
-it. A ring tells the decks apart (A blue, B white). The blobs follow what the deck really plays:
+On LIVE the sphere shows all eight stems, four per deck, each where its deck's events put
+it. A ring marks which deck a blob belongs to. The blobs follow what the deck really plays:
 **ORBIT** circles, **CROSS** jumps, **RISE** climbs, and a position event moves its blob as the playhead
 passes it. This is the same movement the encoders get and StemDeck's stem viewer shows. The sphere on
-PLAY only shows; recording a path is done on EDIT.
+LIVE only shows; recording a path is done on EDIT, 3D.
+
+### The shot keys
+
+Over each deck's mixer tiles, each deck has keys for 3D shots on its stems: **ORBIT**, **CROSS**, **RISE**, **SCAT**,
+with a length and a direction. On the keyboard: **O C R S** fire the shots, **- +** change the length,
+**Left Right** set the direction, **Up Down** the speed, and **1** to **4** choose the stem. SHIFT plays a
+shot now instead of at the next bar. On LIVE a shot is heard. Placing shots in the file is done on EDIT, 3D
+([edit events](a3tunes-events.md)).
 
 ## The desk
 
@@ -72,7 +164,7 @@ plays at the level it has.
 
 ### Main, Booth and Phones
 
-At the right end of the tab row sit three pots with a meter beside each, on every page:
+At the right end of the key row sit three pots with a meter beside each, on every page:
 
 | Pot | What it sets |
 | :--- | :--- |
@@ -84,20 +176,37 @@ All three use the same law as A³ Core: the top is 0 dB, the bottom is silence, 
 back to the top. The meter beside each reads that output itself (bar: average level, line: peak, red at
 0 dBFS). **BOOTH** is greyed unless the Booth plays; **PHONES** is greyed while the speakers play.
 
-### The Booth
+(a3tunes-settings)=
 
-The Booth takes the mix **before MAIN**, as on A³ Core, so MAIN does not change it. It has its own
-decoder, so a booth made of several speakers gets the 3D field decoded for them. In **Settings**, then
-**OUTPUT**:
+## Settings
 
-- **Booth** switches it on. It works beside the phones and beside the speakers.
-- **Booth layout**: *Default* uses the speaker layout's own booth zone, or its main zone when it has
-  none; beside the phones it is the pair of Main summed. Any other layout on the machine can be chosen,
-  and **Edit...** opens the layout editor on it.
-- **Booth channels**: right after Main's outputs, or from a channel you pick.
+The **gear** key at the right end of the key row (or **Ctrl+,**) opens the Settings window. It is its own
+window. It has three keys across the top, **LIBRARY**, **OUTPUT** and **SEPARATION**, and shows one at a
+time. Every change is saved at once. Closing the window only hides it.
 
-Tunes needs an audio device with enough outputs for Main and the Booth together. If there are too few,
-or the channels overlap with Main's, it says "Booth not used" with the reason, and plays on as before.
+| Category | What it holds |
+| :--- | :--- |
+| **LIBRARY** | the library folders (**Add folder**, **Remove**, **Rescan**) and the Discogs token ({ref}`below <a3tunes-discogs>`) |
+| **OUTPUT** | block size, decoder weight, MAIN and BOOTH (speaker layout, subwoofer, crossover), PHONES (headphone curve), the 3D preview at start |
+| **SEPARATION** | the stem separation server: its address, token, model set and cost estimate. See [Stem separation](stem-separation.md). |
+
+### OUTPUT: speakers, booth and phones
+
+MAIN and BOOTH each decode the 3D field for a **speaker layout**. In each chapter you choose the layout
+(**Default** is the one shipped with A³ Core), switch the **Subwoofer** on or off, and set the **Crossover**
+(20 to 300 Hz) where the layout has a sub. The **decoder weight** (basic, max-rE, in-phase) is one choice for
+both. **PHONES** plays the binaural pair, with a headphone curve or none.
+
+The Booth takes the mix **before MAIN**, as on A³ Core, so MAIN does not change it. BOOTH uses the booth zone
+of its layout, or MAIN's layout when it has none.
+
+Each of MAIN, BOOTH and PHONES plays on a JACK client of its own, and **routing is PipeWire's**: Tunes
+has no device or channel choice and links nothing. Connect the ports in PipeWire. A zone whose layout cannot
+be read keeps what it played, or stays silent, and the Settings window says why.
+
+**New...**, **Edit...** and **Delete...** under *Speaker layouts* make and change layouts of Tunes' own.
+A³ Core's layouts are only ever a starting point: they are not changed or deleted. Without any layout on
+the machine, MAIN and BOOTH are silent and the phones play.
 
 ### Block size
 
@@ -114,7 +223,9 @@ machine where A³ Core is playing, that would move Core's block as well. Use Tun
 
 ## Tags
 
-Tag a track on EDIT, then filter the library by tag. See [tag your tracks and filter by tag](a3tunes-tags.md).
+Tag a track on EDIT, then TAGS, then filter the library by tag. See [tag your tracks and filter by tag](a3tunes-tags.md).
+
+(a3tunes-discogs)=
 
 ## Settings: the Discogs token
 
@@ -150,10 +261,11 @@ The line under the buttons says what is going on:
 
 A token with spaces or an empty field is not saved, and the status line says so.
 
-## Events
+## Events and the command line
 
-The editor, the 3D workflow row, what the rig's edits do to a track, and how to save are on
-[A³ Tunes: edit events](a3tunes-events.md).
+The 3D editor, what the rig's edits do to a track, and how to save are on
+[A³ Tunes: edit events](a3tunes-events.md). The STEM, GRID and CUE pages are on
+[A³ Tunes: edit a track's pages](a3tunes-edit.md).
 
-To prepare a whole folder from the command line (waveforms, sections, genre from Discogs), see
+To prepare a whole folder from the command line (waveforms, sections, genre from Discogs, 3D events), see
 [A³ Tunes: prepare a whole library](a3tunes-library.md).
