@@ -116,3 +116,6 @@ machine where A³ Core is playing, that would move Core's block as well. Use Tun
 
 The editor, what the rig's edits do to a track, and how to save are on
 [A³ Tunes: edit events](a3tunes-events.md).
+
+To prepare a whole folder from the command line (waveforms, sections, genre from Discogs), see
+[A³ Tunes: prepare a whole library](a3tunes-library.md).

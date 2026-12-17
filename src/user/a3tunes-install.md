@@ -91,8 +91,9 @@ a3tunes --help
 ```
 
 `a3tunes prepare` makes the `.a3mkv` from an audio file, with the stems from a separation
-server; `add-waveform`, `server` and `token` are the other commands. How to get a server, and
-what has and has not been tested, is on [Stem separation](stem-separation.md).
+server; `add-waveform`, `add-sections`, `enrich`, `server` and `token` are the other commands. The three
+that prepare a library are on [A³ Tunes: prepare a whole library](a3tunes-library.md). How to get a
+server, and what has and has not been tested, is on [Stem separation](stem-separation.md).
 
 ## Remove it
 
