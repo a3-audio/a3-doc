@@ -112,7 +112,45 @@ The block is a PipeWire setting for the whole machine, and Tunes sets it every t
 machine where A³ Core is playing, that would move Core's block as well. Use Tunes on a laptop.
 ```
 
+## Tags
+
+Tag a track on EDIT, then filter the library by tag. See [tag your tracks and filter by tag](a3tunes-tags.md).
+
+## Settings: the Discogs token
+
+**Settings**, **LIBRARY**, **DISCOGS** holds the token A³ Tunes uses to ask Discogs for a track's genre,
+label, album, year and styles. It is optional: LOOK UP also asks MusicBrainz.
+
+You need a **personal access token** from your own Discogs account (its developer settings). Then:
+
+1. Paste it into the field. It shows dots. **Show** displays what you typed; a token that is already saved is
+   never shown.
+2. **Save** keeps it. The field empties.
+3. **Test token** asks Discogs whether it works. It takes a few seconds and the window stays usable.
+4. **Remove** deletes the saved token.
+
+**Where it is kept.** In `~/.config/a3-tunes/discogs.token`, in a folder only you can open, in a file only
+you can read (mode 0600). Tunes refuses to read it if others can. It is written through a temporary file, so
+a crash cannot leave half a token. It is not in `settings.json`. LOOK UP on the STEM page and `a3tunes enrich`
+read the same file. The token goes only to Discogs.
+
+If the environment variable `DISCOGS_TOKEN` is set when Tunes starts, it wins over the saved file.
+
+The line under the buttons says what is going on:
+
+| Status line | Meaning |
+| :--- | :--- |
+| **No token** | nothing is saved and `DISCOGS_TOKEN` is not set |
+| **Token saved** | a usable file exists. It has not been tested. |
+| **Token from DISCOGS_TOKEN (it overrides a saved one)** | the environment variable is in use |
+| **Asking Discogs ...** | a test is running (up to 20 seconds) |
+| **Token works** | Discogs accepted the token |
+| **Token invalid or refused: ...** | Discogs said no, or the file is empty or readable by others. The reason names the file, never the token. |
+| **Token not tested: ...** | Discogs could not be reached or was busy. Try again; the token may be fine. |
+
+A token with spaces or an empty field is not saved, and the status line says so.
+
 ## Events
 
-The editor, what the rig's edits do to a track, and how to save are on
+The editor, the 3D workflow row, what the rig's edits do to a track, and how to save are on
 [A³ Tunes: edit events](a3tunes-events.md).

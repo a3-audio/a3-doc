@@ -774,5 +774,6 @@ stemdeck-deck-controls
 a3tunes
 a3tunes-install
 a3tunes-events
+a3tunes-tags
 events-where-they-live
 ```
