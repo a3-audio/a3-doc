@@ -171,9 +171,11 @@ On `main` since `v03.5`, not tagged yet.
 
 ### The whole system
 
-- **NI Stems are no longer supported.** A `.stem.mp4` file in the library is ignored: it is not
-  listed as a set and raises no error. Use `.a3mkv` tracks (made in A³ Tunes) or loose stem files.
-  Changes in `a3-analysis` and `a3-stemdeck`.
+- **StemDeck no longer reads `.stem.mp4` files; it plays `.a3mkv` sets and loose stem files.** A
+  `.stem.mp4` file in the library is not listed and raises no error. An `.a3mkv` whose stem source
+  was recorded as `ni-stems` opens as before and shows its stem source as `unknown`; the file itself
+  is not changed, and no new file is written with that value. Changes in `a3-analysis`,
+  `a3-stemdeck` and `a3-mkv-format`.
 
 ## v03.5 (2026-12-01)
 
