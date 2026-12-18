@@ -40,64 +40,67 @@ records it at the next bar, as on StemDeck.
 
 On the blocks, **NOW** marks the event under the playhead on each stem.
 
-### Height: BASE, DEPTH, RATE, INVERT
+### Height
 
-The height tile (6 in the row below) makes a shot move up and down while it runs. It has three pots and a key. A
-shot you have selected takes the change; with nothing selected they set the defaults for the next shot you place.
-
-- **BASE** is the height the movement is centred on, in degrees from the horizon (0 to 90).
-- **DEPTH** is how far it swings up and down around that height, in degrees.
-- **RATE** is how fast the swing goes, in steps of 1/4, 1/2, 1, 2 and 4 cycles per shot. SCAT keeps its random height.
-- **INVERT** swings the other way round, so two stems on the same rate move against each other.
-
-A **dimmed** pot shows the shape's own value: you have not set it. A bright pot shows a value you set.
-**Double-tap a pot** to give the shape's own value back (RATE goes back to x1). The curve above the pots draws the
-stem's height across the shot. **RISE** is the same thing with presets: it starts at the shot's home height and
-climbs to 60 degrees at rate 1.
+A shot can move up and down while it runs. The ELEVATION tile (6 in the row below) holds the keys and the RATE pot
+for it. Underneath, a shot stores four fields for this: a base height, a depth, a rate and an invert flag. The
+keys write them for you; the tile has no BASE or DEPTH pot any more. **RISE** (AZIMUTH **STEADY**) is the same
+thing with its own climb: it starts at the shot's home height and climbs to 60 degrees while its depth is unset.
 
 Files saved with height settings carry four extra fields per event. Older versions of Tunes and the decks do not
 know them and **drop them the next time they save the track**, so keep to one version while you edit heights.
 
+(a3tunes-events-page)=
+
+## The 3D page
+
+On **EDIT**, **3D**, from top to bottom:
+
+- **The deck select bar**, **A** and **B**, directly under the header. It sits there on the other EDIT pages too.
+- **Four stem lanes**, one per stem, across the full width.
+- **Three viewers of equal width**, **TOP**, **SIDE** and **3D**, with the **HOTCUES** pads beside them. All
+  three show the playhead's state of **all four stems**. A drag in **TOP** sets the azimuth, a drag in **SIDE**
+  the elevation; **3D** only shows.
+- **The workflow row**, the tiles below, under the viewers.
+
+(a3tunes-events-row)=
+
 ## The 3D workflow row
 
-On **EDIT**, **3D**, a row of tiles sits under the stem lanes. They run left to right in the order you
-work: make an event, set where it starts, how long it is, how it moves, how fast, how high, then step to the
-next one. The last tile holds your hot cues. Every tile works on the **selected** event, on the stem you
-chose with the stem keys. With nothing selected, the length, motion, speed and height tiles say **(NEW)** in
-their names: they then set the defaults for the next shot you place, and nothing in the file changes.
+The tiles run left to right in the order you work: make an event, set where it starts and how long it is, how it
+moves around you, how it moves up and down, how wide it sounds, then step to the next one. The badge numbers skip
+5, because that tile is gone. Every tile works on the **selected** event, on the stem you chose with the stem keys.
+With nothing selected, the length, azimuth and elevation tiles say **(NEW)** in their names: they then set the
+defaults for the next shot you place, and nothing in the file changes.
 
-Every change is one undo step (**UNDO** in the toolbar, **Ctrl+Z**). If a rig sidecar is on the track,
-edits are refused until you fold it ({ref}`below <a3tunes-events-sidecar>`).
+Every change is one undo step (**UNDO** on tile 1, **Ctrl+Z**). If a rig sidecar is on the track, edits are
+refused until you fold it ({ref}`below <a3tunes-events-sidecar>`).
 
 | Tile | What it is for |
 | :--- | :--- |
-| **1 EVENT** | choose a type, add, copy or delete an event |
+| **1 EVENT** | add, copy, delete, move and undo |
 | **2 START POSITION** | where the event starts |
 | **3 LENGTH** | how many bars a shot lasts |
-| **4 MOTION** | ORBIT, CROSS, RISE, SCAT; direction and seed |
-| **5 SPEED** | how fast the motion runs |
-| **6 HEIGHT** | how the stem moves up and down |
-| **7 NEXT** | step through the events and listen |
+| **4 AZIMUTH** | the path around you: circle, cross, scatter, steady |
+| **6 ELEVATION** | how the stem moves up and down |
+| **7 WIDTH** | how wide the stem sounds during the shot |
+| **8 NEXT** | step through the events and listen |
 | **HOTCUES** | your eight hot cues, to jump back |
 
 ### 1 EVENT
 
-The three keys on top choose the **type** of the next event:
+The tile's title names the selected event: stem, kind and bar, for example "Stem 2 · Shot · bar 1.3". With
+nothing selected it says "No event selected". There is no row to pick an event type: every event can hold all
+the parameters, and the other tiles set them.
 
-- **SHOT**: the stem moves in a shape.
-- **POS**: the stem sits at a position.
-- **WIDTH**: how wide the stem's pair opens.
-
-- **+ NEW** adds one of that type at the playhead, on the nearest beat when **QUANTIZE** is on. A new
-  position or width starts from where the stem is at that moment, so nothing jumps. The new event is
-  selected. If the file refuses the new event (for example a shot already starts on that beat), the status line says why and nothing is added.
-- **Double-tap POS or WIDTH** adds that type's **reset** at the playhead instead: a position reset (the
-  stem goes back home) or a width reset.
-- **DUPLICATE** copies the selected event and puts the copy **where the original ends**, so two copies
-  run one after the other. The copy is marked as yours.
+- **+ NEW** adds a shot at the playhead, on the nearest beat when **QUANTIZE** is on. The new event is
+  selected. If the file refuses it (for example a shot already starts on that beat), the status line says why
+  and nothing is added.
+- **DUPLICATE** copies the selected event and puts the copy **where the original ends**. A width the shot
+  has of its own is copied with it.
 - **DELETE** removes the selected event. **SHIFT** and a tap on an event block does the same.
-
-The foot of the tile says what is selected: "Stem 3 · bar 34.1" (bar, then beat).
+- **◀ BAR** and **BAR ▶**, **◀ BEAT** and **BEAT ▶** move the selected event by a bar or by a beat.
+- **UNDO** and **REDO**.
 
 ### 2 START POSITION
 
@@ -110,30 +113,61 @@ A small sphere seen from above, with **AZIMUTH** and **ELEVATION** pots beside i
   beat: if one sits there it is changed, if not one is made. The shot stays selected.
 - If a **position reset** sits on the shot's beat, START POSITION **replaces it** with a position: a reset
   ignores azimuth and elevation, so changing it would be silent. **UNDO** brings the reset back.
-- To record a path while the track plays, arm REC as before ([The editor](#the-editor)).
 
 ### 3 LENGTH
 
-The arrows step the shot's length. The keys **1/4, 1/2, 1, 2, 4, 8** set it in bars. The foot says where it
-ends ("ends bar 42.1").
+One pot with six detents: **1/4, 1/2, 1, 2, 4 and 8 bars**. A **double-tap** sets 4 bars. The foot says where
+the shot ends ("ends bar 42.1"). A length in a file that lies between two detents shows at the nearer one.
 
-### 4 MOTION
+### 4 AZIMUTH
 
-**ORBIT**, **CROSS**, **RISE**, **SCAT** pick the shape. **REVERSE** runs it the other way round. **NEW SEED**
-draws a new seed for the shot's random part. The foot names what you have ("ORBIT · forward · seed 4821").
+How the stem moves around you. Keys: **CIRCLE ↻**, **CIRCLE ↺**, **CROSS**, **SCATTER**, **STEADY**, a **SPEED**
+pot and **NEW SEED**.
 
-### 5 SPEED
+- **CIRCLE ↻** and **CIRCLE ↺** circle the stem in opposite directions. SPEED sets the laps a shot makes.
+- **CROSS** jumps the stem front, back, left and right on the beat.
+- **SCATTER** hops to random places on the beat, each at its own random height.
+- **STEADY** keeps the start position's azimuth. SPEED is greyed out under it.
+- **SPEED** has the steps 1/4, 1/2, 1, 2 and 4; a **double-tap** gives x1.
+- **NEW SEED** draws a new seed for the random part, another pattern of the same kind. It works on a shot
+  that exists; a new shot's seed is drawn when it is added.
 
-The big pot sets how fast the shape runs, in steps from 1/4 to 4. **1/2x** and **2x** halve or double it. A
-double-tap on the pot goes back to x1.
+The foot names what the shot has ("CIRCLE ↻ · seed 4821").
 
-### 6 HEIGHT
+### 6 ELEVATION
 
-BASE, DEPTH, RATE and INVERT, as described [above](#height-base-depth-rate-invert).
+How the stem moves up and down while the shot runs. Keys: **LIFT**, **SWELL**, **HIGH**, **DIVE**, **STEADY**
+and a **RATE** pot.
 
-### 7 NEXT
+- **LIFT** lifts 30 degrees above the start and back.
+- **SWELL** swells 60 degrees above the start and back.
+- **HIGH** stays up at 60 degrees.
+- **DIVE** goes from 60 degrees down to the floor and back up.
+- **STEADY** holds the start's height.
+- **RATE** has the steps 1/4, 1/2, 1, 2 and 4 cycles a shot; a **double-tap** gives x1.
 
-The tile says where you are ("event 3 of 7") and which event **NEXT** takes ("next: Stem 2 · bar 38.1").
+Under **SCATTER**, **HIGH** and **STEADY** are greyed out: SCATTER starts every hop at its own random height, so
+they would change nothing. With AZIMUTH **STEADY** (RISE), the same values shape its climb. See
+[Height](#height).
+
+### 7 WIDTH
+
+One pot, 0 to 360 degrees, for the width of the selected shot's stem **during the shot**.
+
+- Turning the pot writes a **width event at the shot's start** and a **width reset where the shot ends**, so
+  after the shot the stem has its lane's width again. The pair follows the shot when you move it, change its
+  length, duplicate it or delete it.
+- A **double-tap** (**LANE**) takes both events out again: the shot then has no width of its own and the
+  lane's width holds.
+- A shot with no width of its own shows its **lane's live width**, marked "LANE", and the foot says "lane W,
+  not saved".
+- The **W pot on each stem lane** sets only that live width. It records nothing and is **not saved** with
+  the file. Use the WIDTH tile for a width that belongs to a shot.
+
+### 8 NEXT
+
+The tile says where you are ("event 3 of 7") and which event **NEXT** takes ("next: Stem 2 · bar 38.1"). **NEXT**
+and **PREV** are two keys of the same size.
 
 - **NEXT** selects the next event in the file's order, and **PREV** the one before it. With nothing selected,
   NEXT takes the first and PREV the last. At either end it stays put.

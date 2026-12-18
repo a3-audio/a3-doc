@@ -40,14 +40,26 @@ On `main` since `v03.5`, not tagged yet.
 
 ### A3 Tunes (`a3-tunes`)
 
-- **EDIT > 3D has a workflow row.** Seven tiles take you through a shot from left to right: event, start
-  position, length, motion, speed, height, next. A hot cue tile sits beside them. **LISTEN EVENT** loops
-  the selected event on the deck and plays it. A double tap on a pot gives its default back. **DUPLICATE**
-  copies the shot. **NEXT** and **PREV** move the playhead to the next or previous event. See
-  {ref}`the 3D workflow row <a3tunes-events>`.
-- **A shot's height can move while it runs.** The settings box has HEIGHT, DEPTH and RATE pots and an INVERT
-  key. Files saved this way carry four extra fields per event; older versions of Tunes and the decks drop
-  them when they save the track. See {doc}`Tunes: edit events </user/a3tunes-events>`.
+- **EDIT > 3D is rebuilt.** The deck select bar (A, B) sits directly under the header. Four stem lanes run
+  across the full width; under them three equal viewers, **TOP** (a drag sets the azimuth), **SIDE** (a drag
+  sets the elevation) and **3D** (display only), all showing the playhead's state of all four stems, with the
+  HOTCUES pads beside them. The workflow row below has new tiles: **1 EVENT** (its title names the event, for
+  example "Stem 2 · Shot · bar 1.3"; there is no event-type row any more, since every event can hold all
+  parameters; with moves by bar and beat, UNDO and REDO), **2 START POSITION** stacked over **3 LENGTH** (one
+  pot with detents 1/4, 1/2, 1, 2, 4 and 8 bars, a double-tap sets 4), **4 AZIMUTH** (CIRCLE ↻, CIRCLE ↺, CROSS,
+  SCATTER, STEADY, SPEED, NEW SEED), **6 ELEVATION** (LIFT, SWELL, HIGH, DIVE, STEADY, RATE; HIGH and STEADY are
+  greyed under SCATTER), **7 WIDTH** and **8 NEXT** with NEXT and PREV of equal size. The numbers skip 5. See
+  {ref}`the 3D page <a3tunes-events-page>`.
+- **A shot has its own width.** The WIDTH tile's pot (0 to 360 degrees) writes a width event at the shot's
+  start and a reset where it ends; a double-tap takes both out. The pair follows the shot when it moves,
+  changes length, is duplicated or deleted. The lane's **W pot** now only sets the stem's live width: it
+  records nothing and is not saved with the file. The files' format is unchanged.
+- **EDIT > 3D has a workflow row** that takes you through a shot from left to right. A hot cue tile sits beside
+  the viewers. **LISTEN EVENT** loops the selected event on the deck and plays it. A double tap on a pot gives
+  its default back. **DUPLICATE** copies the shot. **NEXT** and **PREV** move the playhead to the next or
+  previous event.
+- **A shot's height can move while it runs.** The ELEVATION tile's keys and RATE pot set it. Files saved this way carry four extra fields per event; older versions of Tunes and the decks
+  drop them when they save the track. See {doc}`Tunes: edit events </user/a3tunes-events>`.
 - **A TAGS page, and a tag filter in the library.** Tap tags onto a track on EDIT > TAGS: your own groups,
   plus Discogs-style suggestions from the track's genre field. The library's TAGS view filters by tag. A tag
   is saved in the track's file and nothing else in the file changes. See
@@ -102,7 +114,7 @@ On `main` since `v03.5`, not tagged yet.
 - **LISTEN EVENT always loops whole bars.** The loop starts on the downbeat at or before the event and
   runs as many bars as it takes to hold the whole event, at least one (a 5-beat event plays 8 beats), so it
   lands back on the one. Near the end of the track it keeps to the whole bars that still fit. See
-  {ref}`the 3D workflow row <a3tunes-events>`.
+  {ref}`the 3D workflow row <a3tunes-events-row>`.
 - **A file built without an original opens in STEMS.** Library files made with `--no-original` play their
   stems. Choosing ORIGINAL on such a track is refused with "this track has no original: it was built from
   its stems, which play".
@@ -112,6 +124,9 @@ On `main` since `v03.5`, not tagged yet.
 
 ### a3-analysis (`a3-analysis`)
 
+- **A RISE with a depth of 0 keeps its width.** AZIMUTH STEADY writes a RISE with depth 0 so the stem holds
+  still; its width used to narrow to 20 % along the rise curve anyway, so a still stem "breathed". A RISE with
+  no depth set narrows as before.
 - **A downbeat less than 25 ms before 0 s stays bar 1.** A grid's first beat may now be slightly negative
   (for example -0.006 s) instead of being wrapped a bar later. Tracks whose bar count was one bar late
   (found on one trance track) are fixed when they are analysed again, or with `a3tunes rephase`.
