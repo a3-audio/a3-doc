@@ -59,9 +59,15 @@ On **EDIT**, **3D**, from top to bottom:
 - **The deck select bar**, **A** and **B**, directly under the header. It sits there on the other EDIT pages too.
 - **Four stem lanes**, one per stem, across the full width.
 - **Three viewers of equal width**, **TOP**, **SIDE** and **3D**, with the **HOTCUES** pads beside them. All
-  three show the playhead's state of **all four stems**. A drag in **TOP** sets the azimuth, a drag in **SIDE**
-  the elevation; **3D** only shows.
+  three show the playhead's state of **all four stems**, each with its **width**, the selected stem's strongest
+  and the others pale. A drag in **TOP** sets the azimuth, a drag in **SIDE** the elevation; **3D** only shows
+  and takes no touch.
 - **The workflow row**, the tiles below, under the viewers.
+
+**On a small display** the page gives height back. At a page height of 1080 px (a 1920 x 1080 window) the
+layout is as described. Below that, the tiles' keys get lower by a smooth ramp, not in one step, down to
+under half their height, and the stem lanes and the hot cue pads take the height they give up. The deck select
+bar keeps its full height. The words on a lowered key stay legible.
 
 (a3tunes-events-row)=
 
@@ -98,8 +104,26 @@ the parameters, and the other tiles set them.
   and nothing is added.
 - **DUPLICATE** copies the selected event and puts the copy **where the original ends**. A width the shot
   has of its own is copied with it.
+- **INVERTED** (next to DUPLICATE, for a shot only) puts a copy where the original ends that **runs it
+  back**: the stem goes on from where the original ended and comes back to where it began, with no jump at the
+  seam. The copy gets a start position holding the original's last pose, and where the copy ends the stem
+  returns to what held there before. Copy, positions and width are **one undo step**. It is refused, and
+  nothing changes, when another shot already starts where the original ends. What it does depends on the shape:
+  - **CIRCLE** runs the same circle the other way round, exactly the original mirrored in time.
+  - **STEADY** (a RISE with depth 0) and the **height waves** come back from the height where the original
+    ended to the height where it began. A wave that comes back by itself (whole cycles) is kept; one that ends
+    off its start (rate 1/2 or 1/4) is given that end as its base and the way back as its depth.
+  - **RISE** climbs back the same way. If it ended mid-climb (rate 1/2 or 1/4), its width jumps at the seam,
+    because the engine has no way to start a shot already narrowed.
+  - **CROSS** runs its jumps backwards, and **SCATTER** repeats its random hits (it cannot run them back).
+    Both are jumps by design, so they cannot join smoothly; the copy starts at the original's end and its last
+    beat lands where the original began.
 - **DELETE** removes the selected event. **SHIFT** and a tap on an event block does the same.
-- **◀ BAR** and **BAR ▶**, **◀ BEAT** and **BEAT ▶** move the selected event by a bar or by a beat.
+- **◀ BAR** and **BAR ▶**, **◀ BEAT** and **BEAT ▶** move the selected event by a bar or by a beat. A
+  shot takes its **start position** (the stem's position event on the shot's beat) and its width along, in the
+  same undo step. If a position already sits on the target beat, it stays, the start stays behind, and the
+  status line says so. DUPLICATE and DELETE leave the start where it is: a position holds until the next one,
+  so it is not the shot's alone.
 - **UNDO** and **REDO**.
 
 ### 2 START POSITION
@@ -113,6 +137,9 @@ A small sphere seen from above, with **AZIMUTH** and **ELEVATION** pots beside i
   beat: if one sits there it is changed, if not one is made. The shot stays selected.
 - If a **position reset** sits on the shot's beat, START POSITION **replaces it** with a position: a reset
   ignores azimuth and elevation, so changing it would be silent. **UNDO** brings the reset back.
+- An elevation **below the horizon** is kept in a shot, including with a height setting: the height wave goes
+  no lower than the start. On a **horizontal speaker layout** a position and the same one mirrored below the
+  horizon (+30 and -30 degrees) sound the same: you need a speaker below the listener to hear the difference.
 
 ### 3 LENGTH
 
@@ -154,9 +181,11 @@ they would change nothing. With AZIMUTH **STEADY** (RISE), the same values shape
 
 One pot, 0 to 360 degrees, for the width of the selected shot's stem **during the shot**.
 
-- Turning the pot writes a **width event at the shot's start** and a **width reset where the shot ends**, so
-  after the shot the stem has its lane's width again. The pair follows the shot when you move it, change its
-  length, duplicate it or delete it.
+- Turning the pot writes a **width event at the shot's start** and a **width reset where the shot ends**.
+  **A width set in a shot ends with the shot**: after it, the lane's live width counts again. The same holds for
+  a width event inside a shot whose reset is missing (an older file): it lasts to the shot's end, unless the
+  stem's next width event comes first. A width set outside every shot still holds until a reset. The pair
+  follows the shot when you move it, change its length, duplicate it or delete it.
 - A **double-tap** (**LANE**) takes both events out again: the shot then has no width of its own and the
   lane's width holds.
 - A shot with no width of its own shows its **lane's live width**, marked "LANE", and the foot says "lane W,

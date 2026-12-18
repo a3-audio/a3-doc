@@ -83,10 +83,45 @@ Across the top of the library sit **BROWSE**, **PLAYLIST** and **TAGS**, and a s
   one, and you drag tracks from the table onto it.
 - **TAGS** filters the library by tag: [A³ Tunes: tags](a3tunes-tags.md).
 - **Search** narrows the table by title, artist and tags as you type.
+- **ANALYZE**, at the strip's right end of the library page (the PLAY browser has no such key), runs the
+  analysis on the **selected tracks**; it is greyed without a selection. See
+  {ref}`analyse in the library <a3tunes-analyze-key>`.
 
 The table has the columns Title, Artist, Length and Status. A click on a column sorts by it. A track that is
 on a deck carries that deck's badge, **A** or **B** (**AB** on both), and is drawn dimmed. Library folders
 are set in **Settings**, then **LIBRARY** ({ref}`below <a3tunes-settings>`).
+
+(a3tunes-analyze-key)=
+
+### Analyse in the library
+
+Select tracks on the library page and press **ANALYZE**. Tunes sends each one to the separation server, one
+set after the other and one run at a time, and the status line follows. A set that already holds an analysis
+is skipped; **SHIFT** and ANALYZE analyses it again (as `a3tunes analyze --force`).
+
+For each set it analysed, Tunes then finishes the job:
+
+- **The analysis is stored** in the set: beats, downbeats, tempo and events.
+- **The 3D events are made again by rules v5**, as `a3tunes events --rules v5 --replace` does. **Events you
+  made by hand stay**; only shots the rules made earlier are redone. See
+  {ref}`what the rules place <a3tunes-events-rules>`.
+- **Hot cues are suggested on free pads only.** A pad that holds a cue is never touched, moved or renamed. A
+  cue lands on the set's nearest bar line, never within 4 bars of a cue the set holds, suggestions keep 8 bars
+  apart, and at most the free pads of A to H are used (8 at most). When pads run short, drops come first, then
+  phrase starts, then breakdowns, then build-ups.
+- Events and cues are written to the set's **sidecar**, as the rig's edits are, and the file itself is
+  not rewritten for them. A sidecar that is damaged, from a newer version or of another track is left alone
+  and the set gets neither. Before you save edits to such a set, fold the sidecar into the file
+  ({ref}`when the rig has edited the track <a3tunes-events-sidecar>`).
+
+ANALYZE needs the **separation server's address and token** in Settings ({ref}`SEPARATION <a3tunes-settings>`),
+and the set must be a five-track file (original and four stems). A set built **without an original** is
+fine: its four stems are sent like any other's.
+
+```{note}
+The analysis service is a **private service for now**. There is no public server to point Tunes at; you
+need one set up for you.
+```
 
 ### Put a track on a deck
 
@@ -121,7 +156,8 @@ Under the strip, in two tiles:
 
 On each deck's mixer tile, the **S|O** switch chooses **STEMS** or **ORIGINAL**. A file with no stems
 plays ORIGINAL only. A file built **without an original** is the other way round: it opens in STEMS, and
-choosing ORIGINAL is refused with "this track has no original: it was built from its stems, which play".
+**ORIGINAL is greyed** (its tooltip says "Built from its stems: this set has no original"). That is an
+ordinary set, not a fault.
 
 **The switch has no gap while the deck plays.** The deck fades from one set to the other in **10 ms**
 (441 frames) at the same position. Position, loop, cue and grid stay, and your events are not reloaded.

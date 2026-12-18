@@ -50,10 +50,28 @@ On `main` since `v03.5`, not tagged yet.
   SCATTER, STEADY, SPEED, NEW SEED), **6 ELEVATION** (LIFT, SWELL, HIGH, DIVE, STEADY, RATE; HIGH and STEADY are
   greyed under SCATTER), **7 WIDTH** and **8 NEXT** with NEXT and PREV of equal size. The numbers skip 5. See
   {ref}`the 3D page <a3tunes-events-page>`.
-- **A shot has its own width.** The WIDTH tile's pot (0 to 360 degrees) writes a width event at the shot's
-  start and a reset where it ends; a double-tap takes both out. The pair follows the shot when it moves,
-  changes length, is duplicated or deleted. The lane's **W pot** now only sets the stem's live width: it
-  records nothing and is not saved with the file. The files' format is unchanged.
+- **A width set in a shot ends with the shot.** The WIDTH tile's pot (0 to 360 degrees) writes a width event at
+  the shot's start and a reset where it ends; after the shot the lane's live width counts again. A double-tap
+  takes both out. The pair follows the shot when it moves, changes length, is duplicated or deleted. A width
+  inside a shot whose reset is missing (an older file) also ends with the shot. The lane's **W pot** only sets
+  the stem's live width: it records nothing and is not saved with the file, and the hidden panel's width slider
+  no longer records either. The files' format is unchanged.
+- **Every EDIT viewer shows every stem's width**: TOP, SIDE and 3D. TOP's drag sets the azimuth, SIDE's the
+  elevation; 3D is display only.
+- **DUPLICATE INVERTED** (tile 1) copies a shot where it ends and runs it back, without a jump at the seam: a
+  circle exactly mirrored, STEADY and the height waves back to their start height. A RISE that ends mid-climb
+  widens at the seam, and CROSS and SCATTER cannot join smoothly. One undo step; refused when a shot already
+  starts where the original ends.
+- **MOVE takes the shot's start position along**, in one undo step, with the shot and its width.
+- **A start position below the horizon is kept in a shot.** On a horizontal speaker layout it sounds the same
+  as the mirrored position above; a speaker below the listener is needed to hear a difference.
+- **EDIT on a small display** gives height back to the stem lanes and the hot cue pads below a page height of
+  1080 px, on a smooth ramp; 1920 x 1080 is unchanged.
+- **ANALYZE in the library** (and **SHIFT** + ANALYZE to analyse again) runs the analysis service on the
+  selected tracks, renews their 3D events by rules v5 (events made by hand are kept) and sets hot cues on free
+  pads only: never over an existing cue, on bar lines, 8 at most. It needs the separation service's address
+  and token in Settings. The analysis service is a private service for now. A set built without an original
+  is ordinary: its ORIGINAL key is greyed. See {ref}`analyse in the library <a3tunes-analyze-key>`.
 - **EDIT > 3D has a workflow row** that takes you through a shot from left to right. A hot cue tile sits beside
   the viewers. **LISTEN EVENT** loops the selected event on the deck and plays it. A double tap on a pot gives
   its default back. **DUPLICATE** copies the shot. **NEXT** and **PREV** move the playhead to the next or
@@ -116,8 +134,8 @@ On `main` since `v03.5`, not tagged yet.
   lands back on the one. Near the end of the track it keeps to the whole bars that still fit. See
   {ref}`the 3D workflow row <a3tunes-events-row>`.
 - **A file built without an original opens in STEMS.** Library files made with `--no-original` play their
-  stems. Choosing ORIGINAL on such a track is refused with "this track has no original: it was built from
-  its stems, which play".
+  stems. Its ORIGINAL key is greyed: it is an ordinary
+  set, not a fault.
 - **`a3tunes rephase <file-or-folder> [--write]`** moves a grid's bar 1 onto a downbeat just before the start
   (see the next group). Dry run unless `--write`. See
   {doc}`Tunes: prepare a whole library </user/a3tunes-library>`.

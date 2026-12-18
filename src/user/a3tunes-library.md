@@ -116,6 +116,9 @@ failed files. **Ctrl+C** stops; the file in progress is left as it was.
 
 **In the library.** A track with a stored analysis shows **ANALYZED** after `ok` in the **Status**
 column.
+The library page's **ANALYZE** key does the same for the selected tracks and then renews their 3D events by
+rules v5 and sets hot cues on free pads: {ref}`analyse in the library <a3tunes-analyze-key>`. The analysis
+service is a private service for now.
 
 ## Fill genre, label and year from Discogs
 
