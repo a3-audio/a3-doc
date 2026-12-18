@@ -108,6 +108,8 @@ A small sphere seen from above, with **AZIMUTH** and **ELEVATION** pots beside i
 - **Double-tap a pot** to put it back to 0.
 - On a **position** the change moves that position. On a **shot** the start is the position at the shot's
   beat: if one sits there it is changed, if not one is made. The shot stays selected.
+- If a **position reset** sits on the shot's beat, START POSITION **replaces it** with a position: a reset
+  ignores azimuth and elevation, so changing it would be silent. **UNDO** brings the reset back.
 - To record a path while the track plays, arm REC as before ([The editor](#the-editor)).
 
 ### 3 LENGTH
@@ -141,7 +143,9 @@ The tile says where you are ("event 3 of 7") and which event **NEXT** takes ("ne
   key then reads **STOP LISTENING**; press it again to stop. While it listens, **NEXT** and **PREV** move the
   loop to the next event. It needs a beat grid; without one it says so.
 
-Listening uses the deck's loop. When you stop, a loop you had on a hot cue comes back.
+The listen loop **belongs to the deck it was started on**. If you select the other deck, the loop ends on the
+first one, and the key no longer reads STOP LISTENING. Listening uses the deck's loop. When you stop, a loop
+you had on a hot cue comes back.
 
 ### HOTCUES
 
@@ -149,6 +153,58 @@ Eight pads, A to H, in two columns of four. A set pad shows its name or time. Pr
 play. An empty pad sets a cue at the playhead. **SHIFT** and a pad deletes that cue. The pads are the same
 cues as on LIVE. Use them to jump back to a part you are working on and listen again. Cues are saved with
 **Ctrl+S**, like events.
+
+(a3tunes-events-rules)=
+
+## What the rules place: v3, v4 and v5
+
+`a3tunes events` places shots for you by rules ({ref}`how to run it <a3tunes-library-events>`). You correct
+them by hand here. Your own shots, positions and widths are never touched; only shots the rules made earlier
+are redone. The rules name stems by their place: the second is **tops** (hats, snares, rolls), the third is
+**music**, as in a set of low, tops, music and vocals.
+
+### Rules v4: rolls
+
+v3 is the default. **v4** is v3 plus a **roll finder**. A roll is a run of bars before a landing (a return of
+the beat, a gap in the drums, the end of a build-up) in which the tops play a pulse and get **faster step by
+step**: quarters, then eighths, then sixteenths. It is 2 to 16 bars long, and a track gets at most 8 bars of
+roll per minute.
+
+Each step of a roll becomes shots on the **tops** stem: a **CROSS** at x1 for quarters, a **SCAT** at x2 for
+eighths and at x4 for sixteenths and finer, with the height waving more and faster from eighths on. A step
+shorter than half a bar is left alone. Where v4 finds no roll, or the bars carry no attacks, it places exactly
+what v3 places. It needs nothing but the stems.
+
+### Rules v5: use the analysis
+
+**v5** is v4 plus the result of [`a3tunes analyze`](a3tunes-library.md#analyse-beats-and-events-on-the-server)
+that is stored in the file. A file **without** a stored analysis gets v4, so v5 never leaves a track bare.
+
+The server's events become shots, each on the nearest bar line of **your** grid:
+
+| The server heard | What v5 places |
+| :--- | :--- |
+| **build-up** | a **RISE** on the **music** stem, as long as the build-up, **at most 8 bars** |
+| **roll** | an **ORBIT** on the **tops** stem at **speed 2**, as long as the roll, at most 4 bars |
+| **drop** | on the **tops** stem, by turns: a **CROSS** of 1 bar, then a **SCAT** of 4 bars, then a CROSS again |
+| **breakdown** | nothing |
+
+- Only events with a **confidence of 0.5 or more** count.
+- **Your hand shots are never touched**, and nothing is placed within 2 beats of one on the same stem.
+- A v4 shot that is in the way of a v5 shot on the same stem is replaced; other shots stay.
+- Nothing is placed past the end of the track or without a beat grid.
+- The same track and the same analysis give the same shots every time.
+
+### What to expect
+
+The analysis is a first guess, not a verdict:
+
+- **Build-ups are found weakly.** Expect misses and wrong starts.
+- **Rolls are not verified** against real tracks yet.
+- The thresholds were tuned on **two tracks**. A genre far from those may fool them.
+
+Run `a3tunes events` with `--dry-run` first, open the tracks you will play, and delete what you do not like.
+The shots are marked as made by the rules, so a re-run with `--replace` redoes only those.
 
 (a3tunes-events-sidecar)=
 

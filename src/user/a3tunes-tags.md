@@ -33,7 +33,13 @@ lists everything the track has. A tap on a tag there clears it.
 - **MY TAGS** is a free-text field. Type tags separated by commas and press Return, or leave the field.
   Whatever you type there that is not in a group stays free text.
 - **CLEAR ALL TAGS** clears every group tag of this track. The free text stays.
-- **EDIT TAGS...** is shown but does nothing yet. You cannot rename or delete a tag or group in Tunes yet.
+- **EDIT TAGS...** opens the tag editor: rename, merge, delete and order groups and tags
+  ([below](#change-your-groups-and-tags-the-tag-editor)).
+
+If the tiles do not fit the screen, the page **scrolls**.
+
+Text you typed in **MY TAGS** on the STEM page and did not save yet is **not lost** when you tap TAGS: the
+TAGS page starts from it, and a tap keeps it.
 
 ### Suggestions from Discogs
 
@@ -42,9 +48,59 @@ If the track's **genre** field holds styles from Discogs, for example from **LOO
 Nothing is set by itself. A tap on a dashed chip sets that tag. A style that is new to the vocabulary joins
 **Genre** first. Setting up the token is on [the Settings page](a3tunes.md#settings-the-discogs-token).
 
+(a3tunes-tags-editor)=
+
+## Change your groups and tags: the tag editor
+
+Rename a tag, merge two, delete one, or put your groups in the order you want. On **EDIT**, **TAGS**, press
+**EDIT TAGS...**. The page has three columns: the **groups**, the **tags of the selected group**, and what
+the library holds that is **not yet a tag**. **DONE** or **◀ TAGS** takes you back.
+
+**It changes your files.** A rename, merge or delete is written at once into **every track that has the
+tag**, in place, in the track's own tag list. Audio, events, cues and grid are not touched. A track loaded
+on a deck takes the new tags and keeps playing. A track that cannot be saved (a rig sidecar is on it, or the
+file is damaged) is left as it is: the status line counts those files and names them, and the rest is
+changed.
+
+**Undo.** **UNDO** takes back the last step, track files included. It works **only while the editor is open**.
+When you press DONE or ◀ TAGS the steps are gone. Files that were refused when the step was made are not
+part of it.
+
+| Key | What it does |
+| :--- | :--- |
+| **RENAME** (group) | renames the group. Its tags stay in it. |
+| **▲ ▼** beside a group | moves the group up or down. |
+| **DELETE GROUP** | deletes the group **and all its tags**, also from the tracks. |
+| **+ NEW GROUP** | adds a group. |
+| colour row | the colour of the group's **dot**: one of six, or none. The dot is a small mark beside the group's name and nothing else. A group you never coloured has the colour of its place. |
+| **MANUAL**, **A–Z**, **MOST USED** | the order of the group's tags. MOST USED counts your tracks. |
+| **RENAME** (tag) | renames the tag in every track that has it. |
+| **◀ EARLIER**, **LATER ▶** | moves a tag in its group's manual order. Only while MANUAL is on. |
+| **MOVE TO GROUP** | puts the tag into another group. |
+| **MERGE INTO …** | folds the tag into another tag **of the same group**. |
+| **DELETE TAG** | removes the tag from the tracks and from the list. |
+| **+ NEW TAG** | adds a tag to the selected group. |
+
+**Names.** The rules are those of the TAGS page: no comma, at most 64 characters, and a name exists once
+across all groups, whatever its case. If you rename a tag to the name of another tag **of the same group**,
+Tunes asks and then merges them: every track that had the old name gets the other one. A name that belongs to
+a tag in **another group** is refused, and the name box stays open for another name.
+
+**Hold to delete.** A tag or group that **no track uses** goes with one tap. One that tracks use opens a
+dialog that says how many tracks lose it. There you hold **HOLD TO DELETE** for **one second**; the key fills
+while you hold, and nothing happens if you let go early. For a tag the dialog also offers **SHOW THE n
+TRACKS** (it closes the editor and shows them in the library's TAGS view) and **MERGE INTO … INSTEAD**.
+
+**On-screen keyboard.** Names are typed on a keyboard on the screen (shift, numbers, **DEL**, **SPACE**,
+**CANCEL**, **OK**), so you need no keyboard at the deck.
+
+**Found in your library, not yet a tag.** The third column lists free-text tags your tracks have that are in
+no group. **+ ADD** makes one a tag of the group named under **ADD GOES TO GROUP**. **ADD ALL** adds every one
+shown. **HIDE** stops suggesting one; the tracks keep it.
+
 ## What changes in your file
 
-- **A tap writes at once.** There is no save step and Ctrl+S is not needed.
+- **A tap writes at once.** There is no save step and Ctrl+S is not needed. The tag editor writes at once too.
 - Only the track's `myTags` is rewritten. Audio, events, cues and grid are not touched.
 - The library's row for the track updates right away.
 - Tags are plain names in the file, so the library search, and the **MY TAGS** field on the STEM page, see
@@ -58,7 +114,7 @@ Nothing is set by itself. A tap on a dashed chip sets that tag. A style that is 
 ## Filter the library
 
 In the library, the **TAGS** key sits beside **BROWSE** and **PLAYLIST**. Press it. Each group is a column
-of chips. Tap chips to narrow the list.
+of chips. Tap chips to narrow the list. A long list **scrolls**.
 
 - **Within a group the chips are "or".** Tap House and Techno: tracks with either.
 - **Across groups the chips are "and".** Tap Deep House and Peak: tracks with Deep House and Peak.

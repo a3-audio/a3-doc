@@ -60,8 +60,8 @@ On `main` since `v03.5`, not tagged yet.
 - **Prepare a whole library from the command line.** `a3tunes add-waveform` stores the waveform,
   `a3tunes add-sections` stores the section analysis, and `a3tunes enrich` fills empty genre, label and year
   from Discogs (a dry run unless you give `--apply`). A file opened in the window without a waveform now gets
-  it stored in the file. `a3tunes events --rules v4` selects the newer rules; it starts as exactly v3, so it is
-  opt-in. See {doc}`Tunes: prepare a whole library </user/a3tunes-library>`.
+  it stored in the file. `a3tunes events --rules v4` selects the newer rules, which find rolls; v3 stays
+  the default, so v4 is opt-in. See {doc}`Tunes: prepare a whole library </user/a3tunes-library>`.
 - **Saving is much faster.** A save writes the head of the file in place and no longer rewrites the whole
   file. When it has to write a new file, a hard link you made stays a way back.
 - **A silent stem keeps a thin baseline** in its waveform lane in every view, and a silent stretch draws the
@@ -78,19 +78,50 @@ On `main` since `v03.5`, not tagged yet.
 - **LOAD is on the deck.** The library has no LOAD A/B keys any more; use a deck's LOAD key, a double click
   or dragging.
 - **Output:** MAIN, BOOTH and PHONES share one JACK client, with an On switch per output.
+- **A tag editor.** On EDIT > TAGS, **EDIT TAGS...** renames, merges, deletes and orders groups and tags, and
+  gives a group a colour dot. A rename, merge or delete rewrites every affected track in place and the decks
+  follow. An on-screen keyboard types the names, and a tag or group that tracks use is deleted with a one-second
+  hold. **UNDO** works only while the editor is open. See
+  {ref}`change your groups and tags <a3tunes-tags-editor>`.
+- **The TAGS page and the library's tag filter scroll**, so no tile or chip is cut off. A **MY TAGS** edit on
+  STEM that is not saved yet is no longer lost when you tap TAGS.
+- **LISTEN EVENT's loop belongs to the deck** it was started on: selecting the other deck ends it. **START
+  POSITION** on a shot replaces a position reset at the shot's beat, so the drag is heard. Paths with umlauts
+  and other non-ASCII characters now work on the command line.
+- **`a3tunes analyze <file|folder> [--force]`** asks the separation server for beats, downbeats, tempo and
+  events and stores them in the `.a3mkv`. A file that has an analysis is skipped. The server needs analyze
+  job API 1.1. The library's Status column shows **ANALYZED**. See
+  {ref}`analyse beats and events <a3tunes-library-analyze>`.
+- **`a3tunes events --rules v5`** is v4 plus the stored analysis: a build-up becomes a RISE on the music stem
+  (8 bars at most), a roll an ORBIT at speed 2 on the tops, a drop a CROSS and a SCAT by turns, a breakdown
+  nothing. Hand shots are never touched. A file with no analysis gets v4. Build-ups are found weakly and
+  rolls are unverified. See {ref}`rules v5 <a3tunes-events-rules>`.
+- **ORIGINAL and STEMS switch without a gap** while the decks play: a 10 ms crossfade at the same position,
+  nothing reloads, and loop, cue and events stay. Both sets are in memory during the switch. Without an audio
+  device Tunes reloads as before. See {doc}`A³ Tunes </user/a3tunes>`.
 
 ### a3-analysis (`a3-analysis`)
 
 - **`a3-analysis-dump` shows what the event rules see of a set**, bar by bar, with the shots they would
   place and the four stem slots with their drums and bass roles. Use it to see why a shot lands where it does.
-- **Rules v4** read the attacks per beat, tied to the bars of the section analysis. They are selectable and
-  start exactly as v3, so nothing changes until you ask for v4.
+- **Rules v4** read the attacks per beat, tied to the bars of the section analysis, and **find rolls**: the
+  tops follow a roll step by step with CROSS and SCAT shots at x1, x2 and x4. Where no roll is found they
+  place what v3 places. v3 stays the default, so nothing changes until you ask for v4. See
+  {ref}`what the rules place <a3tunes-events-rules>`.
 - **A shot's height modulation** (base, depth, rate, invert) is part of the event model; RISE is the preset.
   The event panel edits it, one undo step each.
 - **Event blocks look clearer.** Blocks are a fifth of the lane, with rows mirrored around the shot row. Where
   blocks overlap, only the one on top keeps its chip, and NOW stays on the top block at the playhead.
 - **An `.a3mkv` original can be played as a stem set.** The event panel groups its controls in captioned
   tiles when wide and names the stem.
+
+### a3-stem-separator (`a3-stem-separator`)
+
+- **An analyze job beside the separation** (service API 1.1). It returns beats, downbeats and tempo from Beat
+  This! (MIT code and weights), and events with a confidence from our own feature rules: `build-up`, `roll`,
+  `drop` and `breakdown`. It takes the four stems of a set, or the mix alone (events then at 0.7 of their
+  confidence). Build-ups are found weakly and rolls are unverified. Cues are an empty list for now. The
+  server must be deployed again with the new image before `a3tunes analyze` works against it.
 
 ### a3-doc (`a3-doc`)
 

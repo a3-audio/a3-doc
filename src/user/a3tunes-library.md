@@ -5,7 +5,7 @@
 # A³ Tunes: prepare a whole library
 
 You have a folder of `.a3mkv` files and want them ready before the gig: waveforms stored, sections
-analysed, genre, label and year filled in, 3D events placed. Four commands of `a3tunes` do that, for one
+analysed, genre, label and year filled in, 3D events placed. Five commands of `a3tunes` do that, for one
 file or a whole folder (`events` takes a library folder). Install the program first: [Install A³ Tunes](a3tunes-install.md). Making the `.a3mkv` from an
 audio file is [Stem separation](stem-separation.md).
 
@@ -16,7 +16,8 @@ Run them in this order. Each one skips what a file already has, so you can run i
 1. `a3tunes add-waveform`: the waveform, so the window draws a track at once.
 2. `a3tunes add-sections`: the section analysis of the track.
 3. `a3tunes enrich`: genre, label and year from Discogs.
-4. `a3tunes events`: the 3D events, from what the stems do ({ref}`below <a3tunes-library-events>`).
+4. `a3tunes analyze`: beats, tempo and events from the separation server ({ref}`below <a3tunes-library-analyze>`). Optional; rules v5 need it.
+5. `a3tunes events`: the 3D events, from what the stems do ({ref}`below <a3tunes-library-events>`).
 
 Every command takes **a file or a folder**. A folder is searched with all its subfolders for `*.a3mkv`.
 Links are ignored. Files are handled one by one in path order, and each line says what happened to one
@@ -84,6 +85,38 @@ the track), save, and run the command again.
 waveform. No timing has been measured for this page; run the dry run on one file to see. The dry run
 does the full analysis, so it costs the same time as the real run.
 
+(a3tunes-library-analyze)=
+
+## Analyse beats and events on the server
+
+```sh
+a3tunes analyze ~/Music/prepared/track.a3mkv
+a3tunes analyze ~/Music/prepared
+a3tunes analyze ~/Music/prepared --force
+```
+
+**What it does.** The separation server listens to the track and returns the beats, the downbeats, the tempo
+and the **events** it hears: build-ups, rolls, drops and breakdowns, each with a confidence from 0 to 1.
+Tunes stores the result **in the `.a3mkv`**, in its analysis block under `analysis.analyze`, in place: the
+audio is not read or rewritten, and nothing else in the file changes. [The rules v5](a3tunes-events.md#rules-v5-use-the-analysis) read it to place 3D
+shots.
+
+**What you need.** The same server and token as for [stem separation](stem-separation.md)
+(`a3tunes server set`, `a3tunes token set`). The server must run **analyze job API 1.1**; an older server is
+refused with a message. Tunes mixes the file's **four stems** and uploads the mix, so the file must be a
+five-track file (original and four stems). A file that is not, or cannot be read, is `refused`.
+
+**Skips.** A file that already holds an analysis is `skipped`. **`--force`** analyses it again and replaces
+the stored result.
+
+**What it costs.** The server's GPU time is billed by the server's owner, and Tunes has no estimate for it. It
+says so before it starts. Each file prints one line with the number of events (and how many have a
+confidence of 0.5 or more), the cues and the tempo. The last line counts analysed, skipped, refused and
+failed files. **Ctrl+C** stops; the file in progress is left as it was.
+
+**In the library.** A track with a stored analysis shows **ANALYZED** after `ok` in the **Status**
+column.
+
 ## Fill genre, label and year from Discogs
 
 ```sh
@@ -145,7 +178,7 @@ overwrite it.
 ```sh
 a3tunes events ~/Music/prepared --dry-run
 a3tunes events ~/Music/prepared
-a3tunes events ~/Music/prepared --only "Song" --rules v4
+a3tunes events ~/Music/prepared --only "Song" --rules v5
 ```
 
 **What it does.** For every set in the library it measures the stems bar by bar and places 3D shots on
@@ -173,7 +206,7 @@ them in the file.
 | `--dry-run` | does the work and says what it would write; writes nothing |
 | `--replace` | redo the prepared shots of sets that already have events |
 | `--only <set>` | only the set with exactly this name |
-| `--rules v1\|v2\|v3\|v4` | the rule set, below. Default **v3**. |
+| `--rules v1\|v2\|v3\|v4\|v5` | the rule set, below. Default **v3**. |
 | `--cache <analysis.xml>` | the analysis cache the grids are read from. By default `~/.config/StemDeck/analysis.xml`. |
 
 **The rule sets.** They are versions, not levels: a later one is not "better" for every track.
@@ -183,7 +216,10 @@ them in the file.
 | **v1** | the track's length only. No measuring. |
 | **v2** | where each stem sounds, bar by bar. Shots are cut so a stem's shot does not outlast its sound. |
 | **v3** | **the default.** v2, plus roles (drums and bass) and the gaps in the drums. A short rest inside a stretch of sound does not end the sound. |
-| **v4** | reads the **attacks per beat**. For now it gives **exactly the same shots as v3**: it is opt-in and meant for trying out as it grows. |
+| **v4** | v3, plus a **roll finder** that reads the attacks per beat. Where it finds no roll, it gives exactly the shots of v3. Opt-in. |
+| **v5** | v4, plus the stored result of [`a3tunes analyze`](#analyse-beats-and-events-on-the-server). A file without one gets v4. Opt-in. |
+
+What v4 and v5 place, and where they are weak, is on [the events page](a3tunes-events.md#what-the-rules-place-v3-v4-and-v5).
 
 If you run it again with another `--rules`, give `--replace`, or the sets that have events are kept.
 

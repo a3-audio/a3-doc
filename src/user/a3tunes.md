@@ -122,6 +122,13 @@ Under the strip, in two tiles:
 On each deck's mixer tile, the **S|O** switch chooses **STEMS** or **ORIGINAL**. A file with no stems
 plays ORIGINAL only.
 
+**The switch has no gap while the deck plays.** The deck fades from one set to the other in **10 ms**
+(441 frames) at the same position. Position, loop, cue and grid stay, and your events are not reloaded.
+It costs memory: the deck holds **both sets** until the fade is over, so a long track needs more RAM for a
+moment (the decoded audio is about 170 MB per stem for an 8-minute track). If **no audio device is running**,
+Tunes reloads the track instead, as before. A switch waits until the last one's memory is freed, and while
+you scratch.
+
 ### Hot cues and loops
 
 - An empty pad sets a cue at the playhead. With **QUANTIZE** on it lands on the nearest beat of the
