@@ -120,7 +120,8 @@ Under the strip, in two tiles:
   A new track starts at 0 %. While SYNC follows, the pot is greyed.
 
 On each deck's mixer tile, the **S|O** switch chooses **STEMS** or **ORIGINAL**. A file with no stems
-plays ORIGINAL only.
+plays ORIGINAL only. A file built **without an original** is the other way round: it opens in STEMS, and
+choosing ORIGINAL is refused with "this track has no original: it was built from its stems, which play".
 
 **The switch has no gap while the deck plays.** The deck fades from one set to the other in **10 ms**
 (441 frames) at the same position. Position, loop, cue and grid stay, and your events are not reloaded.

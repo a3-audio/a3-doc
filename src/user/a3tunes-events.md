@@ -141,7 +141,10 @@ The tile says where you are ("event 3 of 7") and which event **NEXT** takes ("ne
   event and look at each one.
 - **LISTEN EVENT** (under the hot cue pads) loops the selected event on the selected deck and plays it. The
   key then reads **STOP LISTENING**; press it again to stop. While it listens, **NEXT** and **PREV** move the
-  loop to the next event. It needs a beat grid; without one it says so.
+  loop to the next event. It needs a beat grid; without one it says so. The loop always covers whole bars:
+  it starts on the downbeat at or before the event and runs as many bars as it takes to hold the whole event,
+  at least one. A 5-beat event plays 8 beats, so the loop lands back on the one. The event itself is not
+  changed.
 
 The listen loop **belongs to the deck it was started on**. If you select the other deck, the loop ends on the
 first one, and the key no longer reads STOP LISTENING. Listening uses the deck's loop. When you stop, a loop

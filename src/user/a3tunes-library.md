@@ -246,6 +246,14 @@ dump". The section letters are G groove, U build, D drop, B breakdown.
 It is a development tool of the `a3-analysis` source, not part of the `a3tunes` package: you build it from a
 checkout with `cmake --build build --target a3-analysis-dump`. If you only want events, you do not need it.
 
+### Move a grid's bar 1: `a3tunes rephase`
+
+A grid analysed before this fix could put bar 1 a whole bar late on a track that starts on its one, so every
+bar count (phrases, rules, loops) was one too high. `a3tunes rephase <file-or-folder>` shows which files
+would change; add `--write` to change them. It moves only the first beat, a bar earlier, and skips grids you
+corrected by hand. Events are stored in beats, so after a rephase they sit a bar earlier in time: run
+`a3tunes events <library> --replace` and check the events you placed by hand.
+
 ## Safe by design
 
 - Dry run first, on the whole folder.

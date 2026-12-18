@@ -99,8 +99,27 @@ On `main` since `v03.5`, not tagged yet.
 - **ORIGINAL and STEMS switch without a gap** while the decks play: a 10 ms crossfade at the same position,
   nothing reloads, and loop, cue and events stay. Both sets are in memory during the switch. Without an audio
   device Tunes reloads as before. See {doc}`A³ Tunes </user/a3tunes>`.
+- **LISTEN EVENT always loops whole bars.** The loop starts on the downbeat at or before the event and
+  runs as many bars as it takes to hold the whole event, at least one (a 5-beat event plays 8 beats), so it
+  lands back on the one. Near the end of the track it keeps to the whole bars that still fit. See
+  {ref}`the 3D workflow row <a3tunes-events>`.
+- **A file built without an original opens in STEMS.** Library files made with `--no-original` play their
+  stems. Choosing ORIGINAL on such a track is refused with "this track has no original: it was built from
+  its stems, which play".
+- **`a3tunes rephase <file-or-folder> [--write]`** moves a grid's bar 1 onto a downbeat just before the start
+  (see the next group). Dry run unless `--write`. See
+  {doc}`Tunes: prepare a whole library </user/a3tunes-library>`.
 
 ### a3-analysis (`a3-analysis`)
+
+- **A downbeat less than 25 ms before 0 s stays bar 1.** A grid's first beat may now be slightly negative
+  (for example -0.006 s) instead of being wrapped a bar later. Tracks whose bar count was one bar late
+  (found on one trance track) are fixed when they are analysed again, or with `a3tunes rephase`.
+- **Events up to 25 ms before the play position still fire**, so an event on beat 0 of such a grid is not
+  skipped.
+- **The separator's low and tops stems (space4) count in the section classifier**: the low stem gives the
+  floor, the tops give the attacks. The sections StemDeck shows for space4 sets change on about 10 % of
+  bars; shots are unchanged.
 
 - **`a3-analysis-dump` shows what the event rules see of a set**, bar by bar, with the shots they would
   place and the four stem slots with their drums and bass roles. Use it to see why a shot lands where it does.
@@ -114,6 +133,11 @@ On `main` since `v03.5`, not tagged yet.
   blocks overlap, only the one on top keeps its chip, and NOW stays on the top block at the playhead.
 - **An `.a3mkv` original can be played as a stem set.** The event panel groups its controls in captioned
   tiles when wide and names the stem.
+
+### a3-stemdeck (`a3-stemdeck`)
+
+- **Pins bumped** to the new `a3-analysis`, `a3-mkv-format` and `a3-library`, so the decks read the
+  grid and the sections as described above.
 
 ### a3-stem-separator (`a3-stem-separator`)
 
