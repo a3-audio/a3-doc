@@ -70,6 +70,12 @@ StemDeck takes the same engine fixes. The old NI-format reader is gone for good.
   as the mirrored position above; a speaker below the listener is needed to hear a difference.
 - **EDIT on a small display** gives height back to the stem lanes and the hot cue pads below a page height of
   1080 px, on a smooth ramp; 1920 x 1080 is unchanged.
+- **Drop a folder of originals and everything runs by itself.** Dragging a folder onto A³ Tunes collects its
+  audio files, asks once with the count and the separation cost, and then separates, builds and analyses each
+  track unattended: grid, 3D events by rules v5 and hot cues. Sub-folders are kept, sets already in the library
+  are skipped, and a failing track never stops the rest. `a3tunes prepare` does the same and gains `--no-analyze`.
+  The old event rules are no longer a separate step of the separation. See {doc}`Tunes: prepare a whole library
+  </user/a3tunes-library>`.
 - **ANALYZE in the library** (and **SHIFT** + ANALYZE to analyse again) runs the analysis service on the
   selected tracks, renews their 3D events by rules v5 (events made by hand are kept) and sets hot cues on free
   pads only: never over an existing cue, on bar lines, 8 at most. It needs the separation service's address

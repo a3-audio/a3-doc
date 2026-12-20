@@ -120,6 +120,26 @@ The library page's **ANALYZE** key does the same for the selected tracks and the
 rules v5 and sets hot cues on free pads: {ref}`analyse in the library <a3tunes-analyze-key>`. The analysis
 service is a private service for now.
 
+## Drop a folder of originals: everything runs by itself
+
+Drag a folder (or several tracks) of original audio files (`.wav`, `.aif`, `.aiff`, `.flac`) onto the A³ Tunes
+window. Tunes collects the audio files in it, sub-folders included, and asks **once**: how many tracks, which are
+skipped and why, and an estimate of the separation cost (the analysis is billed too and has no estimate). After
+you confirm, one track after the other is separated on the server, built into an `.a3mkv` with its original, and
+analysed: tempo and grid, 3D events by rules v5 and hot cues on free pads. Nothing more is asked.
+
+- The sets land in the first library folder, keeping the dropped folder's name and its sub-folders: dropping
+  `Techno` puts the sets into `<library>/Techno/...`.
+- A track whose set (same name) is already anywhere in the library is skipped, so dropping the same folder
+  twice pays nothing twice. A set that has no analysis yet is only analysed.
+- A track that fails never stops the others. If the analysis fails after the separation, the set stays in the
+  library and is listed as *not analysed*; drop the folder again, or use ANALYZE in the library.
+- Tracks that are not 44.1 kHz, have more than two channels, run over 20 minutes or cannot be read are
+  skipped with the reason.
+- `a3tunes prepare` does the same on the command line, analysis included; `--no-analyze` leaves it out, and it
+  then exits with 3 if only the analysis failed, with the set kept. It needs the separation service's address
+  and token like the library's ANALYZE key.
+
 ## Fill genre, label and year from Discogs
 
 ```sh
