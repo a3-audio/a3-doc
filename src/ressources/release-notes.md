@@ -13,7 +13,10 @@ For how the system got here, the reasoning and the wrong turns included, see
 A³ Tunes gets a rebuilt 3D editor and an ANALYZE key: one tap sends a track to the analysis service and
 leaves it with new 3D events and hot cues. Shots can carry their own width, run back with DUPLICATE
 INVERTED and play below the horizon, and the grid's bar 1 is found more reliably (`a3tunes rephase`).
-StemDeck takes the same engine fixes. The old NI-format reader is gone for good.
+StemDeck takes the same engine fixes. The library page gains a folder tree, a TAGS branch, REFRESH, a column
+menu and playlist renaming. Dropping a folder of originals prepares it unattended. All shot speeds are now in
+note values relative to the bar, and rules v5 move the height with the music. The old NI-format reader is gone
+for good.
 
 ### a3-core (`a3-core`)
 
@@ -43,6 +46,21 @@ StemDeck takes the same engine fixes. The old NI-format reader is gone for good.
 
 ### A3 Tunes (`a3-tunes`)
 
+- **The library page is much more useful.** **REFRESH** (beside ANALYZE) rescans the library; it also looks
+  again when the window comes to the front and when PLAY shows the library, reading only folders whose
+  modification time changed (a file edited in place needs REFRESH). **BROWSE** is a real folder tree with
+  sub-folders and a **TAGS** branch (a click toggles a tag, tags combine, an active tag is orange). A
+  right-click on the table header shows or hides any of 31 columns; the choice is remembered and numbers sort
+  as numbers. A double-click on a playlist's name renames it, and **New playlist** goes straight into the
+  edit. **ANALYZE** now also stands in the PLAY browser's strip. A track whose file or folder is gone leaves
+  the list at once, and comes back with the next rescan; a playlist keeps the entry but does not show it.
+  See {doc}`A³ Tunes </user/a3tunes>`.
+- **Speeds and rates are in note values.** SPEED and RATE step through 19 values relative to the bar, from
+  1/32T to 8 bars (T = triplet, a dot = dotted; 4/4 assumed), shown as "1/4", "1/8T", "1/2." or "2 bars", no
+  longer per length of the shot. SPEED is one lap for an ORBIT and the hop interval for CROSS and SCAT; RATE is
+  one height wave. Unset shows **AUTO** on the deck pads: ORBIT one lap per bar, CROSS and SCAT one hop per
+  beat, the height wave one wave across the whole shot. Files carry the note value, and the format version
+  moved. See {ref}`speeds in note values <a3tunes-events-notevalues>`.
 - **EDIT > 3D is rebuilt.** The deck select bar (A, B) sits directly under the header. Four stem lanes run
   across the full width; under them three equal viewers, **TOP** (a drag sets the azimuth), **SIDE** (a drag
   sets the elevation) and **3D** (display only), all showing the playhead's state of all four stems, with the
@@ -132,9 +150,10 @@ StemDeck takes the same engine fixes. The old NI-format reader is gone for good.
   job API 1.1. The library's Status column shows **ANALYZED**. See
   {ref}`analyse beats and events <a3tunes-library-analyze>`.
 - **`a3tunes events --rules v5`** is v4 plus the stored analysis: a build-up becomes a RISE on the music stem
-  (8 bars at most), a roll an ORBIT at speed 2 on the tops, a drop a CROSS and a SCAT by turns, a breakdown
-  nothing. Hand shots are never touched. A file with no analysis gets v4. Build-ups are found weakly and
-  rolls are unverified. See {ref}`rules v5 <a3tunes-events-rules>`.
+  (8 bars at most, climbing 80 degrees), a roll an ORBIT on the tops that laps twice and lifts 30 degrees, a
+  drop a CROSS (with a SWELL, one wave per 4-bar phrase) and a SCAT by turns, a breakdown a gentle sink of
+  bass and drums from 15 degrees to the horizon. Between events nothing moves. Hand shots are never touched.
+  A file with no analysis gets v4. Build-ups are found weakly and rolls are unverified. See {ref}`rules v5 <a3tunes-events-rules>`.
 - **ORIGINAL and STEMS switch without a gap** while the decks play: a 10 ms crossfade at the same position,
   nothing reloads, and loop, cue and events stay. Both sets are in memory during the switch. Without an audio
   device Tunes reloads as before. See {doc}`A³ Tunes </user/a3tunes>`.
@@ -165,8 +184,11 @@ StemDeck takes the same engine fixes. The old NI-format reader is gone for good.
 
 - **`a3-analysis-dump` shows what the event rules see of a set**, bar by bar, with the shots they would
   place and the four stem slots with their drums and bass roles. Use it to see why a shot lands where it does.
+- **Rules v5 move the height with the music** (all heights between the horizon and the zenith): a SWELL on the
+  drop's CROSS shots, a 30 degree lift on the roll's ORBIT, an 80 degree RISE on build-ups, and a sink of bass
+  and drums from 15 degrees to the horizon in breakdowns. Speeds and rates in event rules are note values.
 - **Rules v4** read the attacks per beat, tied to the bars of the section analysis, and **find rolls**: the
-  tops follow a roll step by step with CROSS and SCAT shots at x1, x2 and x4. Where no roll is found they
+  tops follow a roll step by step with CROSS and SCAT shots hopping on quarters, eighths and sixteenths. Where no roll is found they
   place what v3 places. v3 stays the default, so nothing changes until you ask for v4. See
   {ref}`what the rules place <a3tunes-events-rules>`.
 - **A shot's height modulation** (base, depth, rate, invert) is part of the event model; RISE is the preset.
@@ -180,6 +202,8 @@ StemDeck takes the same engine fixes. The old NI-format reader is gone for good.
 
 - **Pins bumped** to the new `a3-analysis`, `a3-mkv-format` and `a3-library`, so the decks read the
   grid and the sections as described above.
+- **Shot speeds in note values** on the decks too: the deck's event editor steps SPEED through the same
+  values, and a shot plays its own default (AUTO) where none is set.
 
 ### a3-stem-separator (`a3-stem-separator`)
 
@@ -198,6 +222,8 @@ StemDeck takes the same engine fixes. The old NI-format reader is gone for good.
   without the reserve, or whose new head is too big, is rewritten whole as before. `rewriteMetadataWhole`
   always writes a new file, so a hard link stays a way back. The stem source `ni-stems` is retired: it is read
   as `unknown` and no file is written with it.
+
+- **Events carry SPEED and RATE as a fixed note-value text**; the format version moved.
 
 ### a3-library (`a3-library`)
 
