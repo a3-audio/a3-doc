@@ -132,10 +132,15 @@ For each set it analysed, Tunes then finishes the job:
 - **The 3D events are made again by rules v5**, as `a3tunes events --rules v5 --replace` does. **Events you
   made by hand stay**; only shots the rules made earlier are redone. See
   {ref}`what the rules place <a3tunes-events-rules>`.
-- **Hot cues are suggested on free pads only.** A pad that holds a cue is never touched, moved or renamed. A
-  cue lands on the set's nearest bar line, never within 4 bars of a cue the set holds, suggestions keep 8 bars
+- **Hot cues are suggested on free pads only.** A pad that holds a cue is never touched, moved or renamed. The
+  first cue is **INTRO**, on the beat before the first audible sound (pad A, not on a bar line); the others
+  are named **PHRASE**, **BUILD**, **DROP** and **BREAK**, and land on the set's nearest bar line, never within 4 bars of a cue the set holds, suggestions keep 8 bars
   apart, and at most the free pads of A to H are used (8 at most). When pads run short, drops come first, then
   phrase starts, then breakdowns, then build-ups.
+- **The set's metadata is filled in last.** Tunes asks MusicBrainz and Discogs and fills only the fields that
+  are empty: genre, label, album, year and ISRC. Discogs styles that your tag list already has become the set's
+  **MY TAGS**. A failed lookup never fails the analysis. Without a Discogs token, the run says so once, not per
+  set; see {ref}`the Discogs token <a3tunes-discogs>`. `a3tunes prepare --no-enrich` skips this step.
 - Events and cues are written to the set's **sidecar**, as the rig's edits are, and the file itself is
   not rewritten for them. A sidecar that is damaged, from a newer version or of another track is left alone
   and the set gets neither. Before you save edits to such a set, fold the sidecar into the file
@@ -204,7 +209,7 @@ you scratch.
   running loop, and starts it again from its start when pressed again. A loop made this way is not saved.
   A loop on a pad is made on the CUE page ([edit a track's pages](a3tunes-edit.md)).
 - On the keyboard, **Alt+1** to **Alt+8** are the pads A to H of the selected deck, and **Alt+Delete** arms
-  the delete for the next pad, like SHIFT. Cues show as flags above the lanes.
+  the delete for the next pad, like SHIFT. Cues show as markers above the lanes: a line with a flag in the cue's colour and the pad letter.
 
 Cues and loops live in the track only after a save (**Ctrl+S**). Until then they are kept in this
 session.
@@ -252,14 +257,15 @@ back to the top. The meter beside each reads that output itself (bar: average le
 ## Settings
 
 The **gear** key at the right end of the key row (or **Ctrl+,**) opens the Settings window. It is its own
-window. It has three keys across the top, **LIBRARY**, **OUTPUT** and **SEPARATION**, and shows one at a
-time. Every change is saved at once. Closing the window only hides it.
+window. On the left is a tree of pages under three headings, **LIBRARY**, **OUTPUT** and **SEPARATION**; the
+page you choose is on the right. The window opens on the page you used last. Every change is saved at once.
+Closing the window only hides it.
 
-| Category | What it holds |
-| :--- | :--- |
-| **LIBRARY** | the library folders (**Add folder**, **Remove**, **Rescan**) and the Discogs token ({ref}`below <a3tunes-discogs>`) |
-| **OUTPUT** | block size, decoder weight, MAIN and BOOTH (speaker layout, subwoofer, crossover), PHONES (headphone curve), the 3D preview at start |
-| **SEPARATION** | the stem separation server: its address, token, model set and cost estimate. See [Stem separation](stem-separation.md). |
+| Heading | Pages | What they hold |
+| :--- | :--- | :--- |
+| **LIBRARY** | **Folders**, **Discogs** | the library folders (**Add folder**, **Remove**, **Rescan**); the Discogs token ({ref}`below <a3tunes-discogs>`) |
+| **OUTPUT** | **Processing**, **Speaker layouts**, **MAIN**, **BOOTH**, **PHONES** | block size, decoder weight and the 3D preview at start; the layouts; each zone's speaker layout, subwoofer and crossover; the headphone curve |
+| **SEPARATION** | **Server**, **Server token**, **Models and cost**, **Old path (Modal)** | the stem separation server: its address, token, model set and cost estimate. See [Stem separation](stem-separation.md). |
 
 ### OUTPUT: speakers, booth and phones
 

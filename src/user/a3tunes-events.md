@@ -152,7 +152,8 @@ How the stem moves around you. Keys: **CIRCLE ↻**, **CIRCLE ↺**, **CROSS**, 
 pot and **NEW SEED**.
 
 - **CIRCLE ↻** and **CIRCLE ↺** circle the stem in opposite directions. SPEED sets the time of one lap.
-- **CROSS** jumps the stem front, back, left and right on the beat.
+- **CROSS** jumps the stem on the beat: it starts at a point that is at least 60 degrees from the stem's home
+  (the seed picks it), then hops to the opposite side, then to the left and to the right of it.
 - **SCATTER** hops to random places on the beat, each at its own random height.
 - **STEADY** keeps the start position's azimuth. SPEED is greyed out under it.
 - **SPEED** steps through the {ref}`note values <a3tunes-events-notevalues>`. For a circle it is the time of one
@@ -250,6 +251,10 @@ cues as on LIVE. Use them to jump back to a part you are working on and listen a
 them by hand here. Your own shots, positions and widths are never touched; only shots the rules made earlier
 are redone. The rules name stems by their place: the second is **tops** (hats, snares, rolls), the third is
 **music**, as in a set of low, tops, music and vocals.
+
+Whatever the rules place, two things hold. **No shot lands on a silent stem**: a stem below -60 dB on the
+beat the shot starts in gets none. **The second stem (hats and percussion) only gets CROSS and SCAT, never
+ORBIT or RISE.**
 
 ### Rules v4: rolls
 

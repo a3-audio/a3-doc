@@ -59,7 +59,7 @@ The tempo shown on STEM is the grid's: one value, shared with GRID.
 
 SYNC, QUANTIZE, hot cues and loops all lean on the grid, so check it before you cue. The page shows the
 whole track with the zoomed part framed, then a big zoomed waveform with the grid's beat lines over it and
-the bars numbered along the top. A click in the waveform moves the playhead. The mouse wheel zooms. An info
+the bars numbered along the top. A click in the waveform moves the playhead. The mouse wheel (or two fingers on a touchpad) scrolls through the track; hold Ctrl while you turn it to zoom. An info
 box states the method, the tempo, the first beat and whether there is something to save.
 
 | Section | Keys | What they do |
@@ -75,7 +75,7 @@ straight away. If you leave without saving, the file keeps its old grid.
 
 ## CUE: hot cues and loops
 
-The page shows the deck's pads **A to H**. The waveform carries each set pad's flag in its colour, and each
+The page shows the deck's pads **A to H**. The waveform carries each set pad's marker, a line with a flag in the cue's colour that shows the pad letter (and the name where there is room), and each
 loop as a band between two handles. Drag a flag to move the cue (its loop moves with it), or a handle to
 move a loop's edge. A drag is one undo step. With **QUANTIZE** on, every time you set lands on the nearest
 beat.

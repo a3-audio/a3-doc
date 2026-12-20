@@ -46,6 +46,21 @@ for good.
 
 ### A3 Tunes (`a3-tunes`)
 
+- **The wheel scrolls, Ctrl + wheel zooms.** On the stem lanes and on the GRID and CUE views the mouse wheel
+  (or two fingers up and down on a touchpad) scrolls through the track in time; hold Ctrl to zoom. SHIFT +
+  wheel scrolls too. See {doc}`Tunes: edit a track's pages </user/a3tunes-edit>`.
+- **ANALYZE names and colours its hot cues by role.** The first cue is **INTRO**, on the beat before the first
+  audible sound (pad A); the others are **PHRASE**, **BUILD**, **DROP** and **BREAK**. Colours: INTRO white,
+  PHRASE green, BUILD yellow, DROP and PEAK red, BREAK blue, OUTRO violet; a cue without a role is green, and
+  a colour you set yourself stays. A cue is drawn the same everywhere: a line and a flag with the pad letter
+  in the cue's colour, with the name where there is room.
+- **ANALYZE ends by filling in the metadata.** From MusicBrainz and Discogs it fills empty fields only (genre,
+  label, album, year, ISRC) and sets MY TAGS from Discogs styles your tag list already has. A failure never
+  fails the analysis; without a Discogs token the run says so once. `a3tunes prepare --no-enrich` skips it.
+  See {ref}`analyse in the library <a3tunes-analyze-key>`.
+- **Settings is a tree of pages.** LIBRARY (Folders, Discogs), OUTPUT (Processing, Speaker layouts, MAIN,
+  BOOTH, PHONES) and SEPARATION (Server, Server token, Models and cost, Old path (Modal)) stand on the left,
+  the chosen page on the right; the last page is remembered. See {ref}`Settings <a3tunes-settings>`.
 - **The library page is much more useful.** **REFRESH** (beside ANALYZE) rescans the library; it also looks
   again when the window comes to the front and when PLAY shows the library, reading only folders whose
   modification time changed (a file edited in place needs REFRESH). **BROWSE** is a real folder tree with
@@ -170,6 +185,10 @@ for good.
 
 ### a3-analysis (`a3-analysis`)
 
+- **The event rules skip silent stems and keep the hats simple.** No shot lands on a stem below -60 dB on the
+  beat; the second stem (hats and percussion) gets only CROSS and SCAT, never ORBIT or RISE. A CROSS starts at
+  a seeded random point at least 60 degrees from the stem's home, then hops to the opposite side, left and
+  right. See {ref}`what the rules place <a3tunes-events-rules>`.
 - **A RISE with a depth of 0 keeps its width.** AZIMUTH STEADY writes a RISE with depth 0 so the stem holds
   still; its width used to narrow to 20 % along the rise curve anyway, so a still stem "breathed". A RISE with
   no depth set narrows as before.
