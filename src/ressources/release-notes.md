@@ -8,9 +8,12 @@ on a machine, use {doc}`install <../configuration/install>` (`install --update V
 For how the system got here, the reasoning and the wrong turns included, see
 [History](history.md).
 
-## Unreleased
+## v03.6 (2026-12-20)
 
-On `main` since `v03.5`, not tagged yet.
+A³ Tunes gets a rebuilt 3D editor and an ANALYZE key: one tap sends a track to the analysis service and
+leaves it with new 3D events and hot cues. Shots can carry their own width, run back with DUPLICATE
+INVERTED and play below the horizon, and the grid's bar 1 is found more reliably (`a3tunes rephase`).
+StemDeck takes the same engine fixes. The old NI-format reader is gone for good.
 
 ### a3-core (`a3-core`)
 
@@ -177,8 +180,23 @@ On `main` since `v03.5`, not tagged yet.
 - **An analyze job beside the separation** (service API 1.1). It returns beats, downbeats and tempo from Beat
   This! (MIT code and weights), and events with a confidence from our own feature rules: `build-up`, `roll`,
   `drop` and `breakdown`. It takes the four stems of a set, or the mix alone (events then at 0.7 of their
-  confidence). Build-ups are found weakly and rolls are unverified. Cues are an empty list for now. The
-  server must be deployed again with the new image before `a3tunes analyze` works against it.
+  confidence). Build-ups are found weakly and rolls are unverified. **Hot cue suggestions** come from CUE-DETR
+  (MIT code and weights, ETH DISCO): up to 16 phrase starts, snapped to the beat tracker's downbeats; if the cue
+  model fails, `cues` is empty and the result carries a `warnings` entry, beats and events are still returned.
+  The server must be deployed with the new image before `a3tunes analyze` or ANALYZE works against it.
+
+### a3-mkv-format (`a3-mkv-format`)
+
+- **A save writes the file head in place.** New files reserve 5 MiB before the first audio block; a metadata
+  save overwrites only that head and keeps the old head as `<file>.a3head` until the write is checked. A file
+  without the reserve, or whose new head is too big, is rewritten whole as before. `rewriteMetadataWhole`
+  always writes a new file, so a hard link stays a way back. The stem source `ni-stems` is retired: it is read
+  as `unknown` and no file is written with it.
+
+### a3-library (`a3-library`)
+
+- **`SphereView` can show every stem's width** in every view (an option, off by default), used by A³ Tunes'
+  EDIT viewers. StemDeck's own sphere looks as before.
 
 ### a3-doc (`a3-doc`)
 
