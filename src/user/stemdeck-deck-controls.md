@@ -118,8 +118,8 @@ nothing to turn.
 
 Steps:
 
-- **LENGTH and SPEED** step through the same sets as the clip settings: lengths
-  from 1/4 bar to 8 bars, speeds from x1/4 to x4, each turn doubling or halving.
+- **LENGTH and SPEED** step through fixed sets: lengths
+  from 1/4 bar to 8 bars, speeds in {ref}`note values <a3tunes-events-notevalues>` from 1/32T to 8 bars, one value a turn.
   SHIFT turns them the same, because nothing lies in between.
 - **WIDTH** moves **5 degrees** a click, **1 degree** with SHIFT, between 0
   and 360.

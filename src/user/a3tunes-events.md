@@ -151,15 +151,36 @@ the shot ends ("ends bar 42.1"). A length in a file that lies between two detent
 How the stem moves around you. Keys: **CIRCLE ↻**, **CIRCLE ↺**, **CROSS**, **SCATTER**, **STEADY**, a **SPEED**
 pot and **NEW SEED**.
 
-- **CIRCLE ↻** and **CIRCLE ↺** circle the stem in opposite directions. SPEED sets the laps a shot makes.
+- **CIRCLE ↻** and **CIRCLE ↺** circle the stem in opposite directions. SPEED sets the time of one lap.
 - **CROSS** jumps the stem front, back, left and right on the beat.
 - **SCATTER** hops to random places on the beat, each at its own random height.
 - **STEADY** keeps the start position's azimuth. SPEED is greyed out under it.
-- **SPEED** has the steps 1/4, 1/2, 1, 2 and 4; a **double-tap** gives x1.
+- **SPEED** steps through the {ref}`note values <a3tunes-events-notevalues>`. For a circle it is the time of one
+  lap, for **CROSS** and **SCATTER** the interval between two hops. A **double-tap** unsets it.
 - **NEW SEED** draws a new seed for the random part, another pattern of the same kind. It works on a shot
   that exists; a new shot's seed is drawn when it is added.
 
 The foot names what the shot has ("CIRCLE ↻ · seed 4821").
+
+(a3tunes-events-notevalues)=
+
+#### Speeds in note values
+
+SPEED and RATE are relative to the **bar**, in note values, not to the length of the shot. A long shot
+therefore does not move slower than a short one. The set has 19 values, from short to long:
+
+1/32T, 1/32, 1/16T, 1/32., 1/16, 1/8T, 1/16., 1/8, 1/4T, 1/8., 1/4, 1/2T, 1/4., 1/2, 1/2., 1 bar, 2 bars,
+4 bars, 8 bars.
+
+**T** is a triplet (2/3 of the length), a **dot** a dotted value (3/2 of the length); 4/4 is assumed. The pots
+step through the set and show the value as "1/4", "1/8T", "1/2." or "2 bars". A value that is not set shows
+**AUTO** on the deck pads: the shape then plays its own default.
+
+| Shape | AUTO is |
+| :--- | :--- |
+| **CIRCLE** (ORBIT) | one lap per bar |
+| **CROSS** and **SCATTER** | one hop per beat |
+| the height wave | one wave across the whole shot |
 
 ### 6 ELEVATION
 
@@ -171,7 +192,8 @@ and a **RATE** pot.
 - **HIGH** stays up at 60 degrees.
 - **DIVE** goes from 60 degrees down to the floor and back up.
 - **STEADY** holds the start's height.
-- **RATE** has the steps 1/4, 1/2, 1, 2 and 4 cycles a shot; a **double-tap** gives x1.
+- **RATE** steps through the same {ref}`note values <a3tunes-events-notevalues>` and is the time of one height
+  wave. A **double-tap** unsets it: the height is then one wave across the whole shot, the RATE pot's **SHOT**.
 
 Under **SCATTER**, **HIGH** and **STEADY** are greyed out: SCATTER starts every hop at its own random height, so
 they would change nothing. With AZIMUTH **STEADY** (RISE), the same values shape its climb. See
@@ -236,8 +258,8 @@ the beat, a gap in the drums, the end of a build-up) in which the tops play a pu
 step**: quarters, then eighths, then sixteenths. It is 2 to 16 bars long, and a track gets at most 8 bars of
 roll per minute.
 
-Each step of a roll becomes shots on the **tops** stem: a **CROSS** at x1 for quarters, a **SCAT** at x2 for
-eighths and at x4 for sixteenths and finer, with the height waving more and faster from eighths on. A step
+Each step of a roll becomes shots on the **tops** stem: a **CROSS** with a hop on every quarter for quarters, a
+**SCAT** with a hop on every eighth for eighths and on every sixteenth for sixteenths and finer, with the height waving more and faster from eighths on. A step
 shorter than half a bar is left alone. Where v4 finds no roll, or the bars carry no attacks, it places exactly
 what v3 places. It needs nothing but the stems.
 
@@ -250,10 +272,20 @@ The server's events become shots, each on the nearest bar line of **your** grid:
 
 | The server heard | What v5 places |
 | :--- | :--- |
-| **build-up** | a **RISE** on the **music** stem, as long as the build-up, **at most 8 bars** |
-| **roll** | an **ORBIT** on the **tops** stem at **speed 2**, as long as the roll, at most 4 bars |
-| **drop** | on the **tops** stem, by turns: a **CROSS** of 1 bar, then a **SCAT** of 4 bars, then a CROSS again |
-| **breakdown** | nothing |
+| **build-up** | a **RISE** on the **music** stem, as long as the build-up, **at most 8 bars**; it climbs **80 degrees** |
+| **roll** | an **ORBIT** on the **tops** stem, as long as the roll, at most 4 bars; it laps twice per roll and **lifts 30 degrees** over the roll, falling back at the landing |
+| **drop** | on the **tops** stem, by turns: a **CROSS** of 1 bar, then a **SCAT** of 4 bars, then a CROSS again; the CROSS shots get a **SWELL** |
+| **breakdown** | the **bass and drums** (stems 0 and 1) **sink** gently from 15 degrees to the horizon |
+
+v5 also moves the **height** with the music, anywhere between the horizon and the zenith:
+
+- **Drop:** a SWELL on the CROSS shots, one wave per 4-bar phrase. A shot shorter than a phrase gets one whole,
+  shallower wave (1 bar: 15 degrees).
+- **Roll:** the tops' ORBIT lifts 30 degrees over the roll and falls back at the landing.
+- **Build-up:** the RISE climbs 80 degrees.
+- **Breakdown:** bass and drums start 15 degrees raised and step back to the horizon at the end. The width
+  narrows a little during the sink.
+- Between events nothing moves.
 
 - Only events with a **confidence of 0.5 or more** count.
 - **Your hand shots are never touched**, and nothing is placed within 2 beats of one on the same stem.

@@ -78,18 +78,45 @@ The choice is remembered. A divider between the decks and the library can be dra
 
 Across the top of the library sit **BROWSE**, **PLAYLIST** and **TAGS**, and a search field.
 
-- **BROWSE** lists every source: all tracks, your folders and your playlists.
+- **BROWSE** shows a real, expandable **folder tree** with sub-folders: **All tracks**, your folders and your
+  playlists. A folder shows only its own files, **All tracks** shows everything. Open folders are remembered;
+  folders with no tracks below them are not listed. A **TAGS** branch lists the same groups as the TAGS view
+  (your groups, then **My tags**): a click on a tag toggles it like its chip, tags combine, an active tag is
+  orange, and the hint line says "Tags: ...".
 - **PLAYLIST** lists the playlists alone, with the chosen one's tracks beside them. **New playlist** makes
-  one, and you drag tracks from the table onto it.
+  one and goes straight into the rename edit; you drag tracks from the table onto it. A **double-click on a
+  playlist's name** renames it (see below).
 - **TAGS** filters the library by tag: [A³ Tunes: tags](a3tunes-tags.md).
 - **Search** narrows the table by title, artist and tags as you type.
-- **ANALYZE**, at the strip's right end of the library page (the PLAY browser has no such key), runs the
+- **REFRESH** looks at the library folders again. The library also looks again by itself when the window
+  comes to the front and when the PLAY page shows the library. These automatic scans read only folders whose
+  modification time changed, so **a file edited in place is picked up only by REFRESH**. Scans never touch
+  playlists, tags or settings.
+- **ANALYZE**, right of REFRESH, in the strip of the library page and of the PLAY browser, runs the
   analysis on the **selected tracks**; it is greyed without a selection. See
   {ref}`analyse in the library <a3tunes-analyze-key>`.
 
-The table has the columns Title, Artist, Length and Status. A click on a column sorts by it. A track that is
-on a deck carries that deck's badge, **A** or **B** (**AB** on both), and is drawn dimmed. Library folders
-are set in **Settings**, then **LIBRARY** ({ref}`below <a3tunes-settings>`).
+A **right-click on the table header** opens a menu of columns to show or hide: Title, Artist, Length, Status,
+Album, Album artist, Genre, Label, Year, BPM, Key, My tags, Rating, Comment, Remixer, Composer, Track no.,
+Plays, Hot cues, 3D events, Stems, Stems made by, Loudness, Bitrate, Sample rate, Codec, Date added, File,
+Folder, Size and Modified (31). The last visible column cannot be hidden. A click on a column sorts by it;
+numbers sort as numbers. The choice is remembered.
+
+A track that is on a deck carries that deck's badge, **A** or **B** (**AB** on both), and is drawn dimmed.
+Library folders are set in **Settings**, then **LIBRARY** ({ref}`below <a3tunes-settings>`).
+
+A track whose file or folder is gone **leaves the list at once**, also when its whole folder is absent (an
+unplugged stick). It comes back with the next rescan once the files are there. A playlist keeps such an entry
+in its file but does not show it.
+
+#### Rename a playlist
+
+1. Double-click the playlist's name (or make a **New playlist**, which opens the edit at once).
+2. Type the new name; the on-screen keyboard is there for the touchscreen.
+3. **Enter** or **OK** keeps it, **Esc** or **CANCEL** leaves the old name.
+
+A name is refused when it is empty, not valid as a file name, or already used by another playlist. The
+playlist's file moves with its entries.
 
 (a3tunes-analyze-key)=
 
