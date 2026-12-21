@@ -59,6 +59,9 @@ Per event, **all eight fields are required**:
 | `active` | boolean | `false`: the event is kept but does not fire (shown dimmed) |
 | `origin` | string | `hand` (placed or recorded by the DJ) or `prepared` (written by a preparation tool) |
 
+This file has no field for the thumbs-up that [A³ Tunes](../user/a3tunes-events.md) puts on an event:
+a set's loose stem files cannot carry the mark.
+
 ### The seed is a string
 
 A seed is an unsigned 64-bit number. JSON numbers are read as 64-bit floats by

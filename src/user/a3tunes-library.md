@@ -262,8 +262,7 @@ a3tunes events-stats ~/Music/prepared/track.a3mkv ~/Music/other
 ```
 
 You mark the shots you like in the editor with **GOOD**. `events-stats` takes sets and folders and counts, over
-all of them, the shots by **origin** (made by the rules, or by hand), **shape** (circle, cross, rise,
-scatter) and **stem**, and how many of each carry the thumbs-up. It reads what the decks play (a set's sidecar
+all of them, the shots by **origin** (made by the rules, or by hand), **shape** (ORBIT, CROSS, RISE, SCAT) and **stem**, and how many of each carry the thumbs-up. It reads what the decks play (a set's sidecar
 if it has one, else the file) and **writes nothing**. A shot without the mark is not rated, not bad, so the
 share only means something once you have rated a good number of them. It ends with exit status 2 when a path is
 neither a set nor a folder or a set cannot be read.

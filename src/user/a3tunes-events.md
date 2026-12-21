@@ -278,13 +278,14 @@ rules re-run leaves it alone. The PLAY strips have no grips: they only show.
 ## What the rules place: v3, v4 and v5
 
 `a3tunes events` places shots for you by rules ({ref}`how to run it <a3tunes-library-events>`). You correct
-them by hand here. Your own shots, positions and widths are never touched; only shots the rules made earlier
-are redone. The rules name stems by their place: the second is **tops** (hats, snares, rolls), the third is
+them by hand here. Your own shots, positions and widths are never touched, and neither is a shot you marked
+with the thumbs-up (**GOOD**); only the shots and positions the rules made earlier are redone. The rules name stems by their place: the second is **tops** (hats, snares, rolls), the third is
 **music**, as in a set of low, tops, music and vocals.
 
-Whatever the rules place, two things hold. **No shot lands on a silent stem**: a stem below -60 dB on the
-beat the shot starts in gets none. **The second stem (hats and percussion) only gets CROSS and SCAT, never
-ORBIT or RISE.**
+Whatever the rules place, two things hold. **No shot lands on a silent stem**: a shot is judged over its whole
+length, and a stem that is silent for most of it gets none. **The second stem (hats and percussion) never gets
+a RISE and holds still in a steady groove**; how it moves is under {ref}`how the stems move
+<a3tunes-events-moves>`.
 
 ### Rules v4: rolls
 
@@ -308,19 +309,46 @@ The server's events become shots, each on the nearest bar line of **your** grid:
 | The server heard | What v5 places |
 | :--- | :--- |
 | **build-up** | a **RISE** on the **music** stem, as long as the build-up, **at most 8 bars**; it climbs **80 degrees** |
-| **roll** | an **ORBIT** on the **tops** stem, as long as the roll, at most 4 bars; it laps twice per roll and **lifts 30 degrees** over the roll, falling back at the landing |
-| **drop** | on the **tops** stem, by turns: a **CROSS** of 1 bar, then a **SCAT** of 4 bars, then a CROSS again; the CROSS shots get a **SWELL** |
-| **breakdown** | the **bass and drums** (stems 0 and 1) **sink** gently from 15 degrees to the horizon |
+| **roll** | on the **tops** stem, a **SCAT** hopping in **eighths**, as long as the roll (1 to 4 bars); it **lifts 30 degrees** up to the roll's end and falls back at the landing. Where the bars carry attacks, the roll becomes a chain as in v4: CROSS on quarters, then SCAT on eighths, sixteenths and finer |
+| **drop** | on the **music** stem, a **one-bar entry**: a **CROSS** at one drop, a **SCAT** at the next, by turns, hopping at the note value the music plays in that bar; the CROSS **swells**. **Never on the drums**: the kick stays put |
+| **breakdown** | the **bass** (stem 0) **sinks** gently from 15 degrees to the horizon and back; drums, music and vocals stay |
 
 v5 also moves the **height** with the music, anywhere between the horizon and the zenith:
 
-- **Drop:** a SWELL on the CROSS shots, one wave per 4-bar phrase. A shot shorter than a phrase gets one whole,
+- **Drop:** the entry's CROSS swells, one wave per 4-bar phrase. A shot shorter than a phrase gets one whole,
   shallower wave (1 bar: 15 degrees).
-- **Roll:** the tops' ORBIT lifts 30 degrees over the roll and falls back at the landing.
+- **Roll:** the tops lift 30 degrees over the roll and fall back at the landing.
 - **Build-up:** the RISE climbs 80 degrees.
-- **Breakdown:** bass and drums start 15 degrees raised and step back to the horizon at the end. The width
+- **Breakdown:** the bass starts 15 degrees raised and steps back to the horizon at the end. The width
   narrows a little during the sink.
 - Between events nothing moves.
+
+(a3tunes-events-moves)=
+
+### How the stems move
+
+Rules v5 treat each stem by what it does in the music:
+
+- **Vocals are placed, not moved.** Each sung line gets a **place**: the voice is brought into 3D at one
+  position and held there. The place starts at the word's **first attack**, and may start **one beat early**
+  when that beat is quiet, so the voice is already there when it starts. A short vocal **chop** gets a place of
+  its own, **at least 90 degrees** from the one before. A voice never gets a CROSS, SCAT, ORBIT or RISE.
+- **The tops (hats and percussion) move only on a genuine roll**: a run of bars that gets denser, rises into
+  its landing and does not fall away in the high band. A steady groove, a single dropped hit or a fast hat
+  pattern moves nothing. Two more things happen on the tops: in a breakdown where they play single hits,
+  they get a place every couple of bars (now and then one lap and back), and where a voice enters after a
+  pause, they circle **once in the bar before it and end where the voice's place starts**, a rare lead-in.
+- **Sustained passages of the music stem (pads) are panned in one piece.** Where the stem is audible and plays
+  slower than eighths, it gets **slow ORBITs** from its first audible beat to its last, with the height
+  waving up and back. Each piece **starts where the last one ended**, so nothing jumps inside held sound. A
+  short accent inside a pad does not break it. Where the music plays eighths or denser, hops (CROSS, SCAT) may go.
+- **A move's speed is the music's.** A hop or a wave runs at the note value the stem's attacks play, not at a
+  fixed speed.
+- **No stem moves the same way more than three times in a row**, and a new shot starts away from the stem's home
+  and from the position before it.
+- **Chained shots keep the 3D on across their seam.** Two shots that follow one another on a stem do not fall
+  back to the bed in between. This plays once the StemDeck release that carries it is installed.
+- **A hand-made event is never touched by the rules**, and a place never overlaps one.
 
 - Only events with a **confidence of 0.5 or more** count.
 - **Your hand shots are never touched**, and nothing is placed within 2 beats of one on the same stem.
