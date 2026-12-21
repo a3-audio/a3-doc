@@ -53,6 +53,9 @@ placed, drops enter on the music, pads are panned in one piece.
   starting where the last one ended.
 - **Shots chained on one stem keep the 3D on across their seam.** It plays once the StemDeck release that
   carries it is installed.
+- **The height follows the music's brightness** where the analysis carries the per-beat curves: a stem sits low
+  where it is dark and high where it is bright (pads climb and sink with it, build-ups lift it up to 75 degrees,
+  places sit as high as their stem is bright); without curves the heights stay as they were.
 - **The musical key** is detected with libKeyFinder (built into the program).
 - **A breakbeat's off-beat kicks no longer move its beats** by half a beat.
 
@@ -61,7 +64,7 @@ placed, drops enter on the music, pads are panned in one piece.
 - **A prepare job for the one upload** (API 1.2): the grid and hot cues come first, the stems and the final
   analysis at the end.
 - **Per-beat curves.** The analysis of the stems also carries, per beat and per stem, the level, the attacks,
-  the brightness, the noisiness and, for the music and vocals stems, the pitch. A³ Tunes does not use them yet.
+  the brightness, the noisiness and, for the music and vocals stems, the pitch. A³ Tunes uses the brightness to set the height of the 3D events.
 
 ### a3-mkv-format (`a3-mkv-format`)
 

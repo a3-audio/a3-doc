@@ -322,6 +322,8 @@ v5 also moves the **height** with the music, anywhere between the horizon and th
 - **Breakdown:** the bass starts 15 degrees raised and steps back to the horizon at the end. The width
   narrows a little during the sink.
 - Between events nothing moves.
+- **Brightness:** where the analysis carries the server's per-beat curves, the **height follows the music's
+  brightness**; see {ref}`how the stems move <a3tunes-events-moves>`.
 
 (a3tunes-events-moves)=
 
@@ -342,6 +344,17 @@ Rules v5 treat each stem by what it does in the music:
   slower than eighths, it gets **slow ORBITs** from its first audible beat to its last, with the height
   waving up and back. Each piece **starts where the last one ended**, so nothing jumps inside held sound. A
   short accent inside a pad does not break it. Where the music plays eighths or denser, hops (CROSS, SCAT) may go.
+- **The height follows the brightness.** Where the analysis carries the server's per-beat curves, a stem sits
+  **low where it is dark and high where it is bright**, measured against its own range over the track and
+  averaged over **16 beats (four bars)**, so it never jumps.
+  - A sustained passage of the music stem **climbs and sinks with its brightness**, piece by piece, each piece
+    starting at the height where the last ended. The old fixed height wave stays only as a small ripple.
+  - When the brightness **climbs before a drop** (a build-up: at least half an octave over at least four bars)
+    the height is lifted further, **up to 75 degrees**, and never sinks before the drop. The drop's entry brings
+    it back to the drop's own brightness.
+  - Each vocal place and each place of the tops sits **as high as its stem is bright there**, give or take
+    10 degrees.
+  - A track whose analysis has no curves keeps the earlier heights exactly.
 - **A move's speed is the music's.** A hop or a wave runs at the note value the stem's attacks play, not at a
   fixed speed.
 - **No stem moves the same way more than three times in a row**, and a new shot starts away from the stem's home
