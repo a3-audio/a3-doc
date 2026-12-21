@@ -8,6 +8,75 @@ on a machine, use {doc}`install <../configuration/install>` (`install --update V
 For how the system got here, the reasoning and the wrong turns included, see
 [History](history.md).
 
+## v03.7 (draft, not released)
+
+A³ Tunes sends a track to the separation service **once**: the set is playable as soon as the grid is in, and the
+stems follow. It finds the musical key by itself, lets you mark events with a thumbs-up, and lets you change a
+shot by dragging its block on the 3D lanes. The 3D event rules got two more rounds of listening: vocals are
+placed, drops enter on the music, pads are panned in one piece.
+
+### A3 Tunes (`a3-tunes`)
+
+- **One upload.** A track goes to the separation service once, as the stereo original. The service returns the
+  beat grid and hot cues first, and the set is in the library at once, playable, with **stems missing** until
+  the stems arrive and are added to the same file (with the 3D events made from them). If the stems step
+  fails, the set stays playable; `a3tunes prepare` with the same track and `--out` (or dropping the track
+  again) adds them, and exits with 4 meanwhile. A save of a set whose stems are being added is refused for that
+  moment. `--separator-tool` still separates with the `stemseparator` program on your Modal account. See
+  {doc}`Tunes: prepare a whole library </user/a3tunes-library>`.
+- **The musical key is found automatically.** From the original, with libKeyFinder, when the set has none,
+  shown as for example **8A (Am)**. A key you set is never overwritten, a failure never stops the chain, and
+  `a3tunes prepare --no-key` switches it off. See {ref}`the musical key <a3tunes-library-key>`.
+- **Thumbs-up on events.** **GOOD** in tile 1 EVENT (`+ NEW | GOOD | DELETE`), or **T** on the 3D page, marks
+  the selected event: its block gets a green bar, one undo step. A marked shot is kept like a hand shot when the
+  rules are run again with `--replace`. `a3tunes events-stats <file-or-dir>...` counts the shots by origin,
+  shape and stem and how many carry the mark.
+- **Drag handles on the 3D EDIT lanes.** Drag a shot's left end to change its start, its right end to change its
+  length (in the LENGTH values, 1/4 to 8 bars), its body to move it in whole beats (**Alt**: freely). The
+  selected shot shows two grips; positions and widths only move. One undo step, with the start position and
+  width pair along; a refusal says why in the status line; **Escape** drops a drag. A rules-made shot you
+  drag counts as yours. See {ref}`drag a block <a3tunes-events-drag>`.
+- **The page on the rules is corrected and extended** ({ref}`what the rules place <a3tunes-events-rules>`): a
+  roll is a SCAT in eighths with a 30 degree lift, a drop enters on the music stem, and only the bass sinks in a
+  breakdown.
+
+### a3-analysis (`a3-analysis`)
+
+- **Vocals are placed.** A sung line gets a place (position and STEADY) at the word's first attack, up to one beat
+  early where that beat is quiet; each vocal chop gets a place of its own, at least 90 degrees from the one
+  before. A voice never gets a CROSS, SCAT, ORBIT or RISE.
+- **Every drop enters on the music stem** with a one-bar movement at the note value the music plays, never on
+  the drums.
+- **The tops move only on genuine rolls**, with single-hit places in breakdowns and a rare lead-in ORBIT that
+  ends where the next voice starts.
+- **Sustained passages of the music stem are panned in one piece** as slow ORBITs with a height wave, each piece
+  starting where the last one ended.
+- **Shots chained on one stem keep the 3D on across their seam.** It plays once the StemDeck release that
+  carries it is installed.
+- **The musical key** is detected with libKeyFinder (built into the program).
+- **A breakbeat's off-beat kicks no longer move its beats** by half a beat.
+
+### a3-stem-separator (`a3-stem-separator`)
+
+- **A prepare job for the one upload** (API 1.2): the grid and hot cues come first, the stems and the final
+  analysis at the end.
+- **Per-beat curves.** The analysis of the stems also carries, per beat and per stem, the level, the attacks,
+  the brightness, the noisiness and, for the music and vocals stems, the pitch. A³ Tunes does not use them yet.
+
+### a3-mkv-format (`a3-mkv-format`)
+
+- **A thumbs-up on an event** is stored with it (written only when set).
+- **A set with the original alone gets its four stems later**, in one atomic write under the set's lock.
+
+### a3-stemdeck (`a3-stemdeck`)
+
+- **Pins bumped** to the new `a3-analysis`, so a deck plays chained shots without leaving the 3D at their seam.
+
+### a3-doc (`a3-doc`)
+
+- **A³ Tunes pages updated**: thumbs-up, drag handles, the event rules after rounds 2 and 3, the one upload,
+  the musical key and the service's curves.
+
 ## v03.6 (2026-12-20)
 
 A³ Tunes gets a rebuilt 3D editor and an ANALYZE key: one tap sends a track to the analysis service and
