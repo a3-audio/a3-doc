@@ -84,7 +84,7 @@ refused until you fold it ({ref}`below <a3tunes-events-sidecar>`).
 
 | Tile | What it is for |
 | :--- | :--- |
-| **1 EVENT** | add, copy, delete, move and undo |
+| **1 EVENT** | add, mark good, copy, delete, move and undo |
 | **2 START POSITION** | where the event starts |
 | **3 LENGTH** | how many bars a shot lasts |
 | **4 AZIMUTH** | the path around you: circle, cross, scatter, steady |
@@ -102,6 +102,14 @@ the parameters, and the other tiles set them.
 - **+ NEW** adds a shot at the playhead, on the nearest beat when **QUANTIZE** is on. The new event is
   selected. If the file refuses it (for example a shot already starts on that beat), the status line says why
   and nothing is added.
+- **GOOD** marks the selected event with a **thumbs-up**, and takes it off again when pressed a second time.
+  **T** does the same on the 3D page (not while you type in a text field). A marked block gets a **green bar**
+  along its top edge, and the key is lit. One undo step. Use it on the shots the rules made and you like: a
+  marked shot is **kept like one you placed yourself** when the rules are run again with `--replace`
+  ({ref}`what the rules place <a3tunes-events-rules>`). There is no thumbs-down: an event without the mark is
+  simply not rated. To see how many of the rules' shots you marked, run `a3tunes events-stats`
+  ({ref}`count the thumbs-ups <a3tunes-library-events-stats>`). The mark lives in the `.a3mkv` and in the
+  rig's sidecar; a set's loose stem files ({doc}`stem events file </ressources/stem-events>`) cannot carry it.
 - **DUPLICATE** copies the selected event and puts the copy **where the original ends**. A width the shot
   has of its own is copied with it.
 - **INVERTED** (next to DUPLICATE, for a shot only) puts a copy where the original ends that **runs it
@@ -119,7 +127,7 @@ the parameters, and the other tiles set them.
     Both are jumps by design, so they cannot join smoothly; the copy starts at the original's end and its last
     beat lands where the original began.
 - **DELETE** removes the selected event. **SHIFT** and a tap on an event block does the same.
-- **◀ BAR** and **BAR ▶**, **◀ BEAT** and **BEAT ▶** move the selected event by a bar or by a beat. A
+- **◀ BAR** and **BAR ▶**, **◀ BEAT** and **BEAT ▶** move the selected event by a bar or by a beat, or drag the block ({ref}`below <a3tunes-events-drag>`). A
   shot takes its **start position** (the stem's position event on the shot's beat) and its width along, in the
   same undo step. If a position already sits on the target beat, it stays, the start stays behind, and the
   status line says so. DUPLICATE and DELETE leave the start where it is: a position holds until the next one,
@@ -143,7 +151,8 @@ A small sphere seen from above, with **AZIMUTH** and **ELEVATION** pots beside i
 
 ### 3 LENGTH
 
-One pot with six detents: **1/4, 1/2, 1, 2, 4 and 8 bars**. A **double-tap** sets 4 bars. The foot says where
+One pot with six detents: **1/4, 1/2, 1, 2, 4 and 8 bars**. A **double-tap** sets 4 bars. Dragging the
+block's right end does the same ({ref}`below <a3tunes-events-drag>`). The foot says where
 the shot ends ("ends bar 42.1"). A length in a file that lies between two detents shows at the nearer one.
 
 ### 4 AZIMUTH
@@ -242,6 +251,27 @@ Eight pads, A to H, in two columns of four. A set pad shows its name or time. Pr
 play. An empty pad sets a cue at the playhead. **SHIFT** and a pad deletes that cue. The pads are the same
 cues as on LIVE. Use them to jump back to a part you are working on and listen again. Cues are saved with
 **Ctrl+S**, like events.
+
+(a3tunes-events-drag)=
+
+## Drag a block on the lanes
+
+You can also change an event on the lane itself, on **EDIT**. Press a block and drag:
+
+- **Its left end** changes where the shot starts. The end stays where it is, so the shot gets longer or
+  shorter at the front.
+- **Its right end** changes how long the shot is. The start stays. The length steps through the LENGTH tile's
+  values, 1/4 to 8 bars; nothing in between.
+- **Its body** moves the whole block, in whole beats, as the BEAT keys do. Hold **Alt** to move it freely, not
+  on the beat.
+
+The selected shot shows a grip at each end, so you see where to take hold. A position or a width has no
+length of its own (it holds until the next one), so it only moves.
+
+A drag is **one undo step**. The shot's start position and its width pair come along, as with the MOVE keys. If
+another event of the same kind already sits on the beat you drop on, nothing changes and the status line says
+why. **Escape** during a drag drops it. A shot the rules made counts as yours once you have dragged it, so a
+rules re-run leaves it alone. The PLAY strips have no grips: they only show.
 
 (a3tunes-events-rules)=
 

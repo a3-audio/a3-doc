@@ -217,7 +217,8 @@ them in the file.
 **What it never touches.**
 
 - **Hand events.** Shots, positions and widths you or the rig placed are kept. Only the shots the rules
-  made earlier are redone.
+  made earlier are redone, except those you marked with the thumbs-up (**GOOD**, or **T**, in the
+  [editor](a3tunes-events.md)): a marked shot is kept like one you placed.
 - A set that **already has events** is `kept` and skipped, unless you give `--replace`.
 - A damaged or newer file, a sidecar of another track or a set with **no beat grid** is left alone, and the
   line says why.
@@ -250,6 +251,22 @@ The command ends with exit status 0 when no set failed, and 2 otherwise. **Ctrl+
 set is written whole or not at all.
 
 Loose stem files, not in an `.a3mkv`, get the events file `<name>.a3events.json` beside their first stem.
+
+(a3tunes-library-events-stats)=
+
+### Count your thumbs-ups: `a3tunes events-stats`
+
+```sh
+a3tunes events-stats ~/Music/prepared
+a3tunes events-stats ~/Music/prepared/track.a3mkv ~/Music/other
+```
+
+You mark the shots you like in the editor with **GOOD**. `events-stats` takes sets and folders and counts, over
+all of them, the shots by **origin** (made by the rules, or by hand), **shape** (circle, cross, rise,
+scatter) and **stem**, and how many of each carry the thumbs-up. It reads what the decks play (a set's sidecar
+if it has one, else the file) and **writes nothing**. A shot without the mark is not rated, not bad, so the
+share only means something once you have rated a good number of them. It ends with exit status 2 when a path is
+neither a set nor a folder or a set cannot be read.
 
 ### See what the rules see: `a3-analysis-dump`
 
