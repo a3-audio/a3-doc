@@ -101,6 +101,10 @@ Tunes stores the result **in the `.a3mkv`**, in its analysis block under `analys
 audio is not read or rewritten, and nothing else in the file changes. [The rules v5](a3tunes-events.md#rules-v5-use-the-analysis) read it to place 3D
 shots.
 
+**Curves.** Beside the beats and events, the service now also measures, for each of the four stems, how it
+behaves **on every beat**: its level, its attacks, its brightness and, for the music and vocals stems, its pitch.
+Tunes keeps no use for them yet; they are part of what the service returns.
+
 **What you need.** The same server and token as for [stem separation](stem-separation.md)
 (`a3tunes server set`, `a3tunes token set`). The server must run **analyze job API 1.1**; an older server is
 refused with a message. Tunes mixes the file's **four stems** and uploads the mix, so the file must be a
@@ -125,20 +129,47 @@ service is a private service for now.
 Drag a folder (or several tracks) of original audio files (`.wav`, `.aif`, `.aiff`, `.flac`) onto the A³ Tunes
 window. Tunes collects the audio files in it, sub-folders included, and asks **once**: how many tracks, which are
 skipped and why, and an estimate of the separation cost (the analysis is billed too and has no estimate). After
-you confirm, one track after the other is separated on the server, built into an `.a3mkv` with its original, and
-analysed: tempo and grid, 3D events by rules v5 and hot cues on free pads. Nothing more is asked.
+you confirm, each track is sent to the server **once**, and Tunes builds its `.a3mkv` in two steps:
+
+1. **The set appears first, playable.** As soon as the server has the beat grid, the set is in the library with
+   the original, the grid, the hot cues and the musical key. You can open it, play it and
+   edit it while the stems are still being made. A set without stems says so (**stems missing**) until they
+   arrive.
+2. **The stems arrive and are added.** When the server is done, Tunes adds the four stems to the same file,
+   and makes the 3D events from them by rules v5. Whatever you changed in between (the grid, the cues, the
+   tags) stays.
+
+Nothing more is asked.
 
 - The sets land in the first library folder, keeping the dropped folder's name and its sub-folders: dropping
   `Techno` puts the sets into `<library>/Techno/...`.
 - A track whose set (same name) is already anywhere in the library is skipped, so dropping the same folder
-  twice pays nothing twice. A set that has no analysis yet is only analysed.
-- A track that fails never stops the others. If the analysis fails after the separation, the set stays in the
-  library and is listed as *not analysed*; drop the folder again, or use ANALYZE in the library.
+  twice pays nothing twice. A set that has the original but **no stems** (the stems step failed) is not
+  skipped: **drop the track again** and the stems are added to it.
+- While the stems are being added, **a save of that set is refused** for that moment: Tunes says the set
+  is being written and to save again in a moment. Your edits stay on screen.
+- A track that fails never stops the others. If the stems step fails, the set stays in the library, playable,
+  and is listed as *stems missing*.
 - Tracks that are not 44.1 kHz, have more than two channels, run over 20 minutes or cannot be read are
   skipped with the reason.
-- `a3tunes prepare` does the same on the command line, analysis included; `--no-analyze` leaves it out, and it
-  then exits with 3 if only the analysis failed, with the set kept. It needs the separation service's address
-  and token like the library's ANALYZE key.
+- `a3tunes prepare track.flac --out <folder>` does the same on the command line. It exits with **4** when the
+  set is written but its stems are missing: run the same command again to add them. It exits with 3 when the
+  stems are in but the 3D events could not be made (`a3tunes analyze` does the rest). It needs the separation
+  service's address and token like the library's ANALYZE key.
+- `a3tunes prepare ... --separator-tool` separates with the `stemseparator` program on your own Modal account
+  instead of the server, as before ({doc}`Stem separation <stem-separation>`); with it, `--no-analyze` stops
+  at the written set.
+
+(a3tunes-library-key)=
+
+### The musical key
+
+When a set has no key yet, Tunes **finds it from the original** while the server works, and writes it into
+the set: for example **8A (Am)**, the DJ's key number and the note name. It uses the **original** (the stereo
+mix), not the stems. It **never overwrites a key you have set**: a key you typed, or one found earlier, stays. To
+have it found again, clear the KEY field first. If the key cannot be found (a silent or very short track, or
+an error), the set simply has none and nothing stops. `a3tunes prepare --no-key` leaves the step out. The
+library page's **ANALYZE** does the same for sets that have no key.
 
 ## Fill genre, label and year from Discogs
 

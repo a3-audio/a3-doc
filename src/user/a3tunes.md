@@ -137,6 +137,8 @@ For each set it analysed, Tunes then finishes the job:
   are named **PHRASE**, **BUILD**, **DROP** and **BREAK**, and land on the set's nearest bar line, never within 4 bars of a cue the set holds, suggestions keep 8 bars
   apart, and at most the free pads of A to H are used (8 at most). When pads run short, drops come first, then
   phrase starts, then breakdowns, then build-ups.
+- **The musical key is found** when the set has none, from the original, and written as for example
+  **8A (Am)**. A key you set is never overwritten; see {ref}`the musical key <a3tunes-library-key>`.
 - **The set's metadata is filled in last.** Tunes asks MusicBrainz and Discogs and fills only the fields that
   are empty: genre, label, album, year and ISRC. Discogs styles that your tag list already has become the set's
   **MY TAGS**. A failed lookup never fails the analysis. Without a Discogs token, the run says so once, not per

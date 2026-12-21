@@ -26,9 +26,16 @@ way, not as a tested one.
 
 ## What happens to your track
 
-1. Tunes uploads **one track** to the server address you entered. A³ does not receive it.
-2. The server returns four stems as 24-bit FLAC files.
-3. The server deletes the track and its stems after you have downloaded them, or one hour after the
+1. Tunes uploads **one track**, once, as the stereo original, to the server address you entered. A³ does
+   not receive it.
+2. The server first returns the **beat grid and hot cue suggestions**. Tunes writes the set at once, with the
+   original, the grid and the cues, so you can **play it while the stems are still being made**. It shows
+   **stems missing** until they arrive.
+3. When the server is done, it returns four stems as 24-bit FLAC files. Tunes adds them to the same set and
+   makes the 3D events from them. If this step fails, the set stays playable and
+   `a3tunes prepare` with the same track and `--out` adds the stems; dropping the track again does the same
+   in the window.
+4. The server deletes the track and its stems after you have downloaded them, or one hour after the
    separation at the latest.
 
 While it is processed, the **privacy and data terms of whoever runs the server** apply. On Modal or
@@ -141,8 +148,13 @@ a3tunes prepare track.flac --out ~/Music/prepared
 ```
 
 `prepare` also takes `--models <set>` (a model set other than the default), `--endpoint <url>`
-(use this server for this run only), `--dry-run` (show what would happen, upload nothing) and
-`--force`.
+(use this server for this run only), `--dry-run` (show what would happen, upload nothing), `--force`,
+`--no-enrich` (do not fill genre, label and year) and `--no-key` (do not look for the musical key; see
+{ref}`the musical key <a3tunes-library-key>`). It ends with exit status 4 when the set is written but its stems are
+missing: run the same command again.
+
+`--separator-tool` separates with the `stemseparator` program on your own Modal account instead of the
+server, as before; give it `--tools-dir` if the program lives elsewhere.
 
 ## What it costs
 
