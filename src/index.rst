@@ -20,6 +20,19 @@ Contact
 .. toctree::
    :titlesonly:
    :maxdepth: 1
+   :caption: User
+   :hidden:
+
+   user/user
+   user/a3system
+   user/a3motion
+   user/a3mix
+   user/a3core
+   user/stemdeck
+
+.. toctree::
+   :titlesonly:
+   :maxdepth: 1
    :caption: A³ Tunes
    :hidden:
 
@@ -31,19 +44,6 @@ Contact
    user/a3tunes-tags
    user/stem-separation
    user/a3tunes-cli
-
-.. toctree::
-   :titlesonly:
-   :maxdepth: 1
-   :caption: User
-   :hidden:
-
-   user/user
-   user/a3system
-   user/a3motion
-   user/a3mix
-   user/a3core
-   user/stemdeck
 
 .. toctree::
    :titlesonly:
