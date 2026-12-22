@@ -13,10 +13,11 @@ files StemDeck plays.
 
 ```{figure} pics_user/a3-tunes-window.png
 :name: a3tunes-picture
-:alt: The A³ Tunes window with two decks side by side, the sphere and the desk between them
+:alt: The A³ Tunes window, LIVE page: two decks side by side, each with its four stems, a sphere and its transport keys; the library below
 
-Deck A left, deck B right, the sphere and the desk in the middle. Each deck shows its four stems as
-lanes, with the events laid over the waveforms.
+Deck A left, deck B right. Each deck shows its four stems as lanes with the 3D events laid over the
+waveforms, its own sphere, the hot cues and transport keys; the channel strips (gain, EQ, filter, meter)
+sit between the decks and the library list below.
 ```
 
 Install it from the archive: [Install A³ Tunes](a3tunes-install.md).
