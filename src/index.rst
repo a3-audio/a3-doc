@@ -32,6 +32,21 @@ Contact
 .. toctree::
    :titlesonly:
    :maxdepth: 1
+   :caption: A³ Tunes
+   :hidden:
+
+   user/a3tunes
+   user/a3tunes-install
+   user/a3tunes-library
+   user/a3tunes-edit
+   user/a3tunes-events
+   user/a3tunes-tags
+   user/stem-separation
+   user/a3tunes-cli
+
+.. toctree::
+   :titlesonly:
+   :maxdepth: 1
    :caption: Playing A³
    :hidden:
 
