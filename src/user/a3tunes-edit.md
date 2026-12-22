@@ -122,9 +122,9 @@ straight away. If you leave without saving, the file keeps its old grid.
 
 ```{figure} pics_user/a3tunes-cue.png
 :name: a3tunes-cue-picture
-:alt: The CUE page: the zoomed waveform, the CUE and LOOP keys, a list of the eight pads A to H with six cues set and pad D selected, and the box of the selected pad with name, colour, type, IN, OUT, length and ON PRESS
+:alt: The CUE page: the zoomed waveform with the flags of pads D, E and F on it, the CUE and LOOP keys, a list of the eight pads A to H with six cues set and pad E selected, and the box of the selected pad with name, colour, type, IN, OUT, length and ON PRESS
 
-The eight pads as a list (A to F are set, pad D is selected), and the box of the selected pad at the bottom.
+The flags of pads D, E and F on the waveform, the eight pads as a list (A to F are set, pad E is selected), and the box of the selected pad at the bottom.
 ```
 
 The page shows the deck's pads **A to H**. The waveform carries each set pad's marker, a line with a flag in the cue's colour that shows the pad letter (and the name where there is room), and each
