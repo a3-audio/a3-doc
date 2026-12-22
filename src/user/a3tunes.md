@@ -4,6 +4,8 @@
 
 # A³ Tunes: prepare and edit tracks
 
+A³ Tunes is standalone software for your notebook; you do not need the A³ hardware rig to use it.
+
 You play stems on StemDeck and want to prepare a track at home: look at its four stems, set hot cues,
 place 3D events on each stem, and hear it through a small mixer before it goes on the rig. **A³ Tunes**
 is that program. It runs on a laptop (Debian, amd64), without StemDeck, and writes the same `.a3mkv`

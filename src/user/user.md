@@ -23,6 +23,8 @@ The full set: four StemDecks, the virtual desk and A³ Motion.
 6. [On stage](a3motion-on-stage.md): before your first gig.
 ```
 
+A³ Tunes is standalone software for your notebook, and you do not need the A³ hardware rig to use it. You use it the way you would use Traktor, rekordbox or Mixxx: a library, two decks, hot cues and a small mixer. It plays 3D sound on headphones, booth and main, and it writes the sets StemDeck plays on the rig. Start with [A³ Tunes](a3tunes.md).
+
 Four [StemDecks](stemdeck.md), A to D, each play their own track as four
 stems (drums, bass, other, vocals) and move each stem on its own with their
 actions. In the middle sits the desk, the [A³ Mixer](a3mix.md) or the

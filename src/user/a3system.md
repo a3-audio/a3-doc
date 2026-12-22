@@ -15,6 +15,8 @@ and **StemDeck** plays each track as four stems. They talk to each other over
 OSC on one network. The pages below describe the system as a whole; each device
 has its own page in the sidebar.
 
+Not every use needs the rig. A³ Tunes is standalone software for your notebook, and you do not need the A³ hardware rig to use it. You use it the way you would use Traktor, rekordbox or Mixxx: a library, two decks, hot cues and a small mixer. It plays 3D sound on headphones, booth and main, and it writes the sets StemDeck plays on the rig. Start with [A³ Tunes](a3tunes.md).
+
 ## What A³ is made of
 
 One version is one tag across every repository, so a system is always assembled from parts of
