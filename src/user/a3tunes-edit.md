@@ -55,12 +55,43 @@ The keys:
 | **SAVE** | writes the edits into the file. Lit while there is something to save. |
 | **REVERT** | back to what the file holds |
 | **LOOK UP** | asks MusicBrainz and Discogs for genre, label, album and year |
+| **NEW a3mkv** | makes a new set from four finished stem files, see below. Works with no track loaded too. |
 
 **LOOK UP** runs only when you press it. The answer comes as a menu of matches with a score. Taking one
 fills only the fields that are **still empty**, into the page, unsaved. Nothing is replaced. **REVERT**
 takes it back. Discogs needs your token: [the Discogs token](a3tunes.md#settings-the-discogs-token).
 
 The tempo shown on STEM is the grid's: one value, shared with GRID.
+
+(a3tunes-new-a3mkv)=
+
+### NEW a3mkv: a set from four finished stems
+
+**NEW a3mkv** (in the SET section of the keys) makes a new set from four stem files you already have, so
+loose stems become something A³ plays.
+
+```{figure} pics_user/a3tunes-new-a3mkv.png
+:name: a3tunes-new-a3mkv-picture
+:alt: The NEW a3mkv dialog: four stem rows with a label field and CHOOSE each, the optional original, the target folder and all track fields
+
+Four stems, each with its own label. The original (the mix) is optional. The track fields on the right are
+the same as on this page.
+```
+
+- **Stems.** Choose each of the four files (WAV, AIFF or FLAC), or press **FOLDER** for a folder that holds
+  exactly four audio files. A stem's label starts as its file name. You decide what the four are: type any
+  label, now or later with **RENAME**.
+- **Original.** Add the mix as **ORIGINAL** if you have it. Its tags fill the fields that are still empty.
+  Without one, the set gets a silent original.
+- **Track fields and target.** Fill in the fields you want and pick the library folder. The file is named
+  `<Artist> - <Title>.a3mkv`.
+- **CREATE** checks every file first: all at 44.1 kHz and exactly as long, and the name not yet taken. If
+  anything is off, it names the file and the numbers and writes nothing. Nothing is resampled, cut, padded
+  or overwritten.
+
+The new set is selected in the library, not loaded on a deck. It has no grid, key, cues or 3D events until
+you run **ANALYZE**. Nothing but the new `.a3mkv` is written into the library folder.
+
 
 ## GRID: the beat grid
 
