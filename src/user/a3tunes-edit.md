@@ -31,7 +31,7 @@ page's key.
 
 ```{figure} pics_user/a3tunes-stem.png
 :name: a3tunes-stem-picture
-:alt: The STEM page: the four stems of the track as rows on the left with stem 2 selected, the track's fields in blocks in the middle, the original tags on the right, and the RENAME, COLOUR, SAVE, REVERT and LOOK UP keys along the bottom
+:alt: The STEM page: the four stems of the track as rows on the left with stem 2 selected, the track's fields in blocks in the middle, the original tags on the right, and the RENAME, COLOUR, SAVE, REVERT and LOOK UP keys and the NEW a3mkv key along the bottom
 
 Stems on the left (stem 2, Bass, is selected), the TRACK fields in the middle, ORIGINAL TAGS at the right, the keys on the bar below.
 ```
