@@ -10,6 +10,13 @@ You have hundreds of tracks and want the ones that are "Deep House, with a Vocal
 
 ## Tag a track
 
+```{figure} pics_user/a3tunes-tags.png
+:name: a3tunes-tags-picture
+:alt: The TAGS page: tiles for the groups Genre, Components and Situation with the track's tags lit, a +GROUP tile, and at the right THIS TRACK with its four tags, the MY TAGS field, EDIT TAGS and CLEAR ALL TAGS
+
+A set tag is lit. At the right, THIS TRACK lists them; EDIT TAGS... opens the tag editor.
+```
+
 1. Load the track on a deck and open **EDIT**, then **TAGS** (the tab after STEM).
 2. Tap a tag to set it. Tap it again to clear it. A set tag is lit.
 
@@ -51,6 +58,13 @@ Nothing is set by itself. A tap on a dashed chip sets that tag. A style that is 
 (a3tunes-tags-editor)=
 
 ## Change your groups and tags: the tag editor
+
+```{figure} pics_user/a3tunes-tag-editor.png
+:name: a3tunes-tag-editor-picture
+:alt: The tag editor: the groups in the left column, the tags of the selected group in the middle with their track counts, and the tags found in the library but not yet a tag at the right
+
+Groups at the left, the tags of the selected group in the middle (with how many tracks use each), the free-text tags still to add at the right.
+```
 
 Rename a tag, merge two, delete one, or put your groups in the order you want. On **EDIT**, **TAGS**, press
 **EDIT TAGS...**. The page has three columns: the **groups**, the **tags of the selected group**, and what
@@ -112,6 +126,13 @@ shown. **HIDE** stops suggesting one; the tracks keep it.
   or a rig sidecar sits on the track: fold it first ([A³ Tunes: edit events](a3tunes-events.md)).
 
 ## Filter the library
+
+```{figure} pics_user/a3tunes-library-tags.png
+:name: a3tunes-library-tags-picture
+:alt: The LIVE page with the library's TAGS view: chips grouped by Genre, Components and Situation, House, Techno and Peak lit, and at the right the rule 'House or Techno and Peak' with two of ten tracks listed
+
+The chips at the left with their counts (a chip with 0 is dimmed). At the right: the rule in words, the count, and the tracks that pass.
+```
 
 In the library, the **TAGS** key sits beside **BROWSE** and **PLAYLIST**. Press it. Each group is a column
 of chips. Tap chips to narrow the list. A long list **scrolls**.

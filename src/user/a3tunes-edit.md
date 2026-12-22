@@ -29,6 +29,13 @@ page's key.
 
 ## STEM: the file's fields and stems
 
+```{figure} pics_user/a3tunes-stem.png
+:name: a3tunes-stem-picture
+:alt: The STEM page: the four stems of the track as rows on the left with stem 2 selected, the track's fields in blocks in the middle, the original tags on the right, and the RENAME, COLOUR, SAVE, REVERT and LOOK UP keys along the bottom
+
+Stems on the left (stem 2, Bass, is selected), the TRACK fields in the middle, ORIGINAL TAGS at the right, the keys on the bar below.
+```
+
 Three columns:
 
 - **STEMS OF THIS FILE.** One row per stem: its number, its label in the stem's colour, its stored
@@ -57,6 +64,13 @@ The tempo shown on STEM is the grid's: one value, shared with GRID.
 
 ## GRID: the beat grid
 
+```{figure} pics_user/a3tunes-grid.png
+:name: a3tunes-grid-picture
+:alt: The GRID page: the whole track with the zoomed part framed, a large zoomed waveform with orange beat lines and numbered bars, the BPM, SHIFT and BAR 1 keys below it, and an info box with method, tempo, first beat and state
+
+The whole track on top with the zoomed part framed, the zoomed waveform with its beat lines and bar numbers, then the grid keys and the info box.
+```
+
 SYNC, QUANTIZE, hot cues and loops all lean on the grid, so check it before you cue. The page shows the
 whole track with the zoomed part framed, then a big zoomed waveform with the grid's beat lines over it and
 the bars numbered along the top. A click in the waveform moves the playhead. The mouse wheel (or two fingers on a touchpad) scrolls through the track; hold Ctrl while you turn it to zoom. An info
@@ -74,6 +88,13 @@ A grid edit reaches the deck at once, before you save. You hear the new grid on 
 straight away. If you leave without saving, the file keeps its old grid.
 
 ## CUE: hot cues and loops
+
+```{figure} pics_user/a3tunes-cue.png
+:name: a3tunes-cue-picture
+:alt: The CUE page: the zoomed waveform, the CUE and LOOP keys, a list of the eight pads A to H with six cues set and pad D selected, and the box of the selected pad with name, colour, type, IN, OUT, length and ON PRESS
+
+The eight pads as a list (A to F are set, pad D is selected), and the box of the selected pad at the bottom.
+```
 
 The page shows the deck's pads **A to H**. The waveform carries each set pad's marker, a line with a flag in the cue's colour that shows the pad letter (and the name where there is room), and each
 loop as a band between two handles. Drag a flag to move the cue (its loop moves with it), or a handle to
