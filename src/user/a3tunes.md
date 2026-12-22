@@ -30,14 +30,13 @@ output pots. The same row holds **SHIFT** and **QUANTIZE** ({ref}`below <a3tunes
 | Key | What it is for | Where it is explained |
 | :--- | :--- | :--- |
 | **LIVE** | play: both decks, the sphere, the desk and the library | this page |
-| **EDIT**, then **STEM** | the track's fields and its four stems | [A³ Tunes: edit a track's pages](a3tunes-edit.md) |
-| **EDIT**, then **3D** | place events on the stems | [A³ Tunes: edit events](a3tunes-events.md) |
-| **EDIT**, then **GRID** | the beat grid | [A³ Tunes: edit a track's pages](a3tunes-edit.md) |
-| **EDIT**, then **CUE** | hot cues and loops | [A³ Tunes: edit a track's pages](a3tunes-edit.md) |
-| **EDIT**, then **TAGS** | tag the track | [A³ Tunes: tags](a3tunes-tags.md) |
+| **STEM** | the track's fields and its four stems | [A³ Tunes: edit a track's pages](a3tunes-edit.md) |
+| **3D** | place events on the stems | [A³ Tunes: edit events](a3tunes-events.md) |
+| **GRID** | the beat grid | [A³ Tunes: edit a track's pages](a3tunes-edit.md) |
+| **CUE** | hot cues and loops | [A³ Tunes: edit a track's pages](a3tunes-edit.md) |
+| **TAGS** | tag the track | [A³ Tunes: tags](a3tunes-tags.md) |
 
-The five edit keys sit beside LIVE. A tap on any of them opens EDIT on that page; there is no separate
-EDIT key. The edit pages work on the **selected** deck's track. A tap on a key that is already lit does
+The five edit keys, 3D, GRID, CUE, STEM and TAGS, sit beside LIVE; there is no separate EDIT key. The edit pages work on the **selected** deck's track. A tap on a key that is already lit does
 nothing.
 
 ## Safe to look, careful to save
@@ -225,14 +224,14 @@ On LIVE the sphere shows all eight stems, four per deck, each where its deck's e
 it. A ring marks which deck a blob belongs to. The blobs follow what the deck really plays:
 **ORBIT** circles, **CROSS** jumps, **RISE** climbs, and a position event moves its blob as the playhead
 passes it. This is the same movement the encoders get and StemDeck's stem viewer shows. The sphere on
-LIVE only shows; recording a path is done on EDIT, 3D.
+LIVE only shows; recording a path is done on 3D.
 
 ### The shot keys
 
 Over each deck's mixer tiles, each deck has keys for 3D shots on its stems: **ORBIT**, **CROSS**, **RISE**, **SCAT**,
 with a length and a direction. On the keyboard: **O C R S** fire the shots, **- +** change the length,
 **Left Right** set the direction, **Up Down** the speed, and **1** to **4** choose the stem. SHIFT plays a
-shot now instead of at the next bar. On LIVE a shot is heard. Placing shots in the file is done on EDIT, 3D
+shot now instead of at the next bar. On LIVE a shot is heard. Placing shots in the file is done on 3D
 ([edit events](a3tunes-events.md)).
 
 ## The desk
@@ -305,7 +304,7 @@ machine where A³ Core is playing, that would move Core's block as well. Use Tun
 
 ## Tags
 
-Tag a track on EDIT, then TAGS, then filter the library by tag. See [tag your tracks and filter by tag](a3tunes-tags.md).
+Tag a track on TAGS, then filter the library by tag. See [tag your tracks and filter by tag](a3tunes-tags.md).
 
 (a3tunes-discogs)=
 

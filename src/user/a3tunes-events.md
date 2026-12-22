@@ -25,7 +25,7 @@ That is the same rule as on the deck.
 
 ### Place a shot at the playhead
 
-On **EDIT**, with the deck standing:
+On **3D**, with the deck standing:
 
 1. Click in a stem's lane. That chooses the stem and moves the playhead to where you clicked.
 2. Press **ORBIT**, **CROSS**, **RISE** or **SCAT** (or **O**, **C**, **R**, **S**).
@@ -61,9 +61,9 @@ know them and **drop them the next time they save the track**, so keep to one ve
 From top to bottom: the stem lanes (one event is selected), the three viewers with the hot cue pads, and the workflow row.
 ```
 
-On **EDIT**, **3D**, from top to bottom:
+On **3D**, from top to bottom:
 
-- **The deck select bar**, **A** and **B**, directly under the header. It sits there on the other EDIT pages too.
+- **The deck select bar**, **A** and **B**, directly under the header. It sits there on the other edit pages too.
 - **Four stem lanes**, one per stem, across the full width.
 - **Three viewers of equal width**, **TOP**, **SIDE** and **3D**, with the **HOTCUES** pads beside them. All
   three show the playhead's state of **all four stems**, each with its **width**, the selected stem's strongest
@@ -263,7 +263,7 @@ cues as on LIVE. Use them to jump back to a part you are working on and listen a
 
 ## Drag a block on the lanes
 
-You can also change an event on the lane itself, on **EDIT**. Press a block and drag:
+You can also change an event on the lane itself, on **3D**. Press a block and drag:
 
 - **Its left end** changes where the shot starts. The end stays where it is, so the shot gets longer or
   shorter at the front.

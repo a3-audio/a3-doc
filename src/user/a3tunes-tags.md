@@ -5,7 +5,7 @@
 # A³ Tunes: tag your tracks and filter by tag
 
 You have hundreds of tracks and want the ones that are "Deep House, with a Vocal, for the Warm-up".
-**Tags** do that. You tag a track once on the **EDIT** page. Later you filter the whole library by tag in
+**Tags** do that. You tag a track once on the **TAGS** page. Later you filter the whole library by tag in
 **TAGS** in the library.
 
 ## Tag a track
@@ -17,7 +17,7 @@ You have hundreds of tracks and want the ones that are "Deep House, with a Vocal
 A set tag is lit. At the right, THIS TRACK lists them; EDIT TAGS... opens the tag editor.
 ```
 
-1. Load the track on a deck and open **EDIT**, then **TAGS** (the tab after STEM).
+1. Load the track on a deck and open **TAGS** (the key after STEM).
 2. Tap a tag to set it. Tap it again to clear it. A set tag is lit.
 
 The tags come in **groups**. A new install has three:
@@ -66,7 +66,7 @@ Nothing is set by itself. A tap on a dashed chip sets that tag. A style that is 
 Groups at the left, the tags of the selected group in the middle (with how many tracks use each), the free-text tags still to add at the right.
 ```
 
-Rename a tag, merge two, delete one, or put your groups in the order you want. On **EDIT**, **TAGS**, press
+Rename a tag, merge two, delete one, or put your groups in the order you want. On **TAGS**, press
 **EDIT TAGS...**. The page has three columns: the **groups**, the **tags of the selected group**, and what
 the library holds that is **not yet a tag**. **DONE** or **◀ TAGS** takes you back.
 
@@ -146,11 +146,11 @@ of chips. Tap chips to narrow the list. A long list **scrolls**.
 - The group **My tags** is built from the free text of all your tracks, so older tags you typed by hand are
   filterable at once, without migrating anything.
 
-While a tag is on, the filter narrows **BROWSE** and **PLAYLIST** too. The hint line shows "Tags: ..." so you
-can see why tracks are missing. Press **CLEAR** to see the whole library.
+While a tag is on, the filter narrows **BROWSE** and **PLAYLIST** too. On those two views the hint line shows "Tags: ..." with the rule and the count, so you
+can see why tracks are missing. On **TAGS** itself the rule and the count stand above the table instead. Press **CLEAR** to see the whole library.
 
 ```{admonition} Safe to try
 :class: tip
-Filtering changes nothing in your files. The only write is a tap on EDIT, TAGS, and it only changes that
+Filtering changes nothing in your files. The only write is a tap on a tag on TAGS, and it only changes that
 track's `myTags`.
 ```

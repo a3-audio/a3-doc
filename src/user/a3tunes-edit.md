@@ -5,7 +5,7 @@
 # A³ Tunes: edit a track's pages
 
 A track you bought or separated is rarely right as it comes: the title is missing, the analysis found
-half time, a hot cue sits a beat late. **EDIT** has a page for each of these. This page covers **STEM**,
+half time, a hot cue sits a beat late. The edit keys have a page for each of these. This page covers **STEM**,
 **GRID** and **CUE**. The 3D events are on [edit events](a3tunes-events.md), tags on
 [tags](a3tunes-tags.md). How the pages fit together is on [A³ Tunes](a3tunes.md).
 
