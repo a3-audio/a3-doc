@@ -20,7 +20,7 @@ the `.a3mkv` itself. It plays the library on its own with an **Auto-DJ**, makes 
 (**NEW a3mkv**), and its Ambisonic settings page sets the sharpness and the speakers' static image per output.
 **Read this before you update:** Tunes' speakers sound different by default (Static Pan), and the stem knobs on
 the rig glide and mute differently ({ref}`details <release-v03-7-feel>`). In Tunes a **playing deck now refuses a new
-track** unless you press SHIFT (Load Lock), and the **CUE side of the headphones is silent** until you light a
+track** unless you press SHIFT (Load Lock), **SHIFT gives LOOP, IN and OUT a second job** (beat loops), and the **CUE side of the headphones is silent** until you light a
 channel's headphone key.
 
 ### A3 Tunes (`a3-tunes`)
@@ -94,13 +94,30 @@ channel's headphone key.
 - **Remaining time and end warning.** A deck shows the time remaining large and the elapsed time small; a tap swaps
   them. At 30 seconds the remaining time turns orange, at 10 it blinks on the beat with an orange edge on the
   overview. Both times are set on the new settings page **Decks**. See {ref}`what a deck shows <a3tunes-deck-time>`.
-- **A headphone key per channel**, beside the fader, and **F9** and **F10** for A and B: the channel is in the phones
+- **A headphone key per channel**, under FILTER, and **F9** and **F10** for A and B: the channel is in the phones
   before its fader, on the CUE side of **MIX**. The keys are off at every start. **This changes your phones if MIX stands
   below MASTER:** the CUE side used to carry both decks, now it carries only the channels with a lit key, and is silent
   with none. With MIX at MASTER nothing changes. See {ref}`the headphone keys <a3tunes-headphone-cue>`.
 - **Pitch bend.** Hold **−** or **+** beside the tempo knob, or comma or full stop on the keyboard, and the deck plays
   4 % slower or faster until you let go; 2 or 8 % in Settings, PLAY, **Decks**. A deck that follows by SYNC cannot
   bend; a bend of the leading deck takes it along. See {ref}`the bend keys <a3tunes-pitch-bend>`.
+- **BEAT JUMP.** **◂** and **▸** under the hot cue pads, or **Alt+Left** and **Alt+Right**, move the playhead by 1 to 32
+  whole beats (16 at first); a tap on the number changes the size, as does Settings, PLAY, **Decks**. A running loop goes
+  along, SYNC holds, and 3D events you jump over do not start. A jump out of the track is refused. See
+  {ref}`BEAT JUMP <a3tunes-beat-jump>`.
+- **Beat loops, half and double.** The number beside **LOOP** is a loop length, 1 to 16 beats (4 at first). With **SHIFT**
+  lit, LOOP becomes **BEATS** (a loop of that many beats from the playhead), IN becomes **÷2** and OUT **×2**, down to
+  1/4 beat. On the keyboard: **L**, **Alt** and **-**, **Alt** and **+**. **Without SHIFT the three keys work as before**,
+  and a loop on a pad stays as it was saved. See {ref}`beat loops <a3tunes-beat-loop>`.
+- **Fixed: SYNC and very short loops.** SYNC kept jumping against a loop of a half or a quarter beat. Now it holds
+  through it.
+- **The polar views on LIVE are domes.** Each deck's stems are seen from above: larger dots are higher, hollow ones below
+  the horizon, a tail shows the last 1.4 seconds of a movement, silent stems are faint, and stems at the same place
+  share one split dot. The ring in the deck's colour is gone; the frame and the letter name the deck. The 3D page keeps
+  its flat views. See {ref}`the polar view <a3tunes-polar-view>`.
+- **The overview shows where the lanes are.** The whole track lies in a dark, sunken field, a light frame marks the part
+  the lanes show, and the playhead has a dark edge. The GRID page's whole-track view looks the same. See
+  {ref}`the overview <a3tunes-overview>`.
 - **CUE and PLAY work as on a CDJ.** **PLAY** (green) starts and pauses; **CUE** (orange) sets the cue point while
   paused, and held on the cue point it previews: the deck plays while you hold it and returns on release (PLAY
   while holding plays on). On a playing deck CUE goes back to the cue point and waits. The lamps follow: PLAY is
@@ -111,8 +128,8 @@ channel's headphone key.
 - **One FILTER knob per channel replaces FX and HP / LP** on Tunes' desk: left is a low-pass (20 kHz down to
   80 Hz), right a high-pass (20 Hz up to 5 kHz), the middle is off and leaves the sound untouched. A double click
   returns it to the middle. The A³ desk and Core keep their FX and HP / LP keys.
-- **Text keys look raised.** Every text key now has a raised face, and **QUANTIZE**, **SHIFT** and a stem's **S**
-  light up neutral instead of orange or green. This is a first step of a redesign of the look, no more.
+- **A new look.** What you press or turn is raised, what you read lies in a dark, sunken field, and LIVE stands on one
+  grid of tiles. **QUANTIZE**, **SHIFT**, a stem's **S** and a chosen tag light up neutral instead of orange or green.
 
 ### a3-analysis (`a3-analysis`)
 
@@ -168,7 +185,7 @@ channel's headphone key.
 - **A³ Tunes pages updated**: thumbs-up, drag handles, the event rules after rounds 2 and 3, the one upload,
   the musical key and the service's curves; the events, cues and levels that now go into the file, the cache
   folder and `a3tunes fold`; the Auto-DJ, MIX NOW, the previous and next keys, Load Lock, the remaining
-  time, the headphone keys, the pitch bend, the tooltips switch and the Ambisonic page.
+  time, the headphone keys, the pitch bend, beat jump, beat loops, the polar view, the overview, the tooltips switch and the Ambisonic page.
 
 ## v03.6 (2026-12-20)
 
