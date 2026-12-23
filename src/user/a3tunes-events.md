@@ -89,6 +89,19 @@ first track and **>** on the last. A deck that is empty, or holds a track from o
 first track with **>** and the last with **<**. They are on the 3D page only. Hold the pointer over a key for its
 tooltip.
 
+A deck that **plays** keeps its track: tap **SHIFT** first to load over it ({ref}`Load Lock <a3tunes-load-lock>`).
+
+**While the Auto-DJ runs, the playing deck's keys mix instead of loading.** **>** mixes to the track below the one
+that plays, **<** to the one above it, at the next downbeat, as {ref}`MIX NOW <a3tunes-mix-now>` does. Nothing is loaded
+over the playing deck.
+
+- They follow the **Auto-DJ's list**: the library list as it is shown, with your search and sort, or the shuffled order
+  with **SHUFFLE**. The list goes round: after the last track comes the first.
+- If you loaded a track onto the waiting deck yourself, **>** mixes to that one.
+- With **REPEAT ONE**, **>** goes on to the next track of the list and repeats that one.
+- They are greyed on both decks while a mix runs, and wherever MIX NOW would be greyed.
+- On the **waiting** deck they load from the whole library, as described above. That track is then the next one.
+
 (a3tunes-events-row)=
 
 ## The 3D workflow row

@@ -55,7 +55,8 @@ If you open another track or close the window with unsaved edits, Tunes asks: sa
 A touch screen cannot hold a key and tap another, so **SHIFT** is a latch. Tap it once and it is lit for
 the **next** press on either deck or any page. That press uses it up. The keyboard's Shift counts as well.
 Examples: SHIFT then a hot cue pad deletes that cue; SHIFT then a tap on an event block deletes the event;
-SHIFT with a shot key plays the shot now instead of at the next bar.
+SHIFT with a shot key plays the shot now instead of at the next bar; SHIFT then **LOAD** loads onto a deck that
+plays ({ref}`Load Lock <a3tunes-load-lock>`).
 
 **QUANTIZE** is one switch for the whole window, with a step beside it (1/4, 1/8 or 1/16). On, hot cues,
 loop points, shots and added events land on the nearest beat of the grid, and recorded paths snap to the
@@ -108,9 +109,9 @@ numbers sort as numbers. The choice is remembered.
 
 ### AUTO-DJ: the library plays itself
 
-Two keys sit in the library's strip, left of **REFRESH**: **AUTO-DJ** and, beside it, the play mode. **AUTO-DJ**
-mixes from track to track on the two decks, stem by stem, beat-matched, as a DJ would. It is **off** every
-time Tunes starts.
+Three keys sit in the library's strip, left of **REFRESH**: **MIX NOW** ({ref}`below <a3tunes-mix-now>`),
+**AUTO-DJ** and the play mode. **AUTO-DJ** mixes from track to track on the two decks, stem by stem, beat-matched,
+as a DJ would. It is **off** every time Tunes starts.
 
 **What it plays.** The list **as it is shown now**: after your search, filter, sort or playlist, top to bottom.
 Change the list while it runs and the Auto-DJ follows (a track that waits on the other deck is swapped for the new
@@ -147,6 +148,30 @@ too.
   turn is silent, in the phones too, until its stems take over.
 - **Switched off in the middle of a mix**, the playing deck keeps what you hear: the stems that were held back
   become ordinary **mutes** you can see and undo. No gate stays closed.
+
+(a3tunes-mix-now)=
+
+#### MIX NOW: do not wait for the end
+
+The floor wants the next track now, not in three minutes. Press **MIX NOW**, left of **AUTO-DJ**, or **M** on the
+keyboard (on every page, not while you type). The Auto-DJ mixes in the track with the **NEXT** badge at the
+playing deck's **next downbeat**. It is the same mix as at the end of a track.
+
+- **The key blinks on the beat until the mix starts.** If the next track is still loading, the mix comes at the
+  first downbeat after it is ready.
+- **A row you click just before** is the next track, so it is the one that is mixed in.
+- **A loop on the playing deck holds the mix back** until you end the loop. The hint line says "Auto-DJ mixes after
+  the loop on deck A".
+- **With REPEAT ONE** it mixes the same track again. To go on in the list, press **>** on the playing deck.
+
+**MIX NOW is greyed** while the Auto-DJ is off, while a mix runs, while the playing deck is paused, when the list has
+no track to play, while the other deck runs a loop, and when the next track would have to be loaded over unsaved
+edits on the other deck.
+
+**To mix to the track above or below** in the Auto-DJ's list, use **<** and **>** on the playing deck, on the 3D page
+({ref}`previous and next track <a3tunes-events-prev-next>`).
+
+#### Badges and missing files
 
 A track that is on a deck carries that deck's badge, **A** or **B** (**AB** on both), and is drawn dimmed.
 Library folders are set in **Settings**, then **LIBRARY** ({ref}`below <a3tunes-settings>`).
@@ -207,25 +232,64 @@ need one set up for you.
 
 ### Put a track on a deck
 
-Three ways, all the same result:
+Three ways, all the same result **as long as the deck does not play** ({ref}`a playing deck keeps its track
+<a3tunes-load-lock>`):
 
-1. Double-click a row. It goes to the selected deck.
+1. Double-click a row, or press **Return** on it. It goes to the selected deck.
 2. Highlight a row and press **LOAD** under a deck. It goes to that deck.
 3. Drag a row onto a deck.
 
-A file dropped anywhere on the window opens as well: the first WAV, AIFF, FLAC or `.a3mkv` among them.
+A file dropped anywhere on the window opens on the selected deck: the first WAV, AIFF, FLAC or `.a3mkv` among them.
 Loading never changes the file, with one exception: a file with no stored waveform gets it written once, at
 the first load ([prepare a whole library](a3tunes-library.md) does that beforehand). A plain WAV, AIFF or
 FLAC opens as an **original-only** track: it plays, but 3D events, cues and edits are read-only and the
 window says so. A bar over the strip offers **Separate stems...**, which needs a separation server
 ([Stem separation](stem-separation.md)).
 
+(a3tunes-load-lock)=
+
+#### Load Lock: a playing deck keeps its track
+
+One wrong press must not cut off the track the floor hears. While a deck plays, Tunes **refuses every load onto it**:
+**LOAD**, a double click, **Return**, a dragged row, a dropped file, and **<** and **>** on the 3D page. Nothing
+changes, and the status line says "Deck A plays: SHIFT + LOAD loads anyway".
+
+- **You see it before you press.** **LOAD** is grey with a small padlock while its deck plays.
+- **SHIFT loads anyway.** Tap **SHIFT**, then **LOAD** (or any of the other ways); it is used up by that load. The
+  keyboard's Shift, held, does the same. With SHIFT on, LOAD looks normal again.
+- **A paused deck loads as always.**
+- **The Auto-DJ is not held back.** It mixes and loads on by itself, as before.
+- **Separated stems wait for you.** When a separation finishes while its original still plays on the selected deck,
+  the new set does not replace it. The status line says it is in the library: load it yourself when it suits you.
+
+Load Lock is **on** by default. Switch it off in **Settings**, **PLAY**, **Decks**; then a load replaces a playing
+track at once.
+
 ### What a deck shows
 
-Each deck has a header (letter, title, time, length and bar), its four stem lanes with the events laid over
+Each deck has a header (letter, title, tempo, time and bar), its four stem lanes with the events laid over
 the waveforms, and the whole track in one slim strip underneath with a tick for each cue. A click in the
 strip seeks. The transport keys act on the **selected** deck; a click in a deck's header or strip selects
 it.
+
+(a3tunes-deck-time)=
+
+**How long is it still playing?** The large time in the header, with a minus sign, is the **time remaining**. It is
+real time at the tempo you play, so it changes when you turn the tempo knob. The small time beside it is the
+elapsed time. A tap on the time **swaps the two**, on both decks, and the choice is remembered. Hold the pointer over
+it for the track's whole length.
+
+**The end warning** tells you when to have the next track ready:
+
+| Time left | What you see |
+| :--- | :--- |
+| **30 seconds** | the remaining time turns **orange** |
+| **10 seconds** | it **blinks on the beat**, and the overview strip gets an orange edge that blinks with it |
+
+- On a **paused** deck the time stays orange and nothing blinks.
+- While a **loop** runs there is no warning, because the end comes no nearer. End the loop, and it is back.
+
+The large time and both warning times are set in **Settings**, **PLAY**, **Decks**; 0 switches a stage off.
 
 Under the strip, in two tiles:
 
@@ -243,11 +307,35 @@ Under the strip, in two tiles:
     the deck plays; while you hold CUE it is steady. A blinking PLAY or CUE is one beat on, one beat off: on the other deck's beat while that
     deck plays, otherwise on this track's own tempo.
   - **On the keyboard**, **Space** is PLAY and **X** (hold it) is CUE, both for the selected deck.
-- **PITCH**: the tempo readout, a pot, **LOOP**, **IN**, **OUT**, the range key (±8, ±16, ±50 %) and
-  **KEY** (key lock). The pot is 0 % straight up, clockwise is faster; a double click puts it back to 0 %.
-  A new track starts at 0 %. While SYNC follows, the pot is greyed.
+- **PITCH**: the tempo knob between the bend keys **−** and **+**, the range key (±8, ±16, ±50 %), **KEY** (key
+  lock), **LOOP**, **IN** and **OUT**. The knob is 0 % straight up, clockwise is faster; a double click puts it back to
+  0 %. A new track starts at 0 %. The BPM and the percentage stand in the header, beside the title. While SYNC
+  follows, the knob and the bend keys are greyed.
 
-On each deck's mixer tile, the **S|O** switch chooses **STEMS** or **ORIGINAL**. A file with no stems
+(a3tunes-pitch-bend)=
+
+#### Beatmatch by ear: the bend keys
+
+Both tracks run at the same tempo, but the kicks do not meet. **Hold +** and the deck plays 4 % faster until you let
+go; **hold −** and it plays 4 % slower. On release it plays exactly the tempo it had before, and the beat stays where
+you pushed it. The knob and the BPM do not move.
+
+1. Switch **SYNC** off and bring both decks to the same BPM with the tempo knob.
+2. Hold **+** on the deck that is behind, or **−** on the one that is ahead.
+3. Let go when the kicks meet. A short tap moves the beat a little, a long hold a lot.
+
+- **On the keyboard**, hold **comma** (slower) or **full stop** (faster) for the selected deck, not while you type.
+- **How much**: 2, 4 or 8 %, in **Settings**, **PLAY**, **Decks**.
+- **With SYNC**, the deck that follows cannot bend: its keys are greyed. Pressing SYNC while you hold a bend key ends
+  the bend. If you bend the deck that leads, the follower goes along and the beats stay together.
+
+**SYNC is on and the beats still do not meet?** Then one track's grid is slightly off. You can correct it by ear only
+with SYNC off, and only for this mix. The lasting repair is the grid itself, on the
+[GRID page](a3tunes-edit.md).
+
+#### STEMS or ORIGINAL
+
+In each deck's header, the **S|O** switch chooses **STEMS** or **ORIGINAL**. A file with no stems
 plays ORIGINAL only. A file built **without an original** is the other way round: it opens in STEMS, and
 **ORIGINAL is greyed** (its tooltip says "Built from its stems: this set has no original"). That is an
 ordinary set, not a fault.
@@ -294,7 +382,8 @@ shot now instead of at the next bar. On LIVE a shot is heard. Placing shots in t
 ## The desk
 
 Per deck: **GAIN**, **HI / MID / LOW**, **FILTER**, four stem faders with a mute key each, and a volume fader
-with its meter. A double click on any control puts it back: the EQ to the middle, the rest to the top.
+with its meter. Beside the fader sits the channel's **headphone key** ({ref}`listen before you mix
+<a3tunes-headphone-cue>`). A double click on any knob or fader puts it back: the EQ to the middle, the rest to the top.
 Everything starts at the top (0 dB) with the EQ flat and the filter off, so a track plays at the level it has.
 
 **FILTER** is one knob for the channel, with the middle as off:
@@ -313,30 +402,57 @@ glides the same way as the volumes on A³ Core and StemDeck, and a mute reaches 
 
 ### Main, Booth and Phones
 
-At the right end of the key row sit three pots with a meter beside each, on every page:
+At the right end of the key row sit four pots, on every page. The first three have a meter beside them:
 
 | Pot | What it sets |
 | :--- | :--- |
-| **MAIN** | the mix on the speakers, or on the headphone pair while the phones play |
+| **MAIN** | the mix, on the speakers and on the MASTER side of the phones |
 | **BOOTH** | the booth output, on channels of its own |
-| **PHONES** | the headphone pair, **after** MAIN |
+| **PHONES** | the level of everything in the headphones |
+| **MIX** | what the headphones carry: **CUE** (left), **MASTER** (right), or a blend of the two |
 
-All three use the same law and the same glide as A³ Core's volumes: the top is 0 dB, the bottom is silence,
+MAIN, BOOTH and PHONES use the same law and the same glide as A³ Core's volumes: the top is 0 dB, the bottom is silence,
 and a double click goes back to the top. The meter beside each reads that output itself (bar: average level, line: peak, red at
-0 dBFS). **BOOTH** is greyed unless the Booth plays; **PHONES** is greyed while the speakers play.
+0 dBFS). **MAIN** and **BOOTH** are greyed while they have no speaker layout to play. The phones always play, also
+beside the speakers. **MIX** starts at MASTER, a double click puts it back there, and its position is remembered.
+
+(a3tunes-headphone-cue)=
+
+### Listen before you mix: the headphone keys
+
+You want to hear the next track in your headphones while the floor hears the one that plays. Each channel has a key
+with a **headphone** on it, beside its fader under **FILTER**. Lit (light grey), the channel is on the CUE side of the
+phones. It is not the deck's orange **CUE** key, which sets and plays the cue point.
+
+1. Leave the next deck's **fader down** and start the deck.
+2. Press its **headphone key**.
+3. Turn **MIX** towards **CUE**: you hear that deck alone. Turn it towards **MASTER** to hear it against the mix.
+4. Bring the fader up when it fits, and switch the headphone key off.
+
+- **What you hear:** the channel **before its fader**. GAIN, EQ and FILTER are heard, the fader is not, and neither is
+  MAIN.
+- **Both keys** may be lit: then you hear both decks.
+- **No key lit: the CUE side is silent**, as on a DJ mixer. If your phones are silent, look at MIX and at these keys
+  first. With MIX at MASTER the keys change nothing.
+- **The speakers never change.** The keys and MIX are for the phones only; Main and Booth do not hear them.
+- **On the keyboard**, **F9** is channel A and **F10** channel B, on every page.
+- **The keys are off every time Tunes starts.**
+- **With the Auto-DJ**, the deck that waits stays silent in the phones too, also with its key lit, until its stems
+  come in.
 
 (a3tunes-settings)=
 
 ## Settings
 
 The **gear** key at the right end of the key row (or **Ctrl+,**) opens the Settings window. It is its own
-window. On the left is a tree of pages under three headings, **LIBRARY**, **OUTPUT** and **SEPARATION**; the
+window. On the left is a tree of pages under four headings, **LIBRARY**, **PLAY**, **OUTPUT** and **SEPARATION**; the
 page you choose is on the right. The window opens on the page you used last. Every change is saved at once.
 Closing the window only hides it.
 
 | Heading | Pages | What they hold |
 | :--- | :--- | :--- |
 | **LIBRARY** | **Folders**, **Discogs** | the library folders (**Add folder**, **Remove**, **Rescan**); the Discogs token ({ref}`below <a3tunes-discogs>`) |
+| **PLAY** | **Decks** | **Load Lock** ({ref}`on or off <a3tunes-load-lock>`); the **large time**, REMAIN or ELAPSED, and when it turns orange and blinks, in seconds before the end ({ref}`the end warning <a3tunes-deck-time>`); the size of the **pitch bend**, 2, 4 or 8 % ({ref}`the bend keys <a3tunes-pitch-bend>`) |
 | **OUTPUT** | **Processing**, **Ambisonic**, **Speaker layouts**, **MAIN**, **BOOTH**, **PHONES** | block size, the 3D preview at start and the tooltips (**Hints**, {ref}`below <a3tunes-tooltips>`); the order and decoder weight of each output, and the Static Pan; the layouts; each zone's speaker layout, subwoofer and crossover; the headphone curve |
 | **SEPARATION** | **Server**, **Server token**, **Models and cost**, **Old path (Modal)** | the stem separation server: its address, token, model set and cost estimate. See [Stem separation](stem-separation.md). |
 
