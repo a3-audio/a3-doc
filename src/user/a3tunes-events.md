@@ -64,8 +64,8 @@ From top to bottom: the stem lanes (one event is selected), the three viewers wi
 On **3D**, from top to bottom:
 
 - **The deck select bar**, **A** and **B**, directly under the header. It sits there on the other edit pages too.
-  Its **<** and **>** keys load the previous and the next track of the library onto the deck
-  ({ref}`more <a3tunes-edit-prev-next>`).
+  On this page only, each deck's bar also has **<** and **>** keys at its right end
+  ({ref}`more <a3tunes-events-prev-next>`).
 - **Four stem lanes**, one per stem, across the full width.
 - **Three viewers of equal width**, **TOP**, **SIDE** and **3D**, with the **HOTCUES** pads beside them. All
   three show the playhead's state of **all four stems**, each with its **width**, the selected stem's strongest
@@ -77,6 +77,17 @@ On **3D**, from top to bottom:
 layout is as described. Below that, the tiles' keys get lower by a smooth ramp, not in one step, down to
 under half their height, and the stem lanes and the hot cue pads take the height they give up. The deck select
 bar keeps its full height. The words on a lowered key stay legible.
+
+(a3tunes-events-prev-next)=
+
+### Previous and next track
+
+The **<** and **>** keys in a deck's select bar load the **previous** or the **next** track of the **whole
+library** onto that deck, in the order of the files' paths, as a double click on the track's row does. The
+order does not follow the library list's search, filter or sort. There is no wrap-around: **<** is greyed on the
+first track and **>** on the last. A deck that is empty, or holds a track from outside the library, takes the
+first track with **>** and the last with **<**. They are on the 3D page only. Hold the pointer over a key for its
+tooltip.
 
 (a3tunes-events-row)=
 

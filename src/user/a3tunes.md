@@ -112,14 +112,6 @@ Two keys sit in the library's strip, left of **REFRESH**: **AUTO-DJ** and, besid
 mixes from track to track on the two decks, stem by stem, beat-matched, as a DJ would. It is **off** every
 time Tunes starts.
 
-```{figure} pics_user/a3tunes-auto-dj.png
-:name: a3tunes-auto-dj-picture
-:alt: The library's strip with AUTO-DJ lit and its mode key reading REPEAT ALL, the hint line "Next: ..." and the next track's row marked NEXT
-
-AUTO-DJ is on: the hint line names the next track and its row carries the **NEXT** badge, right of the deck
-badges.
-```
-
 **What it plays.** The list **as it is shown now**: after your search, filter, sort or playlist, top to bottom.
 Change the list while it runs and the Auto-DJ follows (a track that waits on the other deck is swapped for the new
 next one once your choice has stood for a second). Only sets with an **original and four stems** are played; other
