@@ -19,7 +19,9 @@ Tunes now keeps **nothing but music in your library folders**: the 3D events, ho
 the `.a3mkv` itself. It plays the library on its own with an **Auto-DJ**, makes a set from four finished stems
 (**NEW a3mkv**), and its Ambisonic settings page sets the sharpness and the speakers' static image per output.
 **Read this before you update:** Tunes' speakers sound different by default (Static Pan), and the stem knobs on
-the rig glide and mute differently ({ref}`details <release-v03-7-feel>`).
+the rig glide and mute differently ({ref}`details <release-v03-7-feel>`). In Tunes a **playing deck now refuses a new
+track** unless you press SHIFT (Load Lock), and the **CUE side of the headphones is silent** until you light a
+channel's headphone key.
 
 ### A3 Tunes (`a3-tunes`)
 
@@ -78,6 +80,27 @@ the rig glide and mute differently ({ref}`details <release-v03-7-feel>`).
   carries a **NEXT** badge. PAUSE holds it; a track a deck refuses is skipped; a deck with unsaved edits is
   waited for. It never moves your mutes, solos or faders: the stems it holds back are dimmed, and switched off in
   the middle of a mix they stay as mutes. See {ref}`AUTO-DJ <a3tunes-auto-dj>`.
+- **MIX NOW.** The key left of **AUTO-DJ**, or **M**, mixes the track with the NEXT badge in at the next downbeat instead
+  of at the end of the playing one. It blinks until the mix starts and waits for a loop to end. With REPEAT ONE it
+  mixes the same track again. See {ref}`MIX NOW <a3tunes-mix-now>`.
+- **< and > mix while the Auto-DJ runs.** On the playing deck they mix to the track above or below in the Auto-DJ's
+  list, round its ends and in the shuffled order with SHUFFLE. On the waiting deck they load as before. See
+  {ref}`previous and next <a3tunes-events-prev-next>`.
+- **Load Lock: a playing deck keeps its track.** It is **on by default and changes what LOAD, a double click, Return and
+  a drop do**: on a playing deck they are refused, and the status line says so. LOAD is grey with a padlock meanwhile.
+  **SHIFT** loads anyway. The Auto-DJ is not held back. A separation that finishes while its original plays
+  stays in the library: load the set yourself. Switch it off in Settings, PLAY, **Decks**. See
+  {ref}`Load Lock <a3tunes-load-lock>`.
+- **Remaining time and end warning.** A deck shows the time remaining large and the elapsed time small; a tap swaps
+  them. At 30 seconds the remaining time turns orange, at 10 it blinks on the beat with an orange edge on the
+  overview. Both times are set on the new settings page **Decks**. See {ref}`what a deck shows <a3tunes-deck-time>`.
+- **A headphone key per channel**, beside the fader, and **F9** and **F10** for A and B: the channel is in the phones
+  before its fader, on the CUE side of **MIX**. The keys are off at every start. **This changes your phones if MIX stands
+  below MASTER:** the CUE side used to carry both decks, now it carries only the channels with a lit key, and is silent
+  with none. With MIX at MASTER nothing changes. See {ref}`the headphone keys <a3tunes-headphone-cue>`.
+- **Pitch bend.** Hold **−** or **+** beside the tempo knob, or comma or full stop on the keyboard, and the deck plays
+  4 % slower or faster until you let go; 2 or 8 % in Settings, PLAY, **Decks**. A deck that follows by SYNC cannot
+  bend; a bend of the leading deck takes it along. See {ref}`the bend keys <a3tunes-pitch-bend>`.
 - **CUE and PLAY work as on a CDJ.** **PLAY** (green) starts and pauses; **CUE** (orange) sets the cue point while
   paused, and held on the cue point it previews: the deck plays while you hold it and returns on release (PLAY
   while holding plays on). On a playing deck CUE goes back to the cue point and waits. The lamps follow: PLAY is
@@ -144,7 +167,8 @@ the rig glide and mute differently ({ref}`details <release-v03-7-feel>`).
 
 - **A³ Tunes pages updated**: thumbs-up, drag handles, the event rules after rounds 2 and 3, the one upload,
   the musical key and the service's curves; the events, cues and levels that now go into the file, the cache
-  folder and `a3tunes fold`; the Auto-DJ, the previous and next keys, the tooltips switch and the Ambisonic page.
+  folder and `a3tunes fold`; the Auto-DJ, MIX NOW, the previous and next keys, Load Lock, the remaining
+  time, the headphone keys, the pitch bend, the tooltips switch and the Ambisonic page.
 
 ## v03.6 (2026-12-20)
 
