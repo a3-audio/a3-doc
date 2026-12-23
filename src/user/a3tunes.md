@@ -13,10 +13,10 @@ files StemDeck plays.
 
 ```{figure} pics_user/a3-tunes-window.png
 :name: a3tunes-picture
-:alt: The A³ Tunes window, LIVE page: two decks side by side, each with its four stems, a sphere and its transport keys; the library below
+:alt: The A³ Tunes window, LIVE page: two decks side by side, each with its four stems, a polar view and its transport keys; the library below
 
 Deck A left, deck B right. Each deck shows its four stems as lanes with the 3D events laid over the
-waveforms, its own sphere, the hot cues and transport keys; the channel strips (gain, EQ, filter, meter)
+waveforms, its own polar view, the hot cues and transport keys; the channel strips (gain, EQ, filter, meter)
 sit between the decks and the library list below.
 ```
 
@@ -29,7 +29,7 @@ output pots. The same row holds **SHIFT** and **QUANTIZE** ({ref}`below <a3tunes
 
 | Key | What it is for | Where it is explained |
 | :--- | :--- | :--- |
-| **LIVE** | play: both decks, the sphere, the desk and the library | this page |
+| **LIVE** | play: both decks, their polar views, the desk and the library | this page |
 | **STEM** | the track's fields and its four stems | [A³ Tunes: edit a track's pages](a3tunes-edit.md) |
 | **3D** | place events on the stems | [A³ Tunes: edit events](a3tunes-events.md) |
 | **GRID** | the beat grid | [A³ Tunes: edit a track's pages](a3tunes-edit.md) |
@@ -41,7 +41,7 @@ nothing.
 
 ## Safe to look, careful to save
 
-Playing, loading, the desk and the sphere never write to your files. Hot cues, loops and the edit pages
+Playing, loading, the desk and the polar views never write to your files. Hot cues, loops and the edit pages
 change a copy in memory. Ctrl+S (or the page's **SAVE**) is the one step that writes. It saves everything unsaved
 on the selected deck's track in one go: events, hot cues, loops and what you changed on STEM, GRID and
 CUE. The audio is copied unchanged and the result is read back and compared. If the write fails, the file is
@@ -56,26 +56,28 @@ A touch screen cannot hold a key and tap another, so **SHIFT** is a latch. Tap i
 the **next** press on either deck or any page. That press uses it up. The keyboard's Shift counts as well.
 Examples: SHIFT then a hot cue pad deletes that cue; SHIFT then a tap on an event block deletes the event;
 SHIFT with a shot key plays the shot now instead of at the next bar; SHIFT then **LOAD** loads onto a deck that
-plays ({ref}`Load Lock <a3tunes-load-lock>`).
+plays ({ref}`Load Lock <a3tunes-load-lock>`); SHIFT turns **LOOP**, **IN** and **OUT** into a loop of so many beats, half
+and double ({ref}`beat loops <a3tunes-beat-loop>`).
 
 **QUANTIZE** is one switch for the whole window, with a step beside it (1/4, 1/8 or 1/16). On, hot cues,
 loop points, shots and added events land on the nearest beat of the grid, and recorded paths snap to the
-step. Off, they land exactly where the playhead is. A track without a grid has no beats to land on.
+step. Off, they land exactly where the playhead is. {ref}`BEAT JUMP <a3tunes-beat-jump>` does not ask it. A track without a grid has no beats to land on.
 
 ## LIVE: two decks and the library
 
-Deck A sits left and deck B right, as mirror images, with the sphere and the desk between them. The
-library fills the lower part of the page.
+Deck A sits left in an orange frame and deck B right in a blue one, as mirror images. The library fills the lower part
+of the page. Inside a frame, everything stands in raised tiles:
 
-Three keys in the key row set how much room the library gets:
+- **Across the top**: the title, the tempo, the time and the **S|O** switch.
+- **On the outer side**: the stem lanes, the overview under them, and four tiles of keys. From the outside inwards they
+  are the 3D shots, the hot cue pads with **BEAT JUMP** under them, **PITCH** with the loop keys, and **PLAY**.
+- **On the inner side**, next to the other deck: the {ref}`polar view <a3tunes-polar-view>`, and the channel's **FILTER**,
+  EQ and fader under it.
 
-| Key | Layout |
-| :--- | :--- |
-| **DECKS** | the decks, the sphere and the desk |
-| **SPLIT** | the decks' lanes shrink, the sphere and the desk stay, the library fills the page under them |
-| **BROWSE** | each deck keeps its header, its pads and its overview. The sphere and the desk step aside and the library takes the rest, with taller rows |
+What you press or turn is raised; what you read, such as the overview, lies in a dark, sunken field.
 
-The choice is remembered. A divider between the decks and the library can be dragged.
+**To give the library more room**, drag the divider between the decks and the library. It stops before either gets
+too small, and a double click puts it back.
 
 ### The library strip
 
@@ -84,8 +86,8 @@ Across the top of the library sit **BROWSE**, **PLAYLIST** and **TAGS**, and a s
 - **BROWSE** shows a real, expandable **folder tree** with sub-folders: **All tracks**, your folders and your
   playlists. A folder shows only its own files, **All tracks** shows everything. Open folders are remembered;
   folders with no tracks below them are not listed. A **TAGS** branch lists the same groups as the TAGS view
-  (your groups, then **My tags**): a click on a tag toggles it like its chip, tags combine, an active tag is
-  orange, and the hint line says "Tags: ...".
+  (your groups, then **My tags**): a click on a tag toggles it like its chip, tags combine, an active tag
+  is marked like a selected row, and the hint line says "Tags: ...".
 - **PLAYLIST** lists the playlists alone, with the chosen one's tracks beside them. **New playlist** makes
   one and goes straight into the rename edit; you drag tracks from the table onto it. A **double-click on a
   playlist's name** renames it (see below).
@@ -144,7 +146,7 @@ too.
   of the list can be loaded, it switches itself off.
 - **A deck with unsaved edits is waited for** ("Auto-DJ waits for deck A: unsaved edits"): save or discard them.
 - **Your mutes, solos and faders are never moved.** The Auto-DJ lets a stem through or holds it back at a gate of
-  its own. A held stem is **dimmed** on the deck's desk (its fader, mute and solo), and the deck that waits for its
+  its own. A held stem is **dimmed** beside its lane (its gain, mute and solo) and faint in the polar view, and the deck that waits for its
   turn is silent, in the phones too, until its stems take over.
 - **Switched off in the middle of a mix**, the playing deck keeps what you hear: the stems that were held back
   become ordinary **mutes** you can see and undo. No gate stays closed.
@@ -268,14 +270,27 @@ track at once.
 ### What a deck shows
 
 Each deck has a header (letter, title, tempo, time and bar), its four stem lanes with the events laid over
-the waveforms, and the whole track in one slim strip underneath with a tick for each cue. A click in the
-strip seeks. The transport keys act on the **selected** deck; a click in a deck's header or strip selects
-it.
+the waveforms, and the overview underneath. A deck's keys act on that deck; the keyboard acts on the **selected**
+one. A click in a deck's header or strip selects it.
+
+(a3tunes-overview)=
+
+**Where am I in the track?** The **overview** shows the whole track across the full width, in a dark, sunken field. The
+part already played is dimmed.
+
+- **The playhead** is a light line with a dark edge, so you find it on a loud passage too.
+- **The light frame** marks the part of the track that the lanes above show. Zoom the lanes (Ctrl and the mouse wheel)
+  and it gets narrower or wider. Scroll them with the wheel and it moves away from the playhead: you look ahead while
+  the deck plays on.
+- **Hot cues and loops** have the colours of their pads.
+- **A click** jumps there.
+
+The [GRID page](a3tunes-edit.md) shows its track in the same field, with the zoomed part in an orange frame.
 
 (a3tunes-deck-time)=
 
 **How long is it still playing?** The large time in the header, with a minus sign, is the **time remaining**. It is
-real time at the tempo you play, so it changes when you turn the tempo knob. The small time beside it is the
+real time at the tempo you play, so it changes when you turn the tempo knob. The small time under it is the
 elapsed time. A tap on the time **swaps the two**, on both decks, and the choice is remembered. Hold the pointer over
 it for the track's whole length.
 
@@ -284,14 +299,14 @@ it for the track's whole length.
 | Time left | What you see |
 | :--- | :--- |
 | **30 seconds** | the remaining time turns **orange** |
-| **10 seconds** | it **blinks on the beat**, and the overview strip gets an orange edge that blinks with it |
+| **10 seconds** | it **blinks on the beat**, and the overview gets an orange edge that blinks with it |
 
 - On a **paused** deck the time stays orange and nothing blinks.
 - While a **loop** runs there is no warning, because the end comes no nearer. End the loop, and it is back.
 
 The large time and both warning times are set in **Settings**, **PLAY**, **Decks**; 0 switches a stage off.
 
-Under the strip, in two tiles:
+Of the four tiles under the overview, these two hold the transport:
 
 - **PLAY** (green), **CUE** (orange), **SYNC**, **MASTER** and **LOAD**. SYNC makes this deck
   follow the other one's tempo and phase, and needs a grid on both decks. MASTER says which deck leads.
@@ -308,7 +323,7 @@ Under the strip, in two tiles:
     deck plays, otherwise on this track's own tempo.
   - **On the keyboard**, **Space** is PLAY and **X** (hold it) is CUE, both for the selected deck.
 - **PITCH**: the tempo knob between the bend keys **−** and **+**, the range key (±8, ±16, ±50 %), **KEY** (key
-  lock), **LOOP**, **IN** and **OUT**. The knob is 0 % straight up, clockwise is faster; a double click puts it back to
+  lock), **LOOP** with its number of beats, **IN** and **OUT** ({ref}`loops <a3tunes-loops>`). The knob is 0 % straight up, clockwise is faster; a double click puts it back to
   0 %. A new track starts at 0 %. The BPM and the percentage stand in the header, beside the title. While SYNC
   follows, the knob and the bend keys are greyed.
 
@@ -354,36 +369,111 @@ you scratch.
 - A set pad shows its time. Pressing it jumps there and plays at once, also when the deck is stopped.
   Letting go does nothing. A pad that holds a loop starts the loop instead.
 - To remove a cue: tap **SHIFT**, then the pad. There is no DELETE key on LIVE.
-- **IN** marks a loop's start at the playhead. **OUT** ends the loop there, and it runs. **LOOP** ends a
-  running loop, and starts it again from its start when pressed again. A loop made this way is not saved.
-  A loop on a pad is made on the CUE page ([edit a track's pages](a3tunes-edit.md)).
 - On the keyboard, **Alt+1** to **Alt+8** are the pads A to H of the selected deck, and **Alt+Delete** arms
   the delete for the next pad, like SHIFT. Cues show as markers above the lanes: a line with a flag in the cue's colour and the pad letter.
 
-Cues and loops live in the track only after a save (**Ctrl+S**). Until then they are kept in this
+Cues and pad loops live in the track only after a save (**Ctrl+S**). Until then they are kept in this
 session.
 
-## The sphere
+(a3tunes-loops)=
 
-On LIVE the sphere shows all eight stems, four per deck, each where its deck's events put
-it. A ring marks which deck a blob belongs to. The blobs follow what the deck really plays:
-**ORBIT** circles, **CROSS** jumps, **RISE** climbs, and a position event moves its blob as the playhead
-passes it. This is the same movement the encoders get and StemDeck's stem viewer shows. The sphere on
-LIVE only shows; recording a path is done on 3D.
+#### Loops: IN, OUT and LOOP
+
+- **IN** marks a loop's start at the playhead. **OUT** ends the loop there, and it runs.
+- **LOOP** ends a running loop, and starts the last one again from its start when pressed again. It is lit while a
+  loop runs.
+- **To keep a loop**, press an empty pad while it runs, or make one on the CUE page
+  ([edit a track's pages](a3tunes-edit.md)). A loop that is on no pad is not saved.
+
+Loops need a track with stems.
+
+(a3tunes-beat-loop)=
+
+#### Beat loops: 4 beats in one press
+
+You want to hold the break for a bar, and there is no time to hit IN and OUT. The number beside **LOOP** is the length of a
+**beat loop**. A tap on it steps through 1, 2, 4, 8 and 16 beats. It starts at 4, counts for both decks and is
+remembered. It is lit while the running loop is that long.
+
+Tap **SHIFT**, and the three loop keys change their words and their job for the next press:
+
+| Key | With SHIFT | What it does |
+| :--- | :--- | :--- |
+| **LOOP** | **BEATS** | a loop of that many beats from the playhead, on the nearest beat with **QUANTIZE** on. The track does not jump. |
+| | | **While a loop runs**, it gets that length. If it already has it, the loop ends. |
+| **IN** | **÷2** | the running loop half as long, down to 1/4 beat |
+| **OUT** | **×2** | the running loop twice as long |
+
+- **The loop's start stays** where it is, and the beat runs through. If the playhead is behind the new, shorter end, it
+  goes on inside the loop on the same beat.
+- **A loop saved on a pad stays as it was.** Press the pad again and it has its old length.
+- **Past the track's end** no loop is made or lengthened; the status line says so. BEATS needs a beat grid and is grey
+  without one.
+- **SYNC holds** through loops of a half and a quarter beat too. When such a loop ends, the deck that follows falls
+  back into the beat.
+- **On the keyboard**, for the selected deck, on every page: **L** is the beat loop, **Alt** and **-** is ÷2, **Alt** and
+  **+** is ×2 (**Alt** and **=** too, and the number pad's keys). No SHIFT is needed, and holding a key acts once.
+
+(a3tunes-beat-jump)=
+
+#### BEAT JUMP: skip ahead or back in time
+
+The break is too long, or you want the last 16 beats once more. The **BEAT JUMP** tile under the hot cue pads has three
+keys: **◂**, the size, **▸**. An arrow moves the playhead back or forward by that many beats, as soon as you touch it, and
+the beat runs through.
+
+- **The size**: a tap on the number steps through 1, 2, 4, 8, 16 and 32 beats. It starts at 16, counts for both decks
+  and is remembered. It is also in **Settings**, **PLAY**, **Decks**.
+- **Always whole beats of the track's grid**, from where the playhead is. **QUANTIZE** makes no difference.
+- **A paused deck stays paused.** It only moves.
+- **A running loop goes along**, and the playhead keeps its place in it. A loop saved on a pad stays on the pad as it was.
+- **With SYNC** the beats stay together, whichever deck you jump.
+- **3D events you jump over do not start.** A shot that is running plays to its end.
+- **Out of the track is refused**: if the playhead or the running loop would go before the start or past the end, nothing
+  moves and the status line says why.
+- **Without a track or a beat grid** the three keys are grey.
+- **On the keyboard**, **Alt+Left** and **Alt+Right** jump the selected deck, on every page, not while you type. Holding
+  the key jumps once.
+
+(a3tunes-polar-view)=
+
+## The polar view: where each stem is
+
+Each deck on LIVE has a polar view of its own: a **dome seen from above**, with you in the middle. **F** is the front, **L**
+and **R** are left and right, **B** is behind you, and there is a tick every 30 degrees. The frame round the deck and the
+letter in the corner say which deck it is.
+
+| What you see | What it means |
+| :--- | :--- |
+| a dot at the edge | the stem is level with your ears; nearer the middle it is higher |
+| a **larger** dot | the stem is higher. A dotted line runs down to its place on the horizon. |
+| a **hollow** dot | the stem is below the horizon; nearer the middle it is lower |
+| an arc with two small ends | how wide the stem is |
+| a **tail** | where the stem was in the last 1.4 seconds. A stem that stands still has none, and a hot cue, a loop or a beat jump cuts it. |
+| **one dot split in colours** | several stems at the same place, a slice for each |
+| a **faint** dot | the stem is silent: muted, left out by another stem's solo, or held back by the Auto-DJ |
+| a **light ring** | the selected stem, the one the shot keys act on |
+
+The dots follow what the deck really plays: **ORBIT** circles, **CROSS** jumps, **RISE** climbs, and a position event
+moves its stem as the playhead passes it. This is the same movement the encoders get and StemDeck's stem viewer shows.
+
+The polar view on LIVE only shows; you record a path on the 3D page ([edit events](a3tunes-events.md)). Its views, from
+above, from the side and tilted, are flat diagrams without tails.
 
 ### The shot keys
 
-Over each deck's mixer tiles, each deck has keys for 3D shots on its stems: **ORBIT**, **CROSS**, **RISE**, **SCAT**,
-with a length and a direction. On the keyboard: **O C R S** fire the shots, **- +** change the length,
+The outermost tile under each deck's overview has the keys for 3D shots on its stems: **ORBIT**, **CROSS**, **RISE**,
+**SCAT**, with a length and a direction. On the keyboard: **O C R S** fire the shots, **- +** change the length,
 **Left Right** set the direction, **Up Down** the speed, and **1** to **4** choose the stem. SHIFT plays a
 shot now instead of at the next bar. On LIVE a shot is heard. Placing shots in the file is done on 3D
 ([edit events](a3tunes-events.md)).
 
 ## The desk
 
-Per deck: **GAIN**, **HI / MID / LOW**, **FILTER**, four stem faders with a mute key each, and a volume fader
-with its meter. Beside the fader sits the channel's **headphone key** ({ref}`listen before you mix
-<a3tunes-headphone-cue>`). A double click on any knob or fader puts it back: the EQ to the middle, the rest to the top.
+Per deck, under its polar view: **GAIN**, **HI / MID / LOW**, **FILTER**, and a volume fader with its meter. Under
+FILTER sits the channel's **headphone key** ({ref}`listen before you mix <a3tunes-headphone-cue>`). Each stem has its
+own controls beside its lane: a gain knob (**G**), a width knob (**W**), mute (**M**) and solo (**S**). A double click on
+a knob or fader puts it back: the EQ and FILTER to the middle, W to its default width, the rest to the top.
 Everything starts at the top (0 dB) with the EQ flat and the filter off, so a track plays at the level it has.
 
 **FILTER** is one knob for the channel, with the middle as off:
@@ -396,8 +486,7 @@ Everything starts at the top (0 dB) with the EQ flat and the filter off, so a tr
 
 This differs from the A³ desk and Core, where **FX** switches the filter on and **HP / LP** chooses the side.
 
-The knobs are drawn as StemDeck's are (a ring, a raised body, a pointer), so a pot looks the same on the
-laptop and on the rig. The four stem faders and their mute keys move the way the rig's do: a stem's fader
+The four stem gains and their mute keys move the way the rig's do: a stem's gain
 glides the same way as the volumes on A³ Core and StemDeck, and a mute reaches exact silence within 10 ms.
 
 ### Main, Booth and Phones
@@ -412,8 +501,8 @@ At the right end of the key row sit four pots, on every page. The first three ha
 | **MIX** | what the headphones carry: **CUE** (left), **MASTER** (right), or a blend of the two |
 
 MAIN, BOOTH and PHONES use the same law and the same glide as A³ Core's volumes: the top is 0 dB, the bottom is silence,
-and a double click goes back to the top. The meter beside each reads that output itself (bar: average level, line: peak, red at
-0 dBFS). **MAIN** and **BOOTH** are greyed while they have no speaker layout to play. The phones always play, also
+and a double click goes back to the top. The meter beside each reads that output itself (bar: average level, line: peak, red from
+-6 dBFS). **MAIN** and **BOOTH** are greyed while they have no speaker layout to play. The phones always play, also
 beside the speakers. **MIX** starts at MASTER, a double click puts it back there, and its position is remembered.
 
 (a3tunes-headphone-cue)=
@@ -421,7 +510,7 @@ beside the speakers. **MIX** starts at MASTER, a double click puts it back there
 ### Listen before you mix: the headphone keys
 
 You want to hear the next track in your headphones while the floor hears the one that plays. Each channel has a key
-with a **headphone** on it, beside its fader under **FILTER**. Lit (light grey), the channel is on the CUE side of the
+with a **headphone** on it, under **FILTER**. Lit (light grey), the channel is on the CUE side of the
 phones. It is not the deck's orange **CUE** key, which sets and plays the cue point.
 
 1. Leave the next deck's **fader down** and start the deck.
@@ -452,7 +541,7 @@ Closing the window only hides it.
 | Heading | Pages | What they hold |
 | :--- | :--- | :--- |
 | **LIBRARY** | **Folders**, **Discogs** | the library folders (**Add folder**, **Remove**, **Rescan**); the Discogs token ({ref}`below <a3tunes-discogs>`) |
-| **PLAY** | **Decks** | **Load Lock** ({ref}`on or off <a3tunes-load-lock>`); the **large time**, REMAIN or ELAPSED, and when it turns orange and blinks, in seconds before the end ({ref}`the end warning <a3tunes-deck-time>`); the size of the **pitch bend**, 2, 4 or 8 % ({ref}`the bend keys <a3tunes-pitch-bend>`) |
+| **PLAY** | **Decks** | **Load Lock** ({ref}`on or off <a3tunes-load-lock>`); the **large time**, REMAIN or ELAPSED, and when it turns orange and blinks, in seconds before the end ({ref}`the end warning <a3tunes-deck-time>`); the size of the **pitch bend**, 2, 4 or 8 % ({ref}`the bend keys <a3tunes-pitch-bend>`); **Beat jump**, 1 to 32 beats ({ref}`BEAT JUMP <a3tunes-beat-jump>`) |
 | **OUTPUT** | **Processing**, **Ambisonic**, **Speaker layouts**, **MAIN**, **BOOTH**, **PHONES** | block size, the 3D preview at start and the tooltips (**Hints**, {ref}`below <a3tunes-tooltips>`); the order and decoder weight of each output, and the Static Pan; the layouts; each zone's speaker layout, subwoofer and crossover; the headphone curve |
 | **SEPARATION** | **Server**, **Server token**, **Models and cost**, **Old path (Modal)** | the stem separation server: its address, token, model set and cost estimate. See [Stem separation](stem-separation.md). |
 
