@@ -268,15 +268,14 @@ Closing the window only hides it.
 | Heading | Pages | What they hold |
 | :--- | :--- | :--- |
 | **LIBRARY** | **Folders**, **Discogs** | the library folders (**Add folder**, **Remove**, **Rescan**); the Discogs token ({ref}`below <a3tunes-discogs>`) |
-| **OUTPUT** | **Processing**, **Speaker layouts**, **MAIN**, **BOOTH**, **PHONES** | block size, decoder weight and the 3D preview at start; the layouts; each zone's speaker layout, subwoofer and crossover; the headphone curve |
+| **OUTPUT** | **Processing**, **Ambisonic**, **Speaker layouts**, **MAIN**, **BOOTH**, **PHONES** | block size and the 3D preview at start; the order and decoder weight of each output, and the Static Pan; the layouts; each zone's speaker layout, subwoofer and crossover; the headphone curve |
 | **SEPARATION** | **Server**, **Server token**, **Models and cost**, **Old path (Modal)** | the stem separation server: its address, token, model set and cost estimate. See [Stem separation](stem-separation.md). |
 
 ### OUTPUT: speakers, booth and phones
 
 MAIN and BOOTH each decode the 3D field for a **speaker layout**. In each chapter you choose the layout
 (**Default** is the one shipped with A³ Core), switch the **Subwoofer** on or off, and set the **Crossover**
-(20 to 300 Hz) where the layout has a sub. The **decoder weight** (basic, max-rE, in-phase) is one choice for
-both. **PHONES** plays the binaural pair, with a headphone curve or none.
+(20 to 300 Hz) where the layout has a sub. **PHONES** plays the binaural pair, with a headphone curve or none.
 
 The Booth takes the mix **before MAIN**, as on A³ Core, so MAIN does not change it. BOOTH uses the booth zone
 of its layout, or MAIN's layout when it has none.
@@ -288,6 +287,25 @@ be read keeps what it played, or stays silent, and the Settings window says why.
 **New...**, **Edit...** and **Delete...** under *Speaker layouts* make and change layouts of Tunes' own.
 A³ Core's layouts are only ever a starting point: they are not changed or deleted. Without any layout on
 the machine, MAIN and BOOTH are silent and the phones play.
+
+### Ambisonic: how sharp the image is
+
+**Settings**, **OUTPUT**, **Ambisonic** sets an **order** (1st, 2nd or 3rd) for each of MAIN, BOOTH and PHONES. The
+order is how finely the 3D field is described. At the 3rd order, the default and what the layouts are made for, a
+sound comes from a narrow spot. A lower order keeps it in the same direction but spreads it wider, over more
+speakers, and the computer has less to do. MAIN and BOOTH also have a **decoder weight** each (basic, max-rE,
+in-phase), which trades a sharp image in the middle of the room for an even one across it; the page says what the
+chosen one does. The decks are rendered once, at the highest order of the outputs that are on, shown under **Bus**;
+an output at a lower order uses only its part of that. A³ Core and StemDeck stay at the 3rd order.
+
+**Static Pan**, on the same page, is what the speakers play while no 3D event moves a stem. It is one choice for MAIN
+and BOOTH; the phones always play plain stereo then.
+
+- **SIDES** (the default): left on the speakers to the left, right on those to the right, front and back alike.
+- **MONO**: left and right together, the same on every speaker.
+- **FRONT**: a stereo pair at the front, 60 degrees wide.
+
+A mono sound is equally loud over the full-range speakers in all three.
 
 ### Block size
 
