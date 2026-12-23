@@ -15,6 +15,12 @@ stems follow. It finds the musical key by itself, lets you mark events with a th
 shot by dragging its block on the 3D lanes. The 3D event rules got two more rounds of listening: vocals are
 placed, drops enter on the music, pads are panned in one piece.
 
+Tunes now keeps **nothing but music in your library folders**: the 3D events, hot cues and levels it makes go into
+the `.a3mkv` itself. It plays the library on its own with an **Auto-DJ**, makes a set from four finished stems
+(**NEW a3mkv**), and its Ambisonic settings page sets the sharpness and the speakers' static image per output.
+**Read this before you update:** Tunes' speakers sound different by default (Static Pan), and the stem knobs on
+the rig glide and mute differently ({ref}`details <release-v03-7-feel>`).
+
 ### A3 Tunes (`a3-tunes`)
 
 - **One upload.** A track goes to the separation service once, as the stereo original. The service returns the
@@ -39,6 +45,39 @@ placed, drops enter on the music, pads are panned in one piece.
 - **The page on the rules is corrected and extended** ({ref}`what the rules place <a3tunes-events-rules>`): a
   roll is a SCAT in eighths with a 30 degree lift, a drop enters on the music stem, and only the bass sinks in a
   breakdown.
+- **Events, hot cues and levels go into the `.a3mkv`.** ANALYZE and `a3tunes events` write the 3D events, the hot
+  cues and the stems' levels into the file, so a copied set carries them. Tunes makes **no sidecar, no `.json`
+  file and no lock file in the library**: locks, the levels of loose stem sets and what a fold took in live in the
+  cache folder `~/.cache/a3` (or `$XDG_CACHE_HOME/a3`, or `$A3_CACHE_DIR`). Where the rig keeps a sidecar beside a
+  set, Tunes still writes into that sidecar. A set open on a deck without one is skipped ("open on a deck, left
+  for later"): run it again once the deck has let go. Loose stem sets get events only where the rig already keeps
+  an events file beside them. Files an older version left in a library (`*.a3mkv.lock`, `*.a3analysis.json`,
+  `*.folded-*`) are no longer used and can be deleted by hand. See {ref}`the cache <a3tunes-cli-cache>`.
+- **`a3tunes fold <file-or-dir>... [--dry-run]`** folds the rig's sidecar of every set into its file, as the
+  **Fold sidecar into file** button does; a levels file an earlier version left beside a set (`<set>.a3analysis.json`)
+  goes in too. What it took in is set aside in the cache folder's `folded/`: nothing is deleted. See
+  {ref}`the sidecar and the fold <a3tunes-cli-sidecar>`.
+- **NEW a3mkv** on the STEM page makes a set from four finished stems: you name the stems, add an original if you
+  have one, and fill in any of the tags. See {ref}`NEW a3mkv <a3tunes-edit>`.
+- **Previous and next track on EDIT.** The deck select bar has **<** and **>** for each deck: they load the
+  previous or the next track of the whole library, in path order, without wrapping. See
+  {ref}`previous and next <a3tunes-edit-prev-next>`.
+- **Tooltips can be switched off** in Settings, OUTPUT, Processing, **Hints**.
+- **The Ambisonic page.** Settings, OUTPUT, **Ambisonic** sets the order (1st to 3rd) of MAIN, BOOTH and PHONES, the
+  **decoder weight** of MAIN and BOOTH (it moved here from Processing; the one you had chosen is kept for both), and
+  **Static Pan**: what the speakers play where no 3D event moves a stem. **Your speakers sound different after the
+  update:** Static Pan starts as **SIDES** (left on the speakers to the left, right on those to the right), also on
+  an existing install. Before, that sound was the front pair, 60 degrees wide: choose **FRONT** to get it back. The
+  phones are not affected. See {ref}`Ambisonic <a3tunes-settings>`.
+- **MAIN, BOOTH, PHONES and the stem faders use the Core's volume law and glide** (PurestGain), so a fader sweep on
+  the laptop feels as it does on the rig. The knobs are drawn as StemDeck's knob.
+- **The library's selection stays on its file** when the list changes under it (a search, a sort, a rescan).
+- **The Auto-DJ.** **AUTO-DJ** in the library's strip plays the list as it is shown: it follows your search, sort
+  and playlist live, goes on from the track that plays, plays a row you pick next, and starts again at the top.
+  **REPEAT ALL**, **REPEAT ONE** and **SHUFFLE** are the play modes. The hint line names the next track and its row
+  carries a **NEXT** badge. PAUSE holds it; a track a deck refuses is skipped; a deck with unsaved edits is
+  waited for. It never moves your mutes, solos or faders: the stems it holds back are dimmed, and switched off in
+  the middle of a mix they stay as mutes. See {ref}`AUTO-DJ <a3tunes-auto-dj>`.
 
 ### a3-analysis (`a3-analysis`)
 
@@ -68,17 +107,30 @@ placed, drops enter on the music, pads are panned in one piece.
 
 ### a3-mkv-format (`a3-mkv-format`)
 
+- **The stems' levels live inside an `.a3mkv`** as its `levels.json` attachment, keyed by the file's own audio.
+  `a3t add <file> --levels levels.json` stores them; `a3t info` shows a `levels:` line.
+- **Locks, loose sets' levels and folded files live outside the library**, in the cache folder `~/.cache/a3` (see
+  A³ Tunes above), so a library holds the music and nothing else.
 - **A thumbs-up on an event** is stored with it (written only when set).
 - **A set with the original alone gets its four stems later**, in one atomic write under the set's lock.
+
+(release-v03-7-feel)=
 
 ### a3-stemdeck (`a3-stemdeck`)
 
 - **Pins bumped** to the new `a3-analysis`, so a deck plays chained shots without leaving the 3D at their seam.
+- **The stem knobs glide and mute differently.** A stem's knob and a mute now go through the same volume stage as
+  the Core's volumes (PurestGain): the knob **glides longer** than the old 20 ms ramp, and a mute reaches exact
+  silence within **10 ms** (it was 20) and comes back at the knob's level. The knobs' scale is unchanged, and a knob
+  at the top is still bit-exact. This changes how the rig's stem knobs feel under your hand.
+- **The Auto-DJ runs through the deck engine's shared runner** (`a3-deck`), the same one A³ Tunes uses. Its
+  behaviour on the rig is unchanged.
 
 ### a3-doc (`a3-doc`)
 
 - **A³ Tunes pages updated**: thumbs-up, drag handles, the event rules after rounds 2 and 3, the one upload,
-  the musical key and the service's curves.
+  the musical key and the service's curves; the events, cues and levels that now go into the file, the cache
+  folder and `a3tunes fold`; the Auto-DJ, the previous and next keys, the tooltips switch and the Ambisonic page.
 
 ## v03.6 (2026-12-20)
 
