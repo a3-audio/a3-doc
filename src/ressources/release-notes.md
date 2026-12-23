@@ -78,6 +78,18 @@ the rig glide and mute differently ({ref}`details <release-v03-7-feel>`).
   carries a **NEXT** badge. PAUSE holds it; a track a deck refuses is skipped; a deck with unsaved edits is
   waited for. It never moves your mutes, solos or faders: the stems it holds back are dimmed, and switched off in
   the middle of a mix they stay as mutes. See {ref}`AUTO-DJ <a3tunes-auto-dj>`.
+- **CUE and PLAY work as on a CDJ.** **PLAY** (green) starts and pauses; **CUE** (orange) sets the cue point while
+  paused, and held on the cue point it previews: the deck plays while you hold it and returns on release (PLAY
+  while holding plays on). On a playing deck CUE goes back to the cue point and waits. The lamps follow: PLAY is
+  steady while it plays and blinks while paused, CUE is steady on the cue point, blinks when paused elsewhere and
+  is dark while playing; blinking is one beat on, one beat off, on the other deck's beat while it plays. On the
+  keyboard **Space** is PLAY and **X** (held) is CUE. **Fixed:** with **QUANTIZE** off, CUE no longer snaps to the
+  beat. See {ref}`transport keys <a3tunes>`.
+- **One FILTER knob per channel replaces FX and HP / LP** on Tunes' desk: left is a low-pass (20 kHz down to
+  80 Hz), right a high-pass (20 Hz up to 5 kHz), the middle is off and leaves the sound untouched. A double click
+  returns it to the middle. The A³ desk and Core keep their FX and HP / LP keys.
+- **Text keys look raised.** Every text key now has a raised face, and **QUANTIZE**, **SHIFT** and a stem's **S**
+  light up neutral instead of orange or green. This is a first step of a redesign of the look, no more.
 
 ### a3-analysis (`a3-analysis`)
 
@@ -125,6 +137,8 @@ the rig glide and mute differently ({ref}`details <release-v03-7-feel>`).
   at the top is still bit-exact. This changes how the rig's stem knobs feel under your hand.
 - **The Auto-DJ runs through the deck engine's shared runner** (`a3-deck`), the same one A³ Tunes uses. Its
   behaviour on the rig is unchanged.
+- **CUE and PLAY** (`CuePlay`, the CUE and PLAY lamps and the beat they blink on) now live in `a3-deck`, where A³ Tunes
+  uses them. StemDeck's behaviour is unchanged for now.
 
 ### a3-doc (`a3-doc`)
 

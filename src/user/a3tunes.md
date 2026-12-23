@@ -229,9 +229,20 @@ it.
 
 Under the strip, in two tiles:
 
-- **PLAY** (reads PAUSE while it plays), **CUE**, **SYNC**, **MASTER** and **LOAD**. SYNC makes this deck
+- **PLAY** (green), **CUE** (orange), **SYNC**, **MASTER** and **LOAD**. SYNC makes this deck
   follow the other one's tempo and phase, and needs a grid on both decks. MASTER says which deck leads.
-  Pressing MASTER on the master turns it off.
+  Pressing MASTER on the master turns it off. PLAY and CUE work as on a CDJ:
+  - **PLAY** starts and pauses the deck. It is steady while the deck plays and blinks while it is paused.
+  - **CUE**, with the deck paused, sets the cue point at the playhead: on the nearest beat with **QUANTIZE** on,
+    exactly there with it off. The playhead goes to the cue point.
+  - **CUE**, with the deck paused on the cue point, **held**, plays the deck for as long as you hold it (to
+    listen); on release it goes back to the cue point and waits. Press **PLAY** while holding CUE and the deck
+    plays on; the release then leaves it playing.
+  - **CUE** while the deck plays goes back to the cue point and waits there.
+  - **The CUE lamp** is steady on the cue point, blinks when the deck is paused anywhere else, and is dark while
+    the deck plays; while you hold CUE it is steady. A blinking PLAY or CUE is one beat on, one beat off: on the other deck's beat while that
+    deck plays, otherwise on this track's own tempo.
+  - **On the keyboard**, **Space** is PLAY and **X** (hold it) is CUE, both for the selected deck.
 - **PITCH**: the tempo readout, a pot, **LOOP**, **IN**, **OUT**, the range key (±8, ±16, ±50 %) and
   **KEY** (key lock). The pot is 0 % straight up, clockwise is faster; a double click puts it back to 0 %.
   A new track starts at 0 %. While SYNC follows, the pot is greyed.
@@ -282,11 +293,19 @@ shot now instead of at the next bar. On LIVE a shot is heard. Placing shots in t
 
 ## The desk
 
-Per deck: **GAIN**, **HI / MID / LOW**, **FILTER** (with **FX** on and off and **HP / LP**), four stem
-faders with a mute key each, and a volume fader with its meter. The processing is the same as on the A³
-desk, from the shared A³ library. A double click on any control puts it back: the EQ to the middle, the
-rest to the top. Everything starts at the top (0 dB) with the EQ flat and the filter off, so a track
-plays at the level it has.
+Per deck: **GAIN**, **HI / MID / LOW**, **FILTER**, four stem faders with a mute key each, and a volume fader
+with its meter. A double click on any control puts it back: the EQ to the middle, the rest to the top.
+Everything starts at the top (0 dB) with the EQ flat and the filter off, so a track plays at the level it has.
+
+**FILTER** is one knob for the channel, with the middle as off:
+
+- **Turn it left** for a low-pass: the cutoff falls from 20 kHz down to 80 Hz.
+- **Turn it right** for a high-pass: the cutoff rises from 20 Hz up to 5 kHz.
+- **In the middle** (within 2 % of the travel to either side) the filter is off, and the sound passes
+  untouched, bit for bit. A double click returns the knob to the middle.
+- It cuts 12 dB per octave and has no resonance. Going from one side to the other passes through the dry sound.
+
+This differs from the A³ desk and Core, where **FX** switches the filter on and **HP / LP** chooses the side.
 
 The knobs are drawn as StemDeck's are (a ring, a raised body, a pointer), so a pot looks the same on the
 laptop and on the rig. The four stem faders and their mute keys move the way the rig's do: a stem's fader
