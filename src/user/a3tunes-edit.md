@@ -12,17 +12,6 @@ half time, a hot cue sits a beat late. The edit keys have a page for each of the
 All of them work on the **selected** deck's track. Load the track on a deck on LIVE first, then tap the
 page's key.
 
-(a3tunes-edit-prev-next)=
-
-## Previous and next track
-
-The deck select bar (**A** and **B**) sits under the header on every edit page. At the right end of each deck's
-bar are two keys, **<** and **>**: they load the **previous** or the **next** track of the **whole library**
-onto that deck, in the order of the files' paths, as a double click on the track's row does. The order does not
-follow the library list's search, filter or sort. There is no wrap-around: **<** is greyed on the first track
-and **>** on the last. A deck that is empty, or holds a track from outside the library, takes the first track
-with **>** and the last with **<**. Hold the pointer over a key for its tooltip.
-
 ## What is safe
 
 - **A page changes a copy in memory.** The file is written only by **SAVE** on the page or **Ctrl+S**.

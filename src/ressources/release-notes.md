@@ -59,9 +59,9 @@ the rig glide and mute differently ({ref}`details <release-v03-7-feel>`).
   {ref}`the sidecar and the fold <a3tunes-cli-sidecar>`.
 - **NEW a3mkv** on the STEM page makes a set from four finished stems: you name the stems, add an original if you
   have one, and fill in any of the tags. See {ref}`NEW a3mkv <a3tunes-edit>`.
-- **Previous and next track on EDIT.** The deck select bar has **<** and **>** for each deck: they load the
+- **Previous and next track on the 3D page.** The deck select bar has **<** and **>** for each deck: they load the
   previous or the next track of the whole library, in path order, without wrapping. See
-  {ref}`previous and next <a3tunes-edit-prev-next>`.
+  {ref}`previous and next <a3tunes-events-prev-next>`.
 - **Tooltips can be switched off** in Settings, OUTPUT, Processing, **Hints**.
 - **The Ambisonic page.** Settings, OUTPUT, **Ambisonic** sets the order (1st to 3rd) of MAIN, BOOTH and PHONES, the
   **decoder weight** of MAIN and BOOTH (it moved here from Processing; the one you had chosen is kept for both), and
