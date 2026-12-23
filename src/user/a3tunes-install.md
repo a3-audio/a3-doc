@@ -101,5 +101,6 @@ server, and what has and has not been tested, is on [Stem separation](stem-separ
 sudo apt remove a3tunes
 ```
 
-Your library, the `.a3mkv` files, their `*.a3events.json` sidecars and your settings in
-`~/.config/a3-tunes` stay as they are. Delete them by hand if you want them gone.
+Your library, the `.a3mkv` files, any `*.a3events.json` sidecars the rig made, your settings in
+`~/.config/a3-tunes` and the cache folder `~/.cache/a3` (locks, loose sets' levels, sidecars a fold set aside;
+see {ref}`the cache <a3tunes-cli-cache>`) stay as they are. Delete them by hand if you want them gone.

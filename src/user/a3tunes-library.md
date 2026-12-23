@@ -240,10 +240,13 @@ them by rules, so a track arrives with events you can then correct by hand in th
 [editor](a3tunes-events.md). Sets are handled one at a time, and each line says what happened to one set.
 The last line counts them.
 
-**What changes in the file.** For an `.a3mkv` the events go into its **sidecar** beside it
-(`<name>.a3events.json`), **never into the file itself**, the same place the rig keeps its edits
-([where events live](events-where-they-live.md)). Open the track in Tunes and fold the sidecar if you want
-them in the file.
+**What changes in the file.** For an `.a3mkv` the events go **into the file itself**, in one rewrite with the
+stems' levels the rules measured, so a copied set carries them and nothing is made beside it. Only where the rig
+keeps a **sidecar** (`<name>.a3events.json`) beside the set do the events go into that sidecar, the place the
+rig keeps its edits ([where events live](events-where-they-live.md)); `a3tunes fold` carries it into the file
+later. A set that is open on a deck, without a sidecar, is skipped with "open on a deck, left for later": run
+the command again after the deck lets go. Loose stem files get events only where the rig already keeps an events
+file beside them.
 
 **What it never touches.**
 
@@ -328,7 +331,7 @@ corrected by hand. Events are stored in beats, so after a rephase they sit a bar
 
 - Dry run first, on the whole folder.
 - `enrich` writes only with `--apply`, and only into empty fields.
-- `events` writes only the sidecar, keeps your hand events, and skips sets that already have events.
+- `events` writes into the file (or the rig's sidecar, where there is one), keeps your hand events, and skips sets that already have events.
 - Every written file is checked right after writing. If the check fails, the line says `failed`.
 - Run it again at any time: what is done is skipped.
 - Make a copy of the folder before the first big run, as with any batch edit of files you care about.

@@ -104,6 +104,58 @@ Plays, Hot cues, 3D events, Stems, Stems made by, Loudness, Bitrate, Sample rate
 Folder, Size and Modified (31). The last visible column cannot be hidden. A click on a column sorts by it;
 numbers sort as numbers. The choice is remembered.
 
+(a3tunes-auto-dj)=
+
+### AUTO-DJ: the library plays itself
+
+Two keys sit in the library's strip, left of **REFRESH**: **AUTO-DJ** and, beside it, the play mode. **AUTO-DJ**
+mixes from track to track on the two decks, stem by stem, beat-matched, as a DJ would. It is **off** every
+time Tunes starts.
+
+```{figure} pics_user/a3tunes-auto-dj.png
+:name: a3tunes-auto-dj-picture
+:alt: The library's strip with AUTO-DJ lit and its mode key reading REPEAT ALL, the hint line "Next: ..." and the next track's row marked NEXT
+
+AUTO-DJ is on: the hint line names the next track and its row carries the **NEXT** badge, right of the deck
+badges.
+```
+
+**What it plays.** The list **as it is shown now**: after your search, filter, sort or playlist, top to bottom.
+Change the list while it runs and the Auto-DJ follows (a track that waits on the other deck is swapped for the new
+next one once your choice has stood for a second). Only sets with an **original and four stems** are played; other
+rows are left out.
+
+**Where it starts.** Press **AUTO-DJ** with nothing playing: the selected row plays first, else the top row. With a
+deck playing, it takes that deck over and continues **from that track** down the list. A row you pick while
+it runs (a click, the arrow keys) **plays next**; the list goes on below it. A track you load yourself onto the
+waiting deck is the next track. At the end of the list it starts again at the top.
+
+**The play mode key** goes round with each press:
+
+| Key reads | What goes on after the track |
+| :--- | :--- |
+| **REPEAT ALL** | the list, and from its end again from the top |
+| **REPEAT ONE** | the same track again |
+| **SHUFFLE** | every track once, in an order of its own, before any comes round again |
+
+**What you see.** The hint line above the list says **Next: Artist - Title**, and that track's row carries a
+**NEXT** badge beside its deck badges (**A**, **B**, **AB**). While a mix runs, the AUTO-DJ key reads
+**MIX 40 %** and counts up. When the Auto-DJ cannot go on, the hint line says why instead, in the status line
+too.
+
+**What it leaves to you.**
+
+- **PAUSE holds it.** While a deck of the mix is paused, nothing is loaded or mixed ("Auto-DJ holds: deck A is
+  paused"); it goes on when the deck plays again.
+- **A track the deck refuses is skipped**, with the reason in the status line ("Auto-DJ skipped ..."). If no track
+  of the list can be loaded, it switches itself off.
+- **A deck with unsaved edits is waited for** ("Auto-DJ waits for deck A: unsaved edits"): save or discard them.
+- **Your mutes, solos and faders are never moved.** The Auto-DJ lets a stem through or holds it back at a gate of
+  its own. A held stem is **dimmed** on the deck's desk (its fader, mute and solo), and the deck that waits for its
+  turn is silent, in the phones too, until its stems take over.
+- **Switched off in the middle of a mix**, the playing deck keeps what you hear: the stems that were held back
+  become ordinary **mutes** you can see and undo. No gate stays closed.
+
 A track that is on a deck carries that deck's badge, **A** or **B** (**AB** on both), and is drawn dimmed.
 Library folders are set in **Settings**, then **LIBRARY** ({ref}`below <a3tunes-settings>`).
 
@@ -145,10 +197,12 @@ For each set it analysed, Tunes then finishes the job:
   are empty: genre, label, album, year and ISRC. Discogs styles that your tag list already has become the set's
   **MY TAGS**. A failed lookup never fails the analysis. Without a Discogs token, the run says so once, not per
   set; see {ref}`the Discogs token <a3tunes-discogs>`. `a3tunes prepare --no-enrich` skips this step.
-- Events and cues are written to the set's **sidecar**, as the rig's edits are, and the file itself is
-  not rewritten for them. A sidecar that is damaged, from a newer version or of another track is left alone
-  and the set gets neither. Before you save edits to such a set, fold the sidecar into the file
-  ({ref}`when the rig has edited the track <a3tunes-events-sidecar>`).
+- **Events, hot cues and the stems' levels are written into the `.a3mkv`**, so a copied set carries them;
+  nothing is made beside it in the library. Where the rig keeps a **sidecar** beside the set, they go into that
+  sidecar instead, as the rig's own edits do. A sidecar that is damaged, from a newer version or of another
+  track is left alone and the set gets neither. A set that is open on a deck, without a sidecar, is left for
+  later: run ANALYZE again once the deck has let go. Before you save edits to a set with a sidecar, fold the
+  sidecar into the file ({ref}`when the rig has edited the track <a3tunes-events-sidecar>`).
 
 ANALYZE needs the **separation server's address and token** in Settings ({ref}`SEPARATION <a3tunes-settings>`),
 and the set must be a five-track file (original and four stems). A set built **without an original** is
@@ -242,6 +296,10 @@ desk, from the shared A³ library. A double click on any control puts it back: t
 rest to the top. Everything starts at the top (0 dB) with the EQ flat and the filter off, so a track
 plays at the level it has.
 
+The knobs are drawn as StemDeck's are (a ring, a raised body, a pointer), so a pot looks the same on the
+laptop and on the rig. The four stem faders and their mute keys move the way the rig's do: a stem's fader
+glides the same way as the volumes on A³ Core and StemDeck, and a mute reaches exact silence within 10 ms.
+
 ### Main, Booth and Phones
 
 At the right end of the key row sit three pots with a meter beside each, on every page:
@@ -252,8 +310,8 @@ At the right end of the key row sit three pots with a meter beside each, on ever
 | **BOOTH** | the booth output, on channels of its own |
 | **PHONES** | the headphone pair, **after** MAIN |
 
-All three use the same law as A³ Core: the top is 0 dB, the bottom is silence, and a double click goes
-back to the top. The meter beside each reads that output itself (bar: average level, line: peak, red at
+All three use the same law and the same glide as A³ Core's volumes: the top is 0 dB, the bottom is silence,
+and a double click goes back to the top. The meter beside each reads that output itself (bar: average level, line: peak, red at
 0 dBFS). **BOOTH** is greyed unless the Booth plays; **PHONES** is greyed while the speakers play.
 
 (a3tunes-settings)=
@@ -268,7 +326,7 @@ Closing the window only hides it.
 | Heading | Pages | What they hold |
 | :--- | :--- | :--- |
 | **LIBRARY** | **Folders**, **Discogs** | the library folders (**Add folder**, **Remove**, **Rescan**); the Discogs token ({ref}`below <a3tunes-discogs>`) |
-| **OUTPUT** | **Processing**, **Ambisonic**, **Speaker layouts**, **MAIN**, **BOOTH**, **PHONES** | block size and the 3D preview at start; the order and decoder weight of each output, and the Static Pan; the layouts; each zone's speaker layout, subwoofer and crossover; the headphone curve |
+| **OUTPUT** | **Processing**, **Ambisonic**, **Speaker layouts**, **MAIN**, **BOOTH**, **PHONES** | block size, the 3D preview at start and the tooltips (**Hints**, {ref}`below <a3tunes-tooltips>`); the order and decoder weight of each output, and the Static Pan; the layouts; each zone's speaker layout, subwoofer and crossover; the headphone curve |
 | **SEPARATION** | **Server**, **Server token**, **Models and cost**, **Old path (Modal)** | the stem separation server: its address, token, model set and cost estimate. See [Stem separation](stem-separation.md). |
 
 ### OUTPUT: speakers, booth and phones
@@ -293,7 +351,7 @@ the machine, MAIN and BOOTH are silent and the phones play.
 **Settings**, **OUTPUT**, **Ambisonic** sets an **order** (1st, 2nd or 3rd) for each of MAIN, BOOTH and PHONES. The
 order is how finely the 3D field is described. At the 3rd order, the default and what the layouts are made for, a
 sound comes from a narrow spot. A lower order keeps it in the same direction but spreads it wider, over more
-speakers, and the computer has less to do. MAIN and BOOTH also have a **decoder weight** each (basic, max-rE,
+speakers, and the computer has less to do. PHONES has an order but no weight: IEM's binaural decoder has filters of its own for each order. MAIN and BOOTH also have a **decoder weight** each (basic, max-rE,
 in-phase), which trades a sharp image in the middle of the room for an even one across it; the page says what the
 chosen one does. The decks are rendered once, at the highest order of the outputs that are on, shown under **Bus**;
 an output at a lower order uses only its part of that. A³ Core and StemDeck stay at the 3rd order.
@@ -307,12 +365,23 @@ and BOOTH; the phones always play plain stereo then.
 
 A mono sound is equally loud over the full-range speakers in all three.
 
+At the foot of the page, three read-only lines state what the 3D bus is made of: **Bus** (the highest order in
+use, with its channel count), **Normalisation** (SN3D) and **Channel order** (ACN). They are facts, not choices.
+
 ```{note}
 **After an update, the speakers sound different.** Before Static Pan, what no 3D event moved always played as the
 front pair, 60 degrees wide. It now plays as **SIDES** unless you choose otherwise, also on an existing install:
 choose **FRONT** for the sound you had. The decoder weight has moved here from the **Processing** page. The one
 weight you had chosen for both zones is kept, and MAIN and BOOTH can now differ. The phones are not affected.
 ```
+
+(a3tunes-tooltips)=
+
+### Tooltips
+
+**Settings**, **OUTPUT**, **Processing**, **Hints**: **Show tooltips** switches the hover hints on keys and fields
+on or off. It is on by default; the change applies at once, and the status line says "Tooltips are on" or
+"Tooltips are off". The choice is remembered.
 
 ### Block size
 

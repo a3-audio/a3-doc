@@ -30,6 +30,10 @@ sidecar on top, and so does Tunes when it opens the track.
 - **Edit in Tunes while a sidecar exists?** Saving is refused until you fold, so
   the two never disagree.
 
+Tunes' own work (ANALYZE, `a3tunes events`) goes into the `.a3mkv`, not into a sidecar. A sidecar exists only
+where a deck has edited the track.
+
 Do not delete the sidecar by hand to "reset" a track: it holds the rig's
-edits. A fold sets it aside as `.folded-<date>-<time>` instead, and that file is
-yours to keep or remove.
+edits. A fold moves it into the cache folder `~/.cache/a3/folded/` instead (nothing is deleted), and that file
+is yours to keep or remove. For a whole library: `a3tunes fold <folder>`
+({ref}`the command <a3tunes-cli-sidecar>`).

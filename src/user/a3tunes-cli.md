@@ -29,7 +29,7 @@ a3tunes fold ~/Music/prepared
    none yet, and gives a set with stems and a grid but no 3D events its events.
 3. **`events`** places the 3D events of every set in the library by a rule set. Sets that have events are
    kept unless you give `--replace`.
-4. **`fold`** moves the events from the sidecar into the file.
+4. **`fold`** moves the events of a rig sidecar, where the rig has made one, into the file.
 
 Each step skips what a set already has, so you can run the flow again after adding tracks.
 
@@ -37,13 +37,36 @@ Each step skips what a set already has, so you can run the flow again after addi
 
 ## The sidecar, and when it is folded
 
-The **sidecar** is a small file beside the set, named `<set>.a3events.json`. It holds edits that are not in
-the `.a3mkv` itself: StemDeck writes the rig's edits there, and `a3tunes events` and `a3tunes analyze`
-write the 3D events and cues they place there as well, never into the file. Decks and Tunes play the set
-with the sidecar on top. **Tunes does not fold by itself.** You fold with the **Fold sidecar into file**
-button in the window ({ref}`how <a3tunes-events-sidecar>`) or with `a3tunes fold`; both write the events
-into the `.a3mkv`, read it back, and only then rename the sidecar. More on
-[Events: where they live](events-where-they-live.md).
+The **sidecar** is a small file beside the set, named `<set>.a3events.json`. StemDeck writes the rig's edits
+there; the `.a3mkv` itself is not touched by the rig. Where a set has **no** sidecar, `a3tunes analyze` and
+`a3tunes events` write the 3D events, the hot cues and the stems' levels **into the `.a3mkv`**, so a copied set
+carries them. Where the rig keeps a sidecar, they go into that sidecar, as the rig's own edits do, and decks and
+Tunes play the set with the sidecar on top.
+
+`a3tunes fold` and the **Fold sidecar into file** button in the window ({ref}`how <a3tunes-events-sidecar>`)
+move such a sidecar into the file: they write the events into the `.a3mkv`, read it back, and only then set the
+sidecar aside. A levels file an earlier version left beside the set (`<set>.a3analysis.json`) is folded in the
+same way. More on [Events: where they live](events-where-they-live.md).
+
+A set that is **open on a deck** and has no sidecar is skipped with "open on a deck, left for later": run the
+command again after the deck lets go of it. Loose stem files (not an `.a3mkv`) get events only where the rig
+already keeps an events file beside them; Tunes makes none.
+
+(a3tunes-cli-cache)=
+
+### Nothing but music in the library
+
+Tunes leaves only music in your library folders: no lock file, no cache, no set-aside file. What it keeps about a
+set lies in a cache folder: `~/.cache/a3`, or `$XDG_CACHE_HOME/a3`, or the folder `$A3_CACHE_DIR` names.
+
+| Folder | What is in it |
+| :--- | :--- |
+| `locks/` | one lock file per set, so two programs never write the same set at once |
+| `levels/` | the stems' levels of **loose** stem sets (an `.a3mkv` keeps its own inside) |
+| `folded/` | what a fold took into a set: the sidecar or levels file, kept as a safety copy. Nothing is deleted. |
+
+If a write cannot make the cache folder, it is refused. Older versions left `*.a3mkv.lock`, `*.a3analysis.json`
+and `*.folded-*` files in the library; they are no longer used, and you can delete them by hand.
 
 ## Set up the separation server
 
@@ -141,7 +164,8 @@ a3tunes analyze ~/Music/prepared
 ### `events`
 
 Places the 3D events of every set in a library, one set at a time. Events you placed by hand, and the ones
-you gave a thumbs-up, are kept. An `.a3mkv`'s events go into its sidecar, never into the file.
+you gave a thumbs-up, are kept. An `.a3mkv`'s events go into the file, together with the stems' levels; where the rig
+keeps a sidecar beside it, they go into that sidecar. A set open on a deck is skipped for now.
 
 ```sh
 a3tunes events ~/Music/prepared --rules v5
@@ -166,9 +190,11 @@ a3tunes events-stats ~/Music/prepared
 
 ### `fold`
 
-Folds the sidecar of each set into the file, as the **Fold sidecar into file** button does: checked, read
-back, then the sidecar is renamed with `.folded-<date>-<time>` appended. Nothing is deleted. A set without a
-sidecar is skipped; one Tunes does not touch is refused with the reason.
+Folds the rig's sidecar of each set into the file, as the **Fold sidecar into file** button does: checked, read
+back, then the sidecar is moved out of the library to the cache folder's `folded/`
+({ref}`the cache <a3tunes-cli-cache>`). Nothing is deleted. A levels file an earlier version left beside the
+set goes in first, the same way. A set without a sidecar is skipped; one Tunes does not touch is refused with
+the reason.
 
 ```sh
 a3tunes fold ~/Music/prepared --dry-run
@@ -220,3 +246,10 @@ a3tunes rephase ~/Music/prepared --write
 
 After a rephase the events sit a bar earlier in time: run `a3tunes events <library> --replace` and check
 the events you placed by hand.
+
+## The file tool `a3t`
+
+`a3t` is the tool for the `.a3mkv` format itself, installed with the package. Two things matter here:
+`a3t add <file> --levels levels.json` stores a levels document in a set as its `levels.json` attachment (an
+`.a3mkv` keeps its levels inside), and `a3t info <file>` prints a `levels:` line that says whether the set has
+them.

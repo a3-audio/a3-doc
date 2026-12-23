@@ -64,6 +64,8 @@ From top to bottom: the stem lanes (one event is selected), the three viewers wi
 On **3D**, from top to bottom:
 
 - **The deck select bar**, **A** and **B**, directly under the header. It sits there on the other edit pages too.
+  Its **<** and **>** keys load the previous and the next track of the library onto the deck
+  ({ref}`more <a3tunes-edit-prev-next>`).
 - **Four stem lanes**, one per stem, across the full width.
 - **Three viewers of equal width**, **TOP**, **SIDE** and **3D**, with the **HOTCUES** pads beside them. All
   three show the playhead's state of **all four stems**, each with its **width**, the selected stem's strongest
@@ -417,9 +419,10 @@ so first you fold the sidecar into the file, then you save.
    - writes the events you see (the rig's and yours), plus the sidecar's grid
      and cue corrections, into the `.a3mkv`;
    - reads the file back and checks it;
-   - only then renames the sidecar to `<name>.a3events.json.folded-<date>-<time>`.
+   - only then moves the sidecar out of the library, into the cache folder `~/.cache/a3/folded/`
+     ({ref}`the cache <a3tunes-cli-cache>`), named `<key>-<name>.a3events.json.folded-<date>-<time>`.
 
-**Nothing is deleted.** The renamed file is your backup, and decks ignore it. If
+**Nothing is deleted.** The moved file is your safety copy, and decks ignore it. If
 any step fails, the `.a3mkv` is put back as it was and the sidecar stays where
 it was. After a fold the note and the button go away and **Ctrl+S** saves into
 the file as before.
@@ -431,4 +434,6 @@ or an old shots-only events file is never changed. Tunes shows the file's own
 events, the status line says why, and your edits cannot be saved. There is no
 Fold button for it.
 
-A track with no sidecar behaves as you expect: edit, Ctrl+S, done.
+A track with no sidecar behaves as you expect: edit, Ctrl+S, done. ANALYZE and `a3tunes events` write into the
+file too, so the sidecar exists only where the rig has edited the track. To fold a whole library at once, use
+`a3tunes fold` ({ref}`on the command line <a3tunes-cli-sidecar>`).
