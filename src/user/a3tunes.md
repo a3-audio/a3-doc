@@ -232,7 +232,7 @@ Under the strip, in two tiles:
 - **PLAY** (green), **CUE** (orange), **SYNC**, **MASTER** and **LOAD**. SYNC makes this deck
   follow the other one's tempo and phase, and needs a grid on both decks. MASTER says which deck leads.
   Pressing MASTER on the master turns it off. PLAY and CUE work as on a CDJ:
-  - **PLAY** starts and pauses the deck. It is steady while the deck plays and blinks while it is paused.
+  - **PLAY** starts and pauses the deck; its key reads **PAUSE** while the deck plays. It is steady while the deck plays and blinks while it is paused.
   - **CUE**, with the deck paused, sets the cue point at the playhead: on the nearest beat with **QUANTIZE** on,
     exactly there with it off. The playhead goes to the cue point.
   - **CUE**, with the deck paused on the cue point, **held**, plays the deck for as long as you hold it (to
