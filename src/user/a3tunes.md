@@ -307,6 +307,13 @@ and BOOTH; the phones always play plain stereo then.
 
 A mono sound is equally loud over the full-range speakers in all three.
 
+```{note}
+**After an update, the speakers sound different.** Before Static Pan, what no 3D event moved always played as the
+front pair, 60 degrees wide. It now plays as **SIDES** unless you choose otherwise, also on an existing install:
+choose **FRONT** for the sound you had. The decoder weight has moved here from the **Processing** page. The one
+weight you had chosen for both zones is kept, and MAIN and BOOTH can now differ. The phones are not affected.
+```
+
 ### Block size
 
 **Settings**, **OUTPUT**, **Block** sets the audio block: 64, 128, 256 or 512 frames, 128 by default.
