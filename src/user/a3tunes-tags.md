@@ -129,7 +129,7 @@ shown. **HIDE** stops suggesting one; the tracks keep it.
 
 ```{figure} pics_user/a3tunes-library-tags.png
 :name: a3tunes-library-tags-picture
-:alt: The LIVE page with the library's TAGS view: chips grouped by Genre, Components and Situation, House, Techno and Peak lit, and at the right the rule 'House or Techno and Peak' with two of ten tracks listed
+:alt: The LIVE page with the library's TAGS view: chips grouped by Genre, Components, Situation and My tags, House, Techno and Peak lit, and at the right the rule 'House or Techno and Peak' with two of ten tracks listed
 
 The chips at the left with their counts (a chip with 0 is dimmed). At the right: the rule in words, the count, and the tracks that pass.
 ```

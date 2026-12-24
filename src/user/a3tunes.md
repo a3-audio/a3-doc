@@ -115,6 +115,15 @@ Three keys sit in the library's strip, left of **REFRESH**: **MIX NOW** ({ref}`b
 **AUTO-DJ** and the play mode. **AUTO-DJ** mixes from track to track on the two decks, stem by stem, beat-matched,
 as a DJ would. It is **off** every time Tunes starts.
 
+```{figure} pics_user/a3tunes-auto-dj.png
+:name: a3tunes-auto-dj-picture
+:alt: The LIVE page with AUTO-DJ lit, MIX NOW ready to press left of it and the mode key reading REPEAT ALL; the hint "Next: Juna Kestrel - Nightline (Dub)" left of the keys, and that track's row, on deck B, marked NEXT; the stem controls of deck B are dimmed
+
+Deck A plays. The Auto-DJ has loaded the next track onto deck B and named it in the strip; its row carries the
+**NEXT** badge beside the deck badge **B**. Deck B's stems are held back: their gain, mute and solo are dimmed.
+**MIX NOW** would start the mix at the next downbeat.
+```
+
 **What it plays.** The list **as it is shown now**: after your search, filter, sort or playlist, top to bottom.
 Change the list while it runs and the Auto-DJ follows (a track that waits on the other deck is swapped for the new
 next one once your choice has stood for a second). Only sets with an **original and four stems** are played; other
@@ -133,10 +142,18 @@ waiting deck is the next track. At the end of the list it starts again at the to
 | **REPEAT ONE** | the same track again |
 | **SHUFFLE** | every track once, in an order of its own, before any comes round again |
 
-**What you see.** The hint line above the list says **Next: Artist - Title**, and that track's row carries a
+**What you see.** The hint line in the strip says **Next: Artist - Title**, and that track's row carries a
 **NEXT** badge beside its deck badges (**A**, **B**, **AB**). While a mix runs, the AUTO-DJ key reads
-**MIX 40 %** and counts up. When the Auto-DJ cannot go on, the hint line says why instead, in the status line
+**MIX 40 %** and counts up. When the Auto-DJ cannot go on, the hint line says why instead, and the status line
 too.
+
+```{figure} pics_user/a3tunes-auto-dj-mix.png
+:name: a3tunes-auto-dj-mix-picture
+:alt: The LIVE page in the middle of a mix: the AUTO-DJ key reads MIX 40 % and MIX NOW is greyed; the controls of deck A's stems 1 and 2 and of deck B's stems 3 and 4 are dimmed
+
+A mix at 40 %, begun with **MIX NOW**. Stem by stem, deck B takes over: its drums and bass play and deck A's are held
+back (dimmed), while A's other and vocals stems play on. The strip already names the track after this one.
+```
 
 **What it leaves to you.**
 
@@ -273,6 +290,15 @@ Each deck has a header (letter, title, tempo, time and bar), its four stem lanes
 the waveforms, and the overview underneath. A deck's keys act on that deck; the keyboard acts on the **selected**
 one. A click in a deck's header or strip selects it.
 
+```{figure} pics_user/a3tunes-stems-overview.png
+:name: a3tunes-stems-overview-picture
+:width: 70%
+:alt: Deck A's four stem lanes with bar numbers, the flag of hot cue D and the events on stem 3, the G, W, M and S controls at their right, and under them the overview with the flags A to F, the played part dimmed, the playhead and a light frame round it
+
+The four stems with their controls (**G** gain, **W** width, **M** mute, **S** solo), and the overview under them. The
+light frame in the overview is the part the lanes show; pad **F** holds a loop, with a line at each end.
+```
+
 (a3tunes-overview)=
 
 **Where am I in the track?** The **overview** shows the whole track across the full width, in a dark, sunken field. The
@@ -305,6 +331,15 @@ it for the track's whole length.
 - While a **loop** runs there is no warning, because the end comes no nearer. End the loop, and it is back.
 
 The large time and both warning times are set in **Settings**, **PLAY**, **Decks**; 0 switches a stage off.
+
+```{figure} pics_user/a3tunes-keys.png
+:name: a3tunes-keys-picture
+:width: 70%
+:alt: The four tiles of deck A: the shot keys with RISE lit and counting, the hot cue pads A to F in colour with their times over the BEAT JUMP keys, PITCH with the tempo knob, KEY, LOOP, IN and OUT, and PLAY with SYNC, MASTER, CUE, PAUSE and the locked LOAD
+
+Deck A's keys while it plays, from the outside in: the 3D shots, the hot cue pads over **BEAT JUMP**, **PITCH** with the
+loop keys, and **PLAY**. **LOAD** is grey with a padlock, because the deck plays. Deck B has the same tiles, mirrored.
+```
 
 Of the four tiles under the overview, these two hold the transport:
 
@@ -395,6 +430,15 @@ You want to hold the break for a bar, and there is no time to hit IN and OUT. Th
 **beat loop**. A tap on it steps through 1, 2, 4, 8 and 16 beats. It starts at 4, counts for both decks and is
 remembered. It is lit while the running loop is that long.
 
+```{figure} pics_user/a3tunes-beat-loop.png
+:name: a3tunes-beat-loop-picture
+:width: 55%
+:alt: The hot cue pads with BEAT JUMP, PITCH and PLAY while SHIFT is on: the loop keys read BEATS, divided by 2 and times 2; BEATS and the 4 beside it are lit
+
+A loop of 4 beats runs and **SHIFT** is on: **LOOP** reads **BEATS**, **IN** halves the loop and **OUT** doubles it. At the
+left, under the pads, **BEAT JUMP** with its size of 16 beats.
+```
+
 Tap **SHIFT**, and the three loop keys change their words and their job for the next press:
 
 | Key | With SHIFT | What it does |
@@ -443,6 +487,16 @@ Each deck on LIVE has a polar view of its own: a **dome seen from above**, with 
 and **R** are left and right, **B** is behind you, and there is a tick every 30 degrees. The frame round the deck and the
 letter in the corner say which deck it is.
 
+```{figure} pics_user/a3tunes-polar.png
+:name: a3tunes-polar-picture
+:width: 70%
+:alt: The polar views of decks A and B side by side: on A a violet dot with a light ring nearer the middle and a dotted line to the edge; on B an orange dot with a light ring at the left and a long tail behind it round the back; on both a dot at the front split in two colours and a red dot with the arc of its width
+
+On **A** the vocals, selected, rise: the dot is larger and nearer the middle, with the dotted line down to its place on
+the horizon. On **B** the drums, selected, circle on ORBIT and leave a tail. On both, two stems share the place at the
+front: one dot in two colours.
+```
+
 | What you see | What it means |
 | :--- | :--- |
 | a dot at the edge | the stem is level with your ears; nearer the middle it is higher |
@@ -469,6 +523,15 @@ shot now instead of at the next bar. On LIVE a shot is heard. Placing shots in t
 ([edit events](a3tunes-events.md)).
 
 ## The desk
+
+```{figure} pics_user/a3tunes-desk.png
+:name: a3tunes-desk-picture
+:width: 70%
+:alt: The two channels side by side: for each FILTER over the headphone key, GAIN, HI, MID and LOW, and the volume fader beside its meter; the headphone key of channel B is lit
+
+Channel A plays with its fader at the top. Channel B comes in: its LOW is turned down, its FILTER a little to the right (high-pass),
+its fader part of the way up, and its headphone key is lit.
+```
 
 Per deck, under its polar view: **GAIN**, **HI / MID / LOW**, **FILTER**, and a volume fader with its meter. Under
 FILTER sits the channel's **headphone key** ({ref}`listen before you mix <a3tunes-headphone-cue>`). Each stem has its
@@ -545,6 +608,15 @@ Closing the window only hides it.
 | **OUTPUT** | **Processing**, **Ambisonic**, **Speaker layouts**, **MAIN**, **BOOTH**, **PHONES** | block size, the 3D preview at start and the tooltips (**Hints**, {ref}`below <a3tunes-tooltips>`); the order and decoder weight of each output, and the Static Pan; the layouts; each zone's speaker layout, subwoofer and crossover; the headphone curve |
 | **SEPARATION** | **Server**, **Server token**, **Models and cost**, **Old path (Modal)** | the stem separation server: its address, token, model set and cost estimate. See [Stem separation](stem-separation.md). |
 
+```{figure} pics_user/a3tunes-settings-decks.png
+:name: a3tunes-settings-decks-picture
+:width: 70%
+:alt: The Settings window: the tree of pages on the left with Decks selected, on the right Load Lock, Large time, Orange at, Blinks at, Pitch bend and Beat jump
+
+**PLAY**, **Decks** as it comes: Load Lock on, the remaining time large, orange at 30 and blinking at 10 seconds, a
+pitch bend of 4 % and a beat jump of 16 beats.
+```
+
 ### OUTPUT: speakers, booth and phones
 
 MAIN and BOOTH each decode the 3D field for a **speaker layout**. In each chapter you choose the layout
@@ -563,6 +635,15 @@ A³ Core's layouts are only ever a starting point: they are not changed or delet
 the machine, MAIN and BOOTH are silent and the phones play.
 
 ### Ambisonic: how sharp the image is
+
+```{figure} pics_user/a3tunes-settings-ambisonic.png
+:name: a3tunes-settings-ambisonic-picture
+:width: 70%
+:alt: Settings, OUTPUT, Ambisonic: an order and a decoder weight for MAIN and BOOTH, an order for PHONES, the Static Pan keys SIDES, MONO and FRONT with SIDES lit, and the lines Bus, Normalisation and Channel order
+
+MAIN at the 3rd order with the in-phase weight, BOOTH at the 2nd with max-rE; PHONES has an order and no weight.
+Static Pan is SIDES. Below it the bus: 3rd order, SN3D, ACN.
+```
 
 **Settings**, **OUTPUT**, **Ambisonic** sets an **order** (1st, 2nd or 3rd) for each of MAIN, BOOTH and PHONES. The
 order is how finely the 3D field is described. At the 3rd order, the default and what the layouts are made for, a

@@ -56,7 +56,7 @@ know them and **drop them the next time they save the track**, so keep to one ve
 
 ```{figure} pics_user/a3tunes-3d.png
 :name: a3tunes-3d-picture
-:alt: The 3D page of deck A: four stem lanes with events laid over them, the TOP, SIDE and 3D viewers, the HOTCUES pads, and the workflow row of eight tiles below
+:alt: The 3D page of deck A: the deck select bar with A and B and the < and > keys, four stem lanes with events laid over them, the TOP, SIDE and 3D viewers, the HOTCUES pads, and the workflow row of eight tiles below
 
 From top to bottom: the stem lanes (one event is selected), the three viewers with the hot cue pads, and the workflow row.
 ```
